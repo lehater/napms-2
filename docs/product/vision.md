@@ -1,12 +1,12 @@
 # NAPMS-2 — Product Vision
 
-**Status:** PROPOSED — pending owner acceptance. Contract: [Product Vision v0.1](../../engineering/contracts/product-vision.md).
+**Status:** PROPOSED — target scope agreed with the owner on 2026-12-01; final document review and acceptance pending. Contract: [Product Vision v0.1](../../engineering/contracts/product-vision.md).
 
 ## Vision Statement
 
-NAPMS-2 manages justified network connectivity in an organization's infrastructure. It connects business intent, authorized access decisions and technical evidence to form, explain and assess a vendor-neutral desired network access policy.
+NAPMS-2 manages justified network connectivity in an organization's infrastructure. It connects business intent, authorized access decisions and technical evidence throughout the lifecycle of access, from establishing its justification to realizing and assessing the required network policy.
 
-The intended change is to replace fragmented descriptions of communication needs, access approvals and technical rules with a coherent view of which access is justified, who authorized it, what is known about its technical realization and where discrepancies require attention.
+The intended change is to replace fragmented communication descriptions, approvals and technical rules with a coherent, explainable view of which access is needed and authorized, why, how it is configured and observed, and where knowledge or policy requires correction.
 
 ## Target Users
 
@@ -14,86 +14,102 @@ These are product roles, not an IAM or organizational model. One person may perf
 
 | User | Context and need |
 |---|---|
-| Resource and deployment steward | Maintains reliable knowledge of resources, logical endpoints, addresses and deployed components. |
-| Communication profile steward | Describes reusable directed application-component interactions independently of deployments and IP addresses. |
-| Business process owner / need owner | Records why communication is needed in a business process, when that context is known. |
-| Access requester | Identifies the intended communication and initiates a justified request within their authority. |
-| Authorized decision maker | Evaluates the requested access and its justification and authorizes or rejects it. |
-| Network policy operator | Obtains and explains desired policy, evaluates address completeness, and investigates discrepancies with technical evidence. |
-| Network or security analyst | Imports and interprets technical artifacts, identifies candidate communications and supports reconciliation and review. |
+| Resource and deployment steward | Maintains reliable knowledge of resources, network endpoints, addresses, placements and responsible parties. |
+| Communication profile steward | Describes and maintains reusable directed application-component interactions independently of deployments and addresses. |
+| Business process or need owner | Records why communication is needed, its business criticality and continuing relevance. |
+| Access requester | Initiates justified requests to establish, change or withdraw access within their authority. |
+| Authorized decision maker | Evaluates access and its justification, makes authorized decisions and reviews continuing relevance. |
+| Network policy operator | Obtains required policy, investigates discrepancies, prepares and performs authorized technical changes and verifies policy realization. |
+| Network or security analyst | Investigates connectivity, interprets technical evidence, identifies knowledge gaps and assesses the impact of changes. |
+| Authority or source administrator | Maintains applicable domain authority and trusted knowledge or evidence sources and investigates data quality issues. |
 
-The initial roles derive from previously accepted scenarios and historical needs research; the analyst role follows the extended evidence-handling scope. Applicability in a particular organization and actual user outcomes remain to be validated.
+The target organization is assumed to have distributed responsibility for resources, applications, business processes and network access. Role allocation, scale, operating constraints and actual user outcomes remain to be validated.
 
 ## Problem and Needs
 
-Business intent, authorization, configured access and observed traffic are distinct facts. Treating them as interchangeable obscures the origin of access, creates dependence on changing IP addresses and makes existing infrastructure difficult to onboard or reconcile.
+Business intent, authorization, configured access and observed traffic are distinct facts. Treating them as interchangeable obscures the origin and continuing justification of access, creates dependence on changing addresses and makes existing infrastructure difficult to onboard or reconcile.
 
 | Need | Beneficiary and purpose |
 |---|---|
-| Maintain stable resource and endpoint descriptions with known addresses | Stewards and operators; preserve the meaning of access despite address changes or missing data. |
-| Reuse application communication descriptions across deployments | Profile and resource stewards and requesters; identify the participants and traffic semantics. |
-| Record business needs independently of authorization, where known | Process owners, requesters and decision makers; explain the purpose of communication without turning a need into a permission. |
-| Initiate access from a business need, technical evidence or another justified initiative | Requesters and analysts; onboard existing infrastructure without first modeling every business process. |
-| Obtain explicit authorized decisions with traceable justification | Decision makers and requesters; distinguish authority to act from authorization of traffic. |
-| Obtain an explainable desired policy with visible address and business-context gaps | Operators and authorized users; understand what is authorized, why and for which evaluation time. |
-| Retain and interpret historical and current network artifacts | Analysts and operators; preserve provenance and enable subsequent analysis and reprocessing. |
-| Compare technical evidence with desired policy and identify discrepancies and uncertainty | Analysts, operators and decision makers; determine whether policy, technical realization or underlying knowledge requires correction. |
-
-Changing or withdrawing existing access is a known additional need, distinct from rejecting a new request. Its long-term scope remains subject to Q1.
+| Maintain stable resource, deployment and communication knowledge | Stewards, requesters and operators; preserve the meaning of access despite address changes or missing data and reuse profiles across deployments. |
+| Understand business dependencies and continuing justification | Process owners and decision makers; identify affected processes, criticality and access whose basis needs review. |
+| Govern access throughout its lifecycle | Requesters and decision makers; establish, review, change and withdraw access through authorized decisions, including time-limited permissions. |
+| Establish trustworthy knowledge from incomplete or conflicting sources | Stewards and analysts; incrementally onboard existing infrastructure and distinguish source evidence from accepted domain facts. |
+| Obtain an explainable required policy | Operators and authorized users; understand what is authorized, why, for which evaluation time and with what completeness. |
+| Investigate connectivity in both domain and technical terms | Responsible parties and analysts; inventory communications, explain specific traffic and distinguish what is needed, authorized, configured and observed. |
+| Assess and realize required policy | Operators and analysts; locate applicable enforcement targets, compare required and configured permissions, prepare and execute authorized corrections and independently reassess the result. |
+| Understand impact, history and accountability | Responsible parties, decision makers, operators and analysts; identify potentially affected communications and business processes, reconstruct known historical states and audit actions and decisions. |
+| Exchange connectivity knowledge and operations with enterprise systems | Administrators and operators; reuse trusted sources and external processes without requiring external catalogues for basic product use. |
 
 ## Expected Value
 
-- Reuse knowledge of application communications across deployments instead of repeatedly defining access solely by IP address.
-- Explain authorized access through its subject, source, justification and decision; expose missing business context rather than inventing it.
-- Onboard existing infrastructure incrementally using technical evidence and authorized review.
-- Distinguish intended policy from configured and observed connectivity; identify differences and support informed corrective decisions.
-- Provide vendor-neutral desired policy suitable for further processing, with explicit address incompleteness rather than silently dropping access.
+- Reuse stable communication knowledge across deployments instead of repeatedly defining access solely by IP address.
+- Explain access through its subject, justification, authority and decision history, and identify access that requires review.
+- Onboard existing infrastructure incrementally using technical evidence and authorized review, exposing rather than inventing missing knowledge.
+- Provide actionable vendor-neutral and target-specific required policy with explicit uncertainty and address incompleteness.
+- Distinguish intended policy from configured permissions and observed communications; reduce unexplained discrepancies through controlled correction and independent policy reassessment.
+- Understand known connectivity dependencies and historical changes, supporting accountable decisions and more informed change planning.
 
-These are expected outcomes, not measured benefits, guarantees of security or claims of implementation readiness.
+These are expected outcomes, not measured benefits, guarantees of security or reachability, or claims of implementation readiness.
 
 ## Product Concept
 
-NAPMS-2 combines business-driven and evidence-driven access governance with policy assessment. It maintains the distinction between desired policy, configured permissions and observed communications.
+NAPMS-2 combines connectivity knowledge, business-driven and evidence-driven access governance, policy realization and connectivity analysis. Its responsibility is limited to justified network connectivity and the knowledge and operations necessary to manage it.
 
-### Product responsibility
+### Target product scope — IN SCOPE
 
 | Area | Conceptual responsibility |
 |---|---|
-| Connectivity knowledge | Relate stable resources and endpoints, communication profiles, deployments, business processes and communication needs where known. |
-| Access governance | Identify the access subject and its origin; support justified requests, separate authority checks and explicit authorized decisions. Preserve the subject and decision provenance across address changes. |
-| Desired policy | Provide traceable requests, decisions and canonical authorized access rules; expose current or selected vendor-neutral policy with participant identities, traffic semantics, known addresses or explicit incompleteness, provenance and a consistent evaluation time. |
-| Technical evidence | Receive, register, retain and interpret artifacts such as historical firewall configurations, current firewall configurations and traffic observations. Preserve source, time and context and retain original artifacts independently of their interpretation. Relate interpreted evidence to known communications and expose unresolved or ambiguous matches. |
-| Policy assessment | Compare relevant interpreted evidence with the applicable desired policy; identify differences, evidence limitations and uncertainty. Support review of candidate changes to desired policy or its technical realization, or requests for clarification. |
+| Resource and application knowledge | Maintain stable resources, endpoints and their address realization; reusable application communication profiles, component roles, directed interactions and their evolution; component placements; relevant location, affiliation, responsibility and history. Maintain only knowledge needed for connectivity management. |
+| Business connectivity | Maintain business processes, communication needs, criticality, dependencies, continuing relevance and history as they relate to connectivity. Identify access whose justification needs review. |
+| Authority and access governance | Manage domain-specific authority and distinguish responsibility, authority to act, access decisions and permitted traffic. Support justified requests, authorized decisions, review, modification, expiry and controlled withdrawal of previously authorized access. Support time-limited and indefinite permissions and retain relevant authority, decision and justification history. |
+| Desired policy | Maintain canonical authorized access and provide explainable current or selected vendor-neutral required policy, including participant identities, traffic semantics, known addresses or explicit incompleteness, provenance and consistent evaluation time. |
+| Technical evidence | Obtain, register, normalize, retain and interpret historical and current technical evidence independently of source, vendor and format. Preserve evidence type, meaning, provenance, time, coverage and uncertainty. Retain original artifacts for verification and re-interpretation with retention lifecycles independent of normalized evidence. |
+| Knowledge and policy enrichment | Recognize resources, placements and communications in technical evidence; identify ambiguous or unknown matches, conflicts and gaps; support candidates for catalogue corrections or access requests and policy review without treating observations as authority or accepted facts. |
+| Connectivity investigation | Inventory communications within an authorized domain scope and explain individual technical communications (Traffic Checker) using available current and historical domain knowledge, decisions and evidence. Use externally supplied reachability test results as evidence where available. |
+| Enforcement applicability and target policy | Maintain relevant knowledge of network enforcement equipment and its relation to network areas; determine applicable targets from available knowledge and expose unresolved applicability. Derive target-specific required policy and prepare semantically faithful vendor-specific representations. |
+| Policy comparison and correction | Compare applicable required policy with interpreted configured permissions and relevant traffic evidence, preserving their distinct meanings. Identify matching, missing, excess or incomparable configured permissions; support review of discrepancies and prepare applicable technical additions, modifications or removals with assessment of their consistency with required policy. |
+| Controlled policy execution and verification | Support authorized direct or externally delegated changes to network access configuration, assess applicability before execution, retain operation outcomes and independently reassess configured policy using new technical evidence. Distinguish operation success from verified policy conformity. |
+| Impact, history, audit and reporting | Assess potential effects of changes on known communications, policies, resources and business dependencies; reconstruct and compare known historical states within available evidence; audit actions and decisions, report connectivity and reveal knowledge quality issues and uncertainty. |
+| External knowledge and process integration | Exchange relevant knowledge and evidence, authority information, access requests and decisions, and policy change or verification results with external sources and consumers. Support integration with catalogues, business repositories, identity providers, approval and change systems, equipment and collectors without making external catalogues or processes mandatory for basic use. Maintain source provenance, authority, freshness and completeness; expose conflicting knowledge. |
 
-BusinessProcess and ConnectivityNeed are optional business context for a request in the **target product**. A request may originate from a business need, technical evidence or another justified initiative. Its subject and provenance must be identifiable; authorization requires sufficient documented justification and an authorized decision. Technical evidence alone is not authorization. Business context may be established or enriched later, and its absence must remain visible.
+### Product principles and distinctions
 
-Imported evidence can supply candidates for access requests after recognition and review; it does not directly create authorized rules. Evidence can also be compared against existing desired policy. A discrepancy alone does not determine which side should change. Submitting a discrepancy for access approval is one possible disposition, not a mandatory workflow. The exact disposition process and technical correction mechanism remain to be defined.
+- BusinessProcess and ConnectivityNeed are optional context for a request in the target product. Business needs, technical evidence or another justified initiative may originate a request. The subject and provenance must be identifiable; granting access requires sufficient documented justification and an authorized decision. Missing business context remains visible and may be enriched later.
+- A need is not a permission; responsibility is not authority; permission to request or decide access is distinct from authority to read policy or execute network changes. Rejection of a new request does not revoke existing access or imply a technical DENY. Incomplete addresses do not invalidate authorization.
+- Changing or terminating one business need does not itself revoke a permission that may have another valid basis. Review and controlled access lifecycle decisions determine the desired policy. Withdrawal of authorization and actual removal of configured access are separate results.
+- Source-native artifacts and normalized evidence have independent retention policies. Expiry of an original artifact does not by itself delete its retained normalized evidence; provenance and the limits of subsequent verification remain visible. Exact retention periods belong to later requirements and operating constraints.
+- Technical observation is not permission. Evidence can generate candidates to enrich knowledge or review access, but does not directly create authorized rules. Conflicting source facts do not unconditionally overwrite accepted domain knowledge.
+- Configured permissions and observed traffic have different meanings. A configuration snapshot is evidence of configured state within its scope and time, not proof of end-to-end reachability. Observed traffic is not proof of authorization; absence of observed traffic is not proof of denial. Comparisons respect evidence type, scope, time, coverage and uncertainty; incomparable cases remain explicit.
+- A discrepancy may call for revising desired policy, correcting technical realization or clarifying knowledge. It does not by itself determine which action is appropriate or authorize a change. Target applicability is not proof of a network path. Successful execution is not proof of policy conformity; reassessment uses fresh evidence independently of the execution result.
 
-Historical configuration, current configuration and observed traffic have different meanings. A configuration snapshot is evidence of configured state within its scope and time, not proof of traffic reachability. Observed traffic is not proof of authorized access, and absence of observed traffic is not proof of denial. Comparisons must respect evidence type, coverage and time; incomparable cases remain explicit.
+### Target product boundaries — OUT OF SCOPE
 
-Existing distinctions remain: a need is not permission; authority to request, decide and obtain policy is checked separately; rejection of a new request does not revoke existing access or imply technical DENY; incomplete addresses do not invalidate authorization. The target optional business context is a product decision, not an assertion that current implementation already supports it. Existing OpenSpec and [domain obligations](../domain.md) remain in effect until changed through the established workflow.
+| Excluded responsibility | Boundary |
+|---|---|
+| General infrastructure and application management | Universal CMDB, IT asset lifecycle, application installation and deployment orchestration; only connectivity-relevant knowledge is managed. |
+| General business management | Business process modeling or execution platforms and enterprise-wide business architecture management. |
+| General identity and workflow management | Corporate identity lifecycle and universal IAM, generic business workflow or arbitrary request approval engines; domain authority and connectivity-specific governance remain in scope. |
+| Network reachability computation and testing | Independent computation of end-to-end network reachability, full topology discovery or modeling, route computation and active reachability testing. External test evidence and enforcement applicability based on available knowledge remain in scope. These exclusions reflect substantial complexity and cost; reconsider only if demonstrated product demand, value and acceptable cost justify expanding scope. |
+| General network and security operations | Arbitrary device configuration management, general infrastructure availability or performance monitoring, SIEM and IDS/IPS. Autonomous correction without established authorization is excluded. Connectivity-related evidence intake, policy execution and verification remain in scope. |
+| General enterprise analysis and integration | Enterprise-wide risk assessment, network failure or behavior simulation, universal BI, general integration platforms and enterprise master-data management. |
 
-### Scope boundaries and open decisions
+### Scope decisions and remaining uncertainties
 
-The responsibilities above define the target direction agreed or proposed for owner acceptance in this PR. They do not automatically promote all former candidate or out-of-plan capabilities, mandate the next release, or replace accepted system specifications.
+Q1 (access lifecycle), Q2 (connectivity analysis and integration) and Q3 (policy realization) are resolved by the scope above, together with the additional catalogue, business-context, evidence retention and enrichment boundaries. No material target scope decision is deliberately deferred. Reachability computation and active testing are explicitly excluded, not uncommitted delivery items within the agreed scope.
 
-| ID | Boundary or question | Disposition |
-|---|---|---|
-| Q1 | Access lifecycle and business basis | Whether managed withdrawal and ongoing review of existing justification are part of the target scope still needs explicit owner confirmation; recommended for inclusion. Detailed authority and history remain for later analysis. |
-| Q2 | Connectivity analysis | Artifact intake, retention, interpretation, recognition and comparison with desired policy are in target scope. Further Checker, inventory, risk/impact analysis, reporting, extended history and external identity/CMDB integration are not automatically accepted; refine their scope and priority separately. |
-| Q3 | Policy realization | Comparison and identification of candidate technical corrections are in target scope. Specific enforcement placement, provider-specific policy generation, change execution and independent post-change confirmation require further scope decisions. Automatic device configuration changes are not assumed. |
-
-Production IAM, production deployment and operational monitoring were outside the accepted local MVP; their future scope depends on delivery and operational goals. NAPMS-1 is a knowledge source, not a commitment to reproduce its code, history, architecture or Harness. Universal IAM, a generic workflow engine and management of all infrastructure are not implied by the product purpose.
-
-Assumption: the target organization has distributed responsibility for resources, applications, business processes and network access. Role allocation, scale, metrics, integrations and operating requirements are not yet established. Resolve material scope decisions before claiming a complete target map; use bounded mapping for agreed scope and retain other candidates separately.
+Detailed authorization and discrepancy disposition processes, source precedence, evidence retention periods, supported providers, integration contracts, historical coverage, operational constraints and measurable goals require later analysis. These are elaboration and delivery decisions, not commitments to specific implementation choices. Historical NAPMS-1 proposals inform the scope but do not override the agreed NAPMS-2 product intent or accepted specifications.
 
 ### Delivery planning
 
-The immediate goal is a useful, verifiable working increment. Backend and HTTP API may be sufficient for the next delivery without a mandatory full frontend. Delivery goals, release scope, sequence and acceptance evidence belong to the [Product Roadmap](roadmap.md) and subsequent planning. Server-side authorization, domain invariants and end-to-end verification remain necessary.
+The immediate goal is a useful, verifiable working increment. Backend and HTTP API may be sufficient for the next delivery without a mandatory full frontend. Production deployment, production IAM integration, operating requirements, delivery goals, release scope, sequence and acceptance evidence belong to subsequent planning and the [Product Roadmap](roadmap.md). Server-side authorization, domain invariants and end-to-end verification remain necessary.
+
+Target scope is not a claim of implementation or a commitment to the next release. Existing OpenSpec and [domain obligations](../domain.md) remain effective until explicitly changed through the established workflow. The existing Capability Map and Roadmap retain their historical planning classifications until separately revised against the accepted Vision.
 
 ### Basis
 
 - [Previous Product Vision and Roadmap](https://github.com/lehater/napms-2/blob/b3feecdb4c02ce40f6fdb2a1d645e5a6ed84611a/docs/product/roadmap.md) and [historical product foundation](../product.md).
 - [Existing Capability Map](capability-map.md) and [User Journeys](../research/user-journeys.md): prior accepted, candidate and out-of-plan distinctions; historical scenarios are not automatic commitments.
+- [NAPMS-1 strategic capabilities](https://github.com/lehater/napms/blob/42481577fab7f795cf3a2118b7b6f1c3c075d066/docs/model/strategic/capabilities.yaml).
 - [Engineering Profile](../../engineering/README.md) and [PR #183 disposition](https://github.com/lehater/napms-2/pull/183#issuecomment-7307210143).
-- Owner clarifications on technical artifact intake, comparison and optional business context (2026-12-01), recorded in [PR #184](https://github.com/lehater/napms-2/pull/184).
+- Owner clarifications and scope agreement on 2026-12-01, recorded in [PR #184](https://github.com/lehater/napms-2/pull/184).
