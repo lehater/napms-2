@@ -1,4 +1,4 @@
-# Product Capability Map — contract v0.1
+# Product Capability Map — contract v0.2
 
 Status: PROPOSED — effective after owner acceptance and integration.
 
@@ -23,14 +23,15 @@ Scope clarification, Basis (source or rationale), and Notes are optional fields 
 - The logical root is the product. Every node is a capability; one parent per non-root node. Parent expresses semantic decomposition, not implementation, sequencing or dependency. No cycles or duplicate IDs.
 - L1–L2 initially; deepen only where it improves distinction, assessability or target selection. Children should adequately cover their parent's responsibility at the chosen depth.
 - Functions and subfunctions belong to Functional Model; functions may support multiple capabilities through references. API, UI and CLI are channels, unless an independently meaningful product ability is justified.
-- Preserve existing IDs if meaning is preserved; do not rename, renumber or reuse retired IDs solely for formatting. Inspect historical references on splits/merges. New IDs follow a compatible stable convention.
+- Use hierarchical capability IDs: `CAP-NN` for L1 and `CAP-NN.NN` for L2, with two-digit positive numbers. The L2 prefix must equal the parent ID; the Parent column remains explicit. Allocate the next unused number after the highest number previously allocated within the relevant group; do not reuse retired identifiers or renumber on display-order changes.
+- Preserve IDs while both meaning and parent remain unchanged. A change of parent requires a new ID under the destination parent, retirement of the old ID and explicit reconciliation of affected references. Review identity on splits/merges. Retain a historical record of retired CAP identifiers and any successor IDs, where applicable, in the canonical map's historical references. Record the one-time migration from `Cxx` in the canonical map; keep earlier evidence bound to its original definitions and do not rewrite it as evidence of broader outcomes. No second identifier scheme or runtime alias mechanism is required.
 - Do not store implementation status, release, priority, endpoints or tests in the map. Evidence and selected delivery scope belong to their own logical representations.
 
 ## Quality and acceptance
 
 | Severity | Check |
 |---|---|
-| P0 | Nodes represent product capabilities in the agreed scope; unique identities and valid tree; no mixing of target, implementation or work items. |
+| P0 | Nodes represent product capabilities in the agreed scope; unique identities, valid tree and matching hierarchical ID prefixes; no mixing of target, implementation or work items. |
 | P0 | Known material needs assigned to product responsibility are covered or explicitly dispositioned; unresolved material scope/coverage questions are visible and prevent unsupported completeness claims. |
 | P1 | Capabilities have distinct, meaningful and assessable outcomes; parent-child decomposition is coherent and sufficiently complete at the selected depth. |
 | P1 | Inclusion is justified by Vision, scope and needs, directly or indirectly; implementation and channels do not drive identity. |
