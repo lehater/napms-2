@@ -1,155 +1,83 @@
-# NAPMS 2.0 — Product Capability Map
+# NAPMS-2 — Product Capability Map
 
-**Статус:** продуктовый baseline для планирования; классификация A/C/O — предварительная и не расширяет принятые OpenSpec. **Дата сверки:** 2026-11-14. **Источник:** NAPMS 1.0 → NAPMS 2.0, без автоматического переноса legacy.
+**Status:** PROPOSED — pending joint review with the accepted [Product Vision](vision.md). Contract: [Product Capability Map v0.1](../../engineering/contracts/capability-map.md).
 
-## Назначение и границы
+This hierarchy describes the target abilities of NAPMS-2 within the agreed Vision, including its stakeholder needs, IN SCOPE responsibilities and OUT OF SCOPE boundaries. NAPMS-2 is the implicit root. The map describes product outcomes, independently of implementation and delivery. The Vision's product principles and current accepted specifications remain applicable; target intent does not amend existing obligations.
 
-Карта фиксирует **постоянную функциональную структуру** NAPMS (L1: область, L2: наблюдаемая возможность). Это независимая от GitHub Issues, Epics и временного Roadmap модель. Функциональная область не обязана совпадать с Bounded Context или пунктом Sidebar; для одной L2 не требуется отдельная Issue. Ролевые полномочия и разрешённый сетевой доступ — разные факты.
+| ID | Parent | Name | Description |
+|---|---|---|---|
+| C47 | — | Resource Knowledge | Maintain dependable connectivity-relevant knowledge of resources, their network identities, responsibility and evolution. |
+| C01 | C47 | Resource Identity | Establish, maintain and find stable resource identities independently of changing or missing network addresses. |
+| C02 | C47 | Endpoint and Address Knowledge | Maintain logical network endpoints and their known address realization, preserving resource identity and making unknown addresses explicit. |
+| C03 | C47 | Resource Affiliation and Responsibility | Establish the connectivity-relevant location, organizational affiliation and responsible parties for resources independently of access authority. |
+| C04 | C47 | Resource History | Recover known changes in resource identity-related knowledge, endpoint addresses, affiliation and responsibility over time. |
+| C48 | — | Application Communication and Deployment Knowledge | Maintain reusable application communication descriptions and relate them to actual deployments independently of individual network addresses. |
+| C05 | C48 | Communication Profiles | Establish and maintain reusable application communication profiles that describe common communication intent across deployments. |
+| C06 | C48 | Application Component Roles | Describe and distinguish the logical participants in application communications independently of their physical placement. |
+| C07 | C48 | Directed Communication Contracts | Maintain directed interactions between component roles, their traffic semantics and revisions so that communication intent remains identifiable over time. |
+| C08 | C48 | Component Placement Knowledge | Relate component roles to concrete resources and maintain identifiable placements and their known evolution without orchestrating application deployment. |
+| C49 | — | Business Connectivity | Establish and maintain the business context, dependencies and continuing relevance of network communications. |
+| C09 | C49 | Business Process Context | Maintain connectivity-relevant business process knowledge, including responsible parties, criticality and its history. |
+| C10 | C49 | Connectivity Needs | Establish and maintain identifiable business communication needs and their dependencies on application interactions and participants, distinct from authorized access. |
+| C11 | C49 | Continuing Relevance of Needs | Establish the current and historical justification, attribution and continuing relevance of needs; identify affected access for review when its business basis changes or ends. |
+| C50 | — | Authority and Access Governance | Govern justified access throughout its lifecycle through domain-specific authority and accountable decisions. |
+| C42 | C50 | Domain Authority Management | Maintain domain-specific grants, their scope, validity and history, distinguishing responsibility from authority to act. |
+| C12 | C50 | Authority Admission | Determine whether an actor may perform a domain action within the applicable scope and time, including access governance, policy visibility and network change execution, independently of the traffic permission itself. |
+| C13 | C50 | Communication Candidate Selection | Identify contextually eligible communication participants and interaction semantics for a prospective access request, exposing unresolved choices without implying authorization or network reachability. |
+| C14 | C50 | Justified Access Requests | Establish identifiable, justified requests to establish, change or withdraw access, with subject and provenance; retain available business or other justification and make missing business context visible. |
+| C15 | C50 | Authorized Access Decisions | Record accountable decisions on access requests, including changes and withdrawals, based on applicable authority and sufficient documented justification; distinguish rejection from revocation and technical denial. |
+| C43 | C50 | Access Review | Assess continuing justification and identify access requiring reaffirmation, change or withdrawal, taking account of all known valid bases without implicitly revoking permissions. |
+| C51 | — | Desired Policy | Maintain and explain the canonical authorized access and the required network policy independently of its technical realization. |
+| C16 | C51 | Authorized Policy Lifecycle | Maintain effective and non-effective authorized access according to accepted decisions, including time-limited and indefinite permissions, expiry, changes and controlled withdrawal, independently of configured access or address completeness. |
+| C17 | C51 | Policy Revision and Justification History | Recover accepted policy revisions, their decisions and justification history while distinguishing pending changes from effective authorized access. |
+| C18 | C51 | Vendor-Neutral Required Policy | Provide explainable current or selected required policy with participant identities, traffic semantics, known addresses or explicit incompleteness, provenance and consistent evaluation time. |
+| C52 | — | Technical Evidence | Establish and preserve trustworthy technical evidence of configured state, observed communications and externally reported reachability results with their distinct meanings and limitations. |
+| C21 | C52 | Configuration Evidence Acquisition | Obtain and register technical evidence of relevant network equipment configuration and enforcement context from direct or externally supplied captures, including offline artifacts, with source and capture context. |
+| C22 | C52 | Observed Traffic Evidence Acquisition | Obtain and register evidence of observed communications from available traffic observation sources and supplied records, preserving observation scope and time. |
+| C39 | C52 | External Reachability Test Evidence | Obtain and register externally produced reachability test results with their provenance, scope, time and limitations, without performing active tests or computing reachability. |
+| C24 | C52 | Normalized Technical Evidence | Preserve and make available current and historical source-qualified, normalized technical facts independently of source format, with evidence type, provenance, time, coverage, uncertainty and retention distinct from original artifacts. |
+| C40 | C52 | Source Artifact Preservation | Retain and retrieve original technical evidence artifacts for verification and reinterpretation under independent retention policies, exposing verification limits when originals are unavailable. |
+| C53 | — | Knowledge and Policy Enrichment | Identify and resolve gaps between available evidence and accepted connectivity knowledge through accountable review and enrichment. |
+| C25 | C53 | Evidence-Based Recognition | Relate technical evidence to known resources, placements and communications, distinguishing recognized, ambiguous and unresolved matches without treating observations as permissions or accepted catalogue facts. |
+| C38 | C53 | Knowledge and Source Quality Assessment | Reveal connectivity knowledge gaps, conflicting source facts, acquisition failures, stale or incomplete evidence and their effects on confidence in the available knowledge. |
+| C41 | C53 | Evidence-Based Enrichment Candidates | Identify and prepare reviewable candidates for catalogue corrections, access requests or policy review from recognized evidence, conflicts and gaps; preserve provenance and require appropriate acceptance before changing authoritative knowledge or policy. |
+| C54 | — | Connectivity Investigation | Enable authorized investigation of known communications in domain and technical terms with explicit evidence and uncertainty. |
+| C19 | C54 | Scoped Connectivity Inventory | Present known communications and their distinct needed, authorized, configured and observed states within an authorized domain scope. |
+| C20 | C54 | Traffic Explanation | Explain a selected technical communication in terms of applicable current or historical domain knowledge, decisions and available technical evidence, exposing ambiguous or unknown associations. |
+| C55 | — | Enforcement Applicability and Target Policy | Establish where required network policy is applicable using available knowledge and provide faithful target-specific policy representations. |
+| C26 | C55 | Enforcement Target Knowledge | Maintain connectivity-relevant identities, scope, state and network-area relationships of enforcement equipment and policy targets. |
+| C27 | C55 | Enforcement Applicability | Determine applicable or candidate enforcement targets for required policy from available network-area and enforcement knowledge, exposing unresolved applicability without claiming a proven route or computing reachability. |
+| C28 | C55 | Target-Specific Required Policy | Derive the required policy for applicable enforcement targets from authorized access and known address and applicability facts, exposing unresolved material prerequisites rather than claiming execution readiness. |
+| C32 | C55 | Vendor-Specific Policy Representation | Prepare semantically faithful vendor-specific representations of target required policy or applicable technical corrections, identifying representation limitations and unresolved prerequisites. |
+| C56 | — | Policy Comparison and Correction | Assess differences between required and configured policy and support justified technical corrections while preserving the distinct meaning of traffic evidence. |
+| C29 | C56 | Configured Policy Interpretation | Interpret available configuration evidence into comparable configured permissions within its scope, time and coverage, making unsupported or uncertain interpretation explicit. |
+| C30 | C56 | Policy Reconciliation | Compare applicable required policy with interpreted configured permissions and correlate relevant observed evidence without conflating them; identify matching, missing, excess or incomparable permissions and distinguish uncertainty from confirmed discrepancies. |
+| C46 | C56 | Discrepancy Review | Support accountable review of confirmed discrepancies and evidence gaps to determine whether desired policy, technical realization or knowledge needs correction; retain the rationale without treating a discrepancy as change authorization. |
+| C31 | C56 | Technical Correction Preparation | Prepare applicable technical additions, modifications or removals and assess consistency with required policy and available evidence, exposing unresolved preconditions and rejecting unjustified correction candidates. |
+| C57 | — | Controlled Policy Execution and Verification | Support authorized changes to configured network access and establish their independently assessed policy outcome. |
+| C33 | C57 | Controlled Network Policy Changes | Support authorized direct or externally delegated changes to network access configuration, assess applicability before execution and retain attributable operation outcomes; exclude autonomous unauthorized correction. |
+| C34 | C57 | Independent Policy Reassessment | Independently reassess configured policy using fresh technical evidence after a change, distinguishing operation success from verified policy conformity and exposing remaining discrepancies or uncertainty. |
+| C58 | — | Impact, History and Accountability | Explain the potential consequences of connectivity changes, known historical states and accountable product actions and decisions. |
+| C35 | C58 | Connectivity Impact Assessment | Assess potential effects of changes on known communications, policies, resources and business dependencies, including criticality and uncertainty, without simulating network behavior. |
+| C45 | C58 | Historical Connectivity Reconstruction | Reconstruct and compare known historical connectivity states across catalogues, business needs, decisions, policy and evidence within available temporal coverage. |
+| C36 | C58 | Connectivity Reporting and Audit | Produce attributable connectivity and policy reports and audit actions, decisions, changes and knowledge-quality limitations for authorized users. |
+| C59 | — | External Knowledge and Process Integration | Exchange connectivity-relevant knowledge and governance or policy-operation information with external systems while retaining provenance and supporting basic standalone product use. |
+| C37 | C59 | Authoritative Knowledge Exchange | Exchange relevant catalogue, business, identity, authority and evidence knowledge with external sources and consumers, preserving source authority, mappings, provenance and uncertainty without requiring external catalogues for basic use. |
+| C44 | C59 | External Governance and Policy Operation Exchange | Exchange access requests, decisions, policy change requests, operation outcomes and verification results with applicable external approval, change and operational systems, preserving accountability and domain authority. |
 
-**Состояния scope:** `A` — семантика принята в направлении 2.0 (не гарантия полного UI/API/CRUD или production); `C` — кандидат на Product Discovery, без коммитмента; `O` — вне текущего принятого плана, не исключение из возможного целевого продукта. **Состояние реализации** оценивается отдельно по main и PR. Этапы: `R0` локальное policy-ядро, `R1` end-to-end MVP, `D` discovery без срока, `—` вне плана. Сценарии J01–J08 из исследовательской [карты пользовательских путей](../research/user-journeys.md) служат ориентиром трассировки, а не доказательством принятия требований.
+## Scope and interpretation
 
-| Классификация | Количество | Значение |
-|---|---:|---|
-| A | 14 | Принятое семантическое ядро, частичная либо ограниченная реализация допустима |
-| C | 15 | Требует независимого продуктового решения |
-| O | 9 | Вне текущего Roadmap; без Epics/Issues |
+- C14 describes the target optional business context from Vision; current specifications continue to require a Need reference until explicitly changed. Sufficient documented justification and authorized decisions remain necessary.
+- C11 and C43 identify reasons for review; C15 and C16 govern authorization changes. Withdrawal of authorization and removal of configured access remain distinct. C30 and C46 distinguish confirmed discrepancies from uncertainty; C31 and C33 do not treat discrepancy or incomplete materialization as authorization or execution readiness.
+- C39 consumes external test evidence. C27 assesses enforcement applicability from available knowledge; C29–C30 and C34 assess configured policy, not end-to-end reachability. Independent reachability computation, route computation, full topology discovery or modeling and active reachability testing remain excluded.
+- C21, C22, C39 and C24 describe evidence by its meaning; acquisition transport or format does not define a separate capability. C40 retains original artifacts independently of normalized evidence. C25 and C41 support reviewed enrichment rather than automatic acceptance or authorization.
+- Domain-specific history (C04, C07–C09, C11, C17, C42) preserves the knowledge or decision history of that responsibility. C45 reconstructs a combined historical connectivity view; C36 provides reporting and accountability. General infrastructure, identity, workflow, monitoring, business management and enterprise-wide analytics remain outside scope.
 
-## L1 → L2
+## Identity and historical references
 
-### Resource Management (C01–C04)
+The original C01–C38 definitions, classifications, delivery evidence and source links are preserved in the [previous map at the accepted Vision baseline](https://github.com/lehater/napms-2/blob/83bc977e150a2da1b474ecf2d2c5becc4e6c2772/docs/product/capability-map.md). The [Roadmap](roadmap.md) retains historical delivery decisions and evidence; the [capability inventory](../research/product-capability-inventory.md), [requirements traceability](../research/product-requirements-traceability.md), [user journeys](../research/user-journeys.md) and [Issue #80](https://github.com/lehater/napms-2/issues/80) retain historical references, not additional target commitments.
 
-**Пользовательские сценарии:** J01, J06. 
-
-| L2 | Назначение / решаемая проблема | Вход → результат | Scope | Этап | Delivery evidence |
-|---|---|---|:---:|:---:|---|
-| **C01 · Регистрация Resource** | Независимая от IP единица доступа | имя, scope → register → стабильный Resource | A | R1 | PR #67 |
-| **C02 · Endpoint и адресная реализация** | Сохранить идентичность при смене адреса/отсутствии IP | Resource → endpoint, set/clear address → текущий адрес/UNKNOWN | A | R1 | PR #67 |
-| **C03 · Scope, Site, ответственность** | Отделить принадлежность от допуска и контакта | Resource, организация → установить ответственность → контакт/аффилиация | C | D | Нет принятой delivery-задачи |
-| **C04 · История Resource** | Объяснить изменение адресов и владельцев | изменение → история и effective now → аудит | C | D | Нет принятой delivery-задачи |
-
-### Application Communication (C05–C07)
-
-**Пользовательские сценарии:** J01. 
-
-| L2 | Назначение / решаемая проблема | Вход → результат | Scope | Этап | Delivery evidence |
-|---|---|---|:---:|:---:|---|
-| **C05 · Профили коммуникаций** | Повторное использование сетевой семантики | смысл протокола → создать/найти профиль → Application | A | R1 | Issue #64 · PR #65 |
-| **C06 · Роли компонентов** | Описать участников, а не устройства | Application → описать Client/API роль → Component | A | R1 | Issue #64 · PR #65 |
-| **C07 · Directed Interaction и версии трафика** | Фиксировать семантику IP-протокола/портов и эволюцию | Component A/B → направленный контракт → versioned traffic | A | R1 | Issue #64 · PR #65; #72 / Draft PR #73 (расширение портов) |
-
-### Application Deployment (C08)
-
-**Пользовательские сценарии:** J01, J02. 
-
-| L2 | Назначение / решаемая проблема | Вход → результат | Scope | Этап | Delivery evidence |
-|---|---|---|:---:|:---:|---|
-| **C08 · Размещение Component** | Соединить шаблон и конкретный Resource | Component + Resource → размещение → стабильный deployment | A | R1 | Issue #64 · PR #65 |
-
-### Business Connectivity (C09–C11)
-
-**Пользовательские сценарии:** J01–J03. 
-
-| L2 | Назначение / решаемая проблема | Вход → результат | Scope | Этап | Delivery evidence |
-|---|---|---|:---:|:---:|---|
-| **C09 · Business Process** | Объяснять, ради чего нужна сеть | название, организация, критичность → процесс | A | R1 | PR #44 |
-| **C10 · Connectivity Need** | Отделить потребность от разрешённого доступа | процесс + interaction + участник → Need | A | R1 | PR #51 |
-| **C11 · Атрибуция/актуальность потребностей** | Увидеть риск потери обоснования и оценить влияние | Need + стороны + историчность → current/retired basis | C | D | Нет принятой delivery-задачи |
-
-### Authority Management (C12)
-
-**Пользовательские сценарии:** J02, J04. 
-
-| L2 | Назначение / решаемая проблема | Вход → результат | Scope | Этап | Delivery evidence |
-|---|---|---|:---:|:---:|---|
-| **C12 · Authority admission** | Различать право действовать, ответственность и разрешение трафика | actor/action/scope/time → admission → admitted/denied | A | R0/R1 | PR #5 |
-
-### Access Governance (C13–C17)
-
-**Пользовательские сценарии:** J02, J03. 
-
-| L2 | Назначение / решаемая проблема | Вход → результат | Scope | Этап | Delivery evidence |
-|---|---|---|:---:|:---:|---|
-| **C13 · Выбор доступных коммуникаций** | Предложить технически допустимые варианты вместо ручных UUID | source Resource → backend discovery → destination/traffic candidates | A | R1 | Issue #37 · PR #55 |
-| **C14 · Заявка на сетевой доступ** | Зафиксировать точный запрос с business basis | source/destination deployments + revision + Need → submit → PENDING | A | R0/R1 | PR #5 · Issue #37 / PR #55 |
-| **C15 · Формальное решение** | Отделить admission от ALLOWED/DENIED | PENDING + полномочие → решить → ALLOWED/DENIED | A | R0/R1 | PR #5 · PR #55 |
-| **C16 · PolicyRule и lifecycle** | Сохранить желаемый доступ и его effective state | ALLOWED + subject → Rule; change state → effective/non-effective | A | R0/R1 | Issue #36 · PR #5 / #55 |
-| **C17 · Ревизии правила, обоснования и история** | Не перезаписать текущий доступ pending-изменением | новая Revision/Need → proposal/decision → explainable history | C | D | Нет принятой delivery-задачи |
-
-### Policy Export (C18)
-
-**Пользовательские сценарии:** J04. 
-
-| L2 | Назначение / решаемая проблема | Вход → результат | Scope | Этап | Delivery evidence |
-|---|---|---|:---:|:---:|---|
-| **C18 · Vendor-neutral policy export** | Показать требуемые технические разрешения без firewall | effective Rules → coherent view → table/CSV READY/INCOMPLETE | A | R0/R1 | Issue #36 · PR #5 / #55 |
-
-### Connectivity Analysis (C19–C20)
-
-**Пользовательские сценарии:** J06. 
-
-| L2 | Назначение / решаемая проблема | Вход → результат | Scope | Этап | Delivery evidence |
-|---|---|---|:---:|:---:|---|
-| **C19 · Scoped Connectivity Inventory** | Ответить «что связано с моими ресурсами» | scope → агрегировать owner facts → связи/состояния | C | D | Нет принятой delivery-задачи |
-| **C20 · Traffic Checker** | Объяснить технический 5-tuple в бизнес-контексте | tuple → correlate sources → explanation/UNKNOWN/AMBIGUOUS | C | D | Нет принятой delivery-задачи |
-
-### Technical Access Evidence (C21–C25)
-
-**Пользовательские сценарии:** J05. 
-
-| L2 | Назначение / решаемая проблема | Вход → результат | Scope | Этап | Delivery evidence |
-|---|---|---|:---:|:---:|---|
-| **C21 · Сбор конфигурации устройств** | Получать зафиксированные факты настроенной сети | source + credentials + time → capture → technical payload | C | D | Нет принятой delivery-задачи |
-| **C22 · Импорт flow/IPFIX** | Узнать наблюдаемое взаимодействие | flow source/time → normalization → evidence | C | D | Нет принятой delivery-задачи |
-| **C23 · Файловый импорт** | Обрабатывать выгрузки без live устройства | file + declared provenance → normalized evidence | C | D | Нет принятой delivery-задачи |
-| **C24 · Нормализованное Technical Access Evidence** | Отделить наблюдение от разрешения и достоверности | captures → immutable source-qualified facts → queryable evidence | C | D | Нет принятой delivery-задачи |
-| **C25 · Evidence Access Recognition** | Сопоставлять фактические коммуникации с известными объектами | evidence → match → recognized/ambiguous/unresolved candidate | C | D | Нет принятой delivery-задачи |
-
-### Network Policy Realization (C26–C34)
-
-**Пользовательские сценарии:** J07. 
-
-| L2 | Назначение / решаемая проблема | Вход → результат | Scope | Этап | Delivery evidence |
-|---|---|---|:---:|:---:|---|
-| **C26 · Каталог firewall/targets** | Знать границы проверки и применения | device/source inventory → target state & identity | O | — | Нет принятой delivery-задачи |
-| **C27 · Enforcement placement / Network Context** | Локализовать кандидатов enforcement без ложного «маршрут доказан» | pair + network snapshot → 0..N кандидатов/unknown | O | — | Нет принятой delivery-задачи |
-| **C28 · Required Policy Materialization** | Построить целевую политику на конкретных enforcement targets | effective Rule + addresses + placement → target permits/unresolved | O | — | Нет принятой delivery-задачи |
-| **C29 · Provider Policy Interpreter** | Преобразовать ACL/config в сопоставимую configured-effective семантику | provider config + coverage/time → effective permits or unknown | O | — | Нет принятой delivery-задачи |
-| **C30 · Policy reconciliation** | Выявлять common/missing/excess и Uncomparable | required + configured → compare → Realized/Drift/Uncomparable | O | — | Нет принятой delivery-задачи |
-| **C31 · VerifiedChangeIntent** | Предложить безопасное дополнение отсутствующего доступа | missing + preconditions → additive ENSURE-PERMIT or reject | O | — | Нет принятой delivery-задачи |
-| **C32 · Provider renderer** | Получить vendor payload без потери семантики | verified intent + provider capabilities → artifact/digest/proof | O | — | Нет принятой delivery-задачи |
-| **C33 · Network operations** | Контролируемое внесение изменения с audit | artifact + authority + precheck → apply/postcheck → outcome | O | — | Нет принятой delivery-задачи |
-| **C34 · Повторная проверка convergence** | Не путать успех применения с достигнутым состоянием | apply → independent recapture → new compare → verified drift/realized | O | — | Нет принятой delivery-задачи |
-
-### Analytics & Reporting (C35–C36)
-
-**Пользовательские сценарии:** J08. 
-
-| L2 | Назначение / решаемая проблема | Вход → результат | Scope | Этап | Delivery evidence |
-|---|---|---|:---:|:---:|---|
-| **C35 · Connectivity impact** | Понять последствия изменения Need/Resource/Rule | change → impact composition → affected Process/Resources | C | D | Нет принятой delivery-задачи |
-| **C36 · Отчётность и аудит** | Объяснить состояние, изменения, пробелы доверия | provenance → reports/historical comparison | C | D | Нет принятой delivery-задачи |
-
-### Integration & Operations (C37–C38)
-
-**Пользовательские сценарии:** J08. 
-
-| L2 | Назначение / решаемая проблема | Вход → результат | Scope | Этап | Delivery evidence |
-|---|---|---|:---:|:---:|---|
-| **C37 · IdP/CMDB/authoritative sources** | Не подменять внешний источник локальной догадкой | external source → scoped mapped/imported knowledge → provenance | C | D | Нет принятой delivery-задачи |
-| **C38 · Диагностика и качество данных** | Делать сбои импорта, freshness и gaps видимыми | capture/import fail → diagnostic; history → support | C | D | Нет принятой delivery-задачи |
-
-## Правила трассировки и применения
-
-1. **Capability → сценарий → критерий приёмки → Epic/Issue → PR**: трассировать в обе стороны, не заводить новые Issues для уже доставленного результата. Одно Epic может развивать несколько Cxx; одна Cxx — несколькими независимыми срезами.
-2. Факт существования PR не равен пользовательской приёмке; `merged`, `Issue closed`, `accepted requirement` и `implemented` — отдельные статусы. Подробный учёт изменений ведётся в [Roadmap](roadmap.md) и GitHub.
-3. C13 принят как **контекстный выбор** ревизии/размещений для заявки, а не контракт универсального discovery API. C17 (изменение/отзыв PolicyRule) ещё требует отдельного решения; `DENIED` — отказ по заявке, не отзыв доступа.
-4. C26–C34 оставить видимыми как потенциальную network-realization цепочку. **Не создавать Epics/Issues, не назначать сроки и не обещать реальную настройку firewall.**
-5. Жизненный цикл NAPMS 2.0 расширяется вертикальными реальными срезами React → FastAPI → SQLite с серверными проверками полномочий; согласованные UX-ограничения видимости остаются поздней работой, но backend security действует сейчас.
-
-## Источники
-
-- [Исследовательский реестр 38 возможностей](../research/product-capability-inventory.md) и [traceability требований](../research/product-requirements-traceability.md)
-- [Сценарии J01–J08](../research/user-journeys.md)
-- [Продуктовая основа 2.0](../product.md), [доменная модель](../domain.md), [первый срез](../first-slice.md)
-- [NAPMS 1.0 — strategic capabilities](https://github.com/lehater/napms/blob/42481577fab7f795cf3a2118b7b6f1c3c075d066/docs/model/strategic/capabilities.yaml)
-- [Issue #74 — проектная структура](https://github.com/lehater/napms-2/issues/74)
+- C23 (file import) is retired as a standalone capability; its outcome is preserved by C21, C22, C39, C24 and C40. Historical C23 references remain resolvable through this note and the previous map. The ID is not reused.
+- C01–C22 and C24–C38 retain their core identities. C12 is complemented by C42 (authority maintenance); C14–C17 by C43 (access review); C24 by C40 (original artifacts); C25 by C41 (enrichment candidates); C30–C31 by C46 (discrepancy disposition); C36 by C45 (cross-domain historical reconstruction); C37 by C44 (external process exchange). C39 explicitly covers external test evidence.
+- C31 retains technical correction preparation and extends its historical additive-only scope to applicable modifications and removals, as agreed in Vision. C32 includes target policy representations as well as correction artifacts. These extensions do not imply that historical evidence covers the expanded outcomes.
+- C47–C59 identify the L1 abilities; existing L2 identifiers are not renumbered. Prior L1 headings and historical L3 proposals are not independent commitments under this contract.
