@@ -4,6 +4,7 @@
 - GitHub `main` is the accepted project state. Use separate branches, PRs and squash merge; never push directly to `main`.
 - Use `lehater/napms` only as a knowledge source. Do not copy its code, history or Harness.
 - Prefer KISS, YAGNI, and minimal, verifiable changes.
+- Prefer targeted tool queries and compact, task-relevant output. For large diagnostic results, return summaries, relevant excerpts, and evidence references; retain full details locally only when permitted. Preserve error evidence and expand the output when required for correctness, within task and privacy constraints.
 - When preparing, selecting, or updating tasks under the AI task workflow, read [the workflow policy](.ai/workflow.yaml) first and verify the relevant Issue and Project data in GitHub. Use `decompose` for preparation and `execute-task` for a Ready issue.
 - For a task-scoped Codex run with enabled Langfuse tracing (including refinement), the Coordinator/launcher prepares its Issue/Run identity using [the task tracing procedure](.ai/codex-task-tracing.md): preferably before launch, or as soon as an Issue is selected inside an active session, before its next Stop Hook. Missing tracing is not an execution gate.
 - For authorized Langfuse telemetry reads, use the separate [read-access procedure](.ai/langfuse-read-access.md); do not use task tracing/export setup as the API read path.
