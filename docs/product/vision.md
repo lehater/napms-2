@@ -1,93 +1,99 @@
 # NAPMS-2 — Product Vision
 
-**Статус:** PROPOSED — требуется принятие владельцем. Контракт: [Product Vision v0.1](../../engineering/contracts/product-vision.md).
+**Status:** PROPOSED — pending owner acceptance. Contract: [Product Vision v0.1](../../engineering/contracts/product-vision.md).
 
 ## Vision Statement
 
-NAPMS-2 — продукт управления обоснованной сетевой связностью в инфраструктуре организации. Он позволяет участникам определить, какие сетевые коммуникации необходимы бизнесу, запросить и авторизованно разрешить конкретный доступ, а затем получить актуальное и объяснимое представление требуемой сетевой политики, независимое от производителя сетевого оборудования.
+NAPMS-2 manages justified network connectivity in an organization's infrastructure. It connects business intent, authorized access decisions and technical evidence to form, explain and assess a vendor-neutral desired network access policy.
 
-Целевое изменение: вместо разрозненных описаний потребностей, разрешений и адресных правил — связанная картина того, какой доступ обоснован, кто и на каком основании его разрешил и насколько полно определены данные для его технической реализации.
+The intended change is to replace fragmented descriptions of communication needs, access approvals and technical rules with a coherent view of which access is justified, who authorized it, what is known about its technical realization and where discrepancies require attention.
 
 ## Target Users
 
-Рабочие продуктовые роли описывают потребности, а не модель IAM или организационную структуру. Один человек может совмещать роли при наличии соответствующих полномочий.
+These are product roles, not an IAM or organizational model. One person may perform several roles subject to the applicable authority.
 
-| Пользователь | Контекст работы и потребность |
+| User | Context and need |
 |---|---|
-| Куратор ресурсов и размещений | Поддерживает достоверные сведения о ресурсах, логических точках подключения, адресах и размещённых компонентах. |
-| Куратор коммуникационных профилей | Описывает повторно используемые направленные взаимодействия компонентов приложений независимо от конкретных размещений и IP. |
-| Владелец бизнес-процесса / ответственный за потребность | Фиксирует, для чего необходима коммуникация, в контексте бизнес-процесса. |
-| Инициатор доступа | Выбирает конкретных участников необходимой коммуникации и подаёт обоснованную заявку в пределах своих полномочий. |
-| Уполномоченный решающий субъект | Принимает решение о разрешении или отклонении заявки на основании её предмета и обоснования, с отдельной проверкой полномочий. |
-| Оператор сетевой политики | Получает текущую или выбранную требуемую политику, объясняет происхождение разрешений и определяет, достаточно ли адресных данных для дальнейшей обработки. |
+| Resource and deployment steward | Maintains reliable knowledge of resources, logical endpoints, addresses and deployed components. |
+| Communication profile steward | Describes reusable directed application-component interactions independently of deployments and IP addresses. |
+| Business process owner / need owner | Records why communication is needed in a business process, when that context is known. |
+| Access requester | Identifies the intended communication and initiates a justified request within their authority. |
+| Authorized decision maker | Evaluates the requested access and its justification and authorizes or rejects it. |
+| Network policy operator | Obtains and explains desired policy, evaluates address completeness, and investigates discrepancies with technical evidence. |
+| Network or security analyst | Imports and interprets technical artifacts, identifies candidate communications and supports reconciliation and review. |
 
-Роли выведены из принятых продуктовых сценариев и исторического исследования потребностей; подтверждение применимости в конкретной организации и фактического пользовательского эффекта ещё требуется. Дополнительные аудитории (инженер расследований, ИБ, администратор интеграций) связаны с исследовательскими направлениями ниже, а не считаются автоматически утверждёнными целевыми пользователями всех будущих функций.
+The initial roles derive from previously accepted scenarios and historical needs research; the analyst role follows the extended evidence-handling scope. Applicability in a particular organization and actual user outcomes remain to be validated.
 
 ## Problem and Needs
 
-Основная проблема — смешение трёх различных оснований сетевой связности: намеренной коммуникации, разрешения на конкретный доступ и её технического адресного представления. Это затрудняет повторное использование знаний о коммуникациях, делает происхождение правил неясным и связывает идентичность доступа с изменяемыми IP-адресами.
+Business intent, authorization, configured access and observed traffic are distinct facts. Treating them as interchangeable obscures the origin of access, creates dependence on changing IP addresses and makes existing infrastructure difficult to onboard or reconcile.
 
-| Потребность | Кого обслуживает / зачем |
+| Need | Beneficiary and purpose |
 |---|---|
-| Иметь устойчивое описание ресурсов, логических endpoint и известных адресов | Куратор и оператор; изменение или отсутствие адреса не должно уничтожать смысл доступа. |
-| Описывать коммуникации приложений независимо от экземпляров и связать их с конкретными размещениями | Куратор профилей, куратор ресурсов, инициатор; повторно использовать знание о том, какие участники и трафик требуются. |
-| Явно фиксировать бизнес-основание отдельно от разрешения | Владелец процесса, инициатор, решающий субъект; понимать, зачем нужен доступ, не превращая потребность в автоматическое разрешение. |
-| Находить подходящих участников, запрашивать и решать вопрос доступа с проверяемыми полномочиями | Инициатор и решающий субъект; не смешивать право выполнить действие с фактом разрешения коммуникации. |
-| Получать прослеживаемую актуальную политику и видеть неполноту сведений | Оператор и уполномоченные участники; понимать, что разрешено, почему, для кого и на какой момент оценено. |
+| Maintain stable resource and endpoint descriptions with known addresses | Stewards and operators; preserve the meaning of access despite address changes or missing data. |
+| Reuse application communication descriptions across deployments | Profile and resource stewards and requesters; identify the participants and traffic semantics. |
+| Record business needs independently of authorization, where known | Process owners, requesters and decision makers; explain the purpose of communication without turning a need into a permission. |
+| Initiate access from a business need, technical evidence or another justified initiative | Requesters and analysts; onboard existing infrastructure without first modeling every business process. |
+| Obtain explicit authorized decisions with traceable justification | Decision makers and requesters; distinguish authority to act from authorization of traffic. |
+| Obtain an explainable desired policy with visible address and business-context gaps | Operators and authorized users; understand what is authorized, why and for which evaluation time. |
+| Retain and interpret historical and current network artifacts | Analysts and operators; preserve provenance and enable subsequent analysis and reprocessing. |
+| Compare technical evidence with desired policy and identify discrepancies and uncertainty | Analysts, operators and decision makers; determine whether policy, technical realization or underlying knowledge requires correction. |
 
-Известная дополнительная потребность — изменение или прекращение ранее разрешённого доступа. Она отлична от отклонения новой заявки; целевой объём и семантика её удовлетворения остаются открытыми (Q1). Исторические потребности анализа наблюдаемой сети и проверки реализации политики вынесены на согласование (Q2–Q3).
+Changing or withdrawing existing access is a known additional need, distinct from rejecting a new request. Its long-term scope remains subject to Q1.
 
 ## Expected Value
 
-- Повторное использование знаний о коммуникациях приложений при работе с разными размещениями вместо повторного описания каждого доступа только через IP.
-- Объяснимость разрешений: участник может установить связь между конкретным разрешённым доступом, бизнес-потребностью, коммуникационным профилем и авторизованным решением.
-- Меньше неоднозначных, не обоснованных или ошибочно интерпретированных записей политики благодаря разделению потребности, полномочия, решения и технической готовности.
-- Пригодное для независимой дальнейшей обработки описание требуемой политики с явным отражением недостатка адресных данных; отсутствие данных не маскируется исчезновением разрешения.
+- Reuse knowledge of application communications across deployments instead of repeatedly defining access solely by IP address.
+- Explain authorized access through its subject, source, justification and decision; expose missing business context rather than inventing it.
+- Onboard existing infrastructure incrementally using technical evidence and authorized review.
+- Distinguish intended policy from configured and observed connectivity; identify differences and support informed corrective decisions.
+- Provide vendor-neutral desired policy suitable for further processing, with explicit address incompleteness rather than silently dropping access.
 
-Это ожидаемые результаты применения, а не измеренный эффект, гарантии сетевой безопасности или подтверждение готовности текущей реализации.
+These are expected outcomes, not measured benefits, guarantees of security or claims of implementation readiness.
 
 ## Product Concept
 
-NAPMS-2 связывает сведения о сетевых ресурсах и размещениях, семантику коммуникаций приложений, бизнес-потребности и авторизованные решения об открытии доступа. Продукт формирует и объясняет **требуемую** сетевую политику. Наличие разрешения само по себе не доказывает, что сеть настроена и трафик проходит.
+NAPMS-2 combines business-driven and evidence-driven access governance with policy assessment. It maintains the distinction between desired policy, configured permissions and observed communications.
 
-### Принятая концептуальная ответственность (ядро)
+### Product responsibility
 
-- Вход: описания ресурсов и логических endpoint, известная адресная реализация; повторно используемые профили Application/Component/Interaction/Revision и ComponentDeployment; BusinessProcess/ConnectivityNeed; полномочия участников, заявки и решения; выбранная область и момент оценки политики.
-- Ответственность: связать бизнес-основание и конкретных участников направленной коммуникации с проверяемым разрешением; сохранить происхождение решения и устойчивость его предмета при изменении адресной реализации; обеспечить авторизованный доступ к данным.
-- Выход: прослеживаемые заявки, решения и канонические правила разрешённого доступа; текущая либо выбранная vendor-neutral политика с идентичностью участников, семантикой трафика, известными адресами или явным признаком их отсутствия, происхождением и согласованным моментом оценки.
-
-Сохраняются принятые различия: бизнес-потребность ≠ разрешение; полномочия на подачу, решение и получение политики проверяются отдельно; DENIED новой заявки не означает технического DENY и не отзывает существующее разрешение; неполнота адресов не означает отсутствие разрешения. Конкретные доменные и интерфейсные обязательства остаются в действующих спецификациях, включая [доменную модель](../domain.md); здесь их контракты не переопределяются.
-
-### Границы и исследовательские направления
-
-Ядро выше является достаточным положительным определением продукта на текущей согласованной основе. Следующие положения сохраняют ранее зафиксированные различия между принятым направлением, Discovery и отсутствием обязательства по поставке.
-
-| Область | Диспозиция до решения владельца |
+| Area | Conceptual responsibility |
 |---|---|
-| Расширенная история ресурсов, ответственности и потребностей; управление прекращением доступа | Известные потребности / Discovery, не утверждённые в полном объёме. Q1. |
-| Инвентаризация связности, Checker, импорт и распознавание технических свидетельств, анализ рисков/истории, внешние источники identity/CMDB | Discovery; техническое наблюдение не является разрешением. Q2. |
-| Определение точек реализации, policy конкретного оборудования, сравнение требуемого и настроенного, изменение сети и независимая проверка | Вне текущего принятого плана; долгосрочная граница не определена. Q3. |
-| Production IAM, production-развёртывание, операционный мониторинг | Вне принятого локального MVP. Это не решение о постоянном исключении и не обязательство ближайшей поставки. Детали эксплуатации определяются при выборе соответствующей цели. |
+| Connectivity knowledge | Relate stable resources and endpoints, communication profiles, deployments, business processes and communication needs where known. |
+| Access governance | Identify the access subject and its origin; support justified requests, separate authority checks and explicit authorized decisions. Preserve the subject and decision provenance across address changes. |
+| Desired policy | Provide traceable requests, decisions and canonical authorized access rules; expose current or selected vendor-neutral policy with participant identities, traffic semantics, known addresses or explicit incompleteness, provenance and a consistent evaluation time. |
+| Technical evidence | Receive, register, retain and interpret artifacts such as historical firewall configurations, current firewall configurations and traffic observations. Preserve source, time and context and retain original artifacts independently of their interpretation. Relate interpreted evidence to known communications and expose unresolved or ambiguous matches. |
+| Policy assessment | Compare relevant interpreted evidence with the applicable desired policy; identify differences, evidence limitations and uncertainty. Support review of candidate changes to desired policy or its technical realization, or requests for clarification. |
 
-NAPMS-1 служит источником предметных знаний, а не обязательством воспроизвести его целевой объём, код, историю, архитектуру или Harness. Включение BPM/workflow engine, универсального IAM или управления всей инфраструктурой не следует из продуктового ядра. Новое обязательство требует отдельного обоснования.
+BusinessProcess and ConnectivityNeed are optional business context for a request in the **target product**. A request may originate from a business need, technical evidence or another justified initiative. Its subject and provenance must be identifiable; authorization requires sufficient documented justification and an authorized decision. Technical evidence alone is not authorization. Business context may be established or enriched later, and its absence must remain visible.
 
-### Открытые решения владельца и предположения
+Imported evidence can supply candidates for access requests after recognition and review; it does not directly create authorized rules. Evidence can also be compared against existing desired policy. A discrepancy alone does not determine which side should change. Submitting a discrepancy for access approval is one possible disposition, not a mandatory workflow. The exact disposition process and technical correction mechanism remain to be defined.
 
-| ID | Продуктовый вопрос | Влияние на карту |
+Historical configuration, current configuration and observed traffic have different meanings. A configuration snapshot is evidence of configured state within its scope and time, not proof of traffic reachability. Observed traffic is not proof of authorized access, and absence of observed traffic is not proof of denial. Comparisons must respect evidence type, coverage and time; incomparable cases remain explicit.
+
+Existing distinctions remain: a need is not permission; authority to request, decide and obtain policy is checked separately; rejection of a new request does not revoke existing access or imply technical DENY; incomplete addresses do not invalidate authorization. The target optional business context is a product decision, not an assertion that current implementation already supports it. Existing OpenSpec and [domain obligations](../domain.md) remain in effect until changed through the established workflow.
+
+### Scope boundaries and open decisions
+
+The responsibilities above define the target direction agreed or proposed for owner acceptance in this PR. They do not automatically promote all former candidate or out-of-plan capabilities, mandate the next release, or replace accepted system specifications.
+
+| ID | Boundary or question | Disposition |
 |---|---|---|
-| Q1 | Входит ли в долгосрочную ответственность NAPMS управляемое прекращение ранее разрешённого доступа и актуализация его бизнес-основания, либо продукт пока ограничен открытием и представлением действующей политики? | Определяет границу lifecycle доступа; подробный процесс и полномочия уточняются позднее. |
-| Q2 | Должен ли целевой продукт включать анализ фактической связности, технических свидетельств и расхождений (в том числе Checker, аудит/impact), или эти направления пока остаются Discovery без принятия в целевую карту? | Определяет дополнительные пользовательские задачи и границы анализа; конкретные источники, интеграции и глубина истории требуют дальнейшего уточнения при принятии направления. |
-| Q3 | Долгосрочно NAPMS ограничивается формированием/объяснением требуемой политики, включает проверку её реализации, или также отвечает за авторизованное изменение сетевой конфигурации с независимым подтверждением результата? | Определяет принципиальную границу ответственности за сеть. До решения не переводить прежние C26–C34 из «вне текущего плана» в принятый scope. |
+| Q1 | Access lifecycle and business basis | Whether managed withdrawal and ongoing review of existing justification are part of the target scope still needs explicit owner confirmation; recommended for inclusion. Detailed authority and history remain for later analysis. |
+| Q2 | Connectivity analysis | Artifact intake, retention, interpretation, recognition and comparison with desired policy are in target scope. Further Checker, inventory, risk/impact analysis, reporting, extended history and external identity/CMDB integration are not automatically accepted; refine their scope and priority separately. |
+| Q3 | Policy realization | Comparison and identification of candidate technical corrections are in target scope. Specific enforcement placement, provider-specific policy generation, change execution and independent post-change confirmation require further scope decisions. Automatic device configuration changes are not assumed. |
 
-Рабочее предположение: целевой контекст — организация с разделённой ответственностью за ресурсы, приложения, бизнес-процессы и сетевой доступ; конкретное распределение ролей, масштаб, количественные показатели, интеграции и эксплуатационные требования не установлены. Они не мешают описать принятое ядро, но не должны подменяться предположениями о production-готовности. Детальные вопросы (например, объём истории, выбор внешних источников, модель полномочий отзыва) следует решать при уточнении соответствующего принятого направления, а не утверждать здесь.
+Production IAM, production deployment and operational monitoring were outside the accepted local MVP; their future scope depends on delivery and operational goals. NAPMS-1 is a knowledge source, not a commitment to reproduce its code, history, architecture or Harness. Universal IAM, a generic workflow engine and management of all infrastructure are not implied by the product purpose.
 
-### Отношение к планированию
+Assumption: the target organization has distributed responsibility for resources, applications, business processes and network access. Role allocation, scale, metrics, integrations and operating requirements are not yet established. Resolve material scope decisions before claiming a complete target map; use bounded mapping for agreed scope and retain other candidates separately.
 
-Ближайшая цель — практически полезный работающий продукт, поставляемый реальными проверяемыми end-to-end срезами. Достаточный backend и HTTP API могут составлять ближайшую поставку без обязательного полноценного frontend. Это направление разработки, а не ограничение долгосрочного Vision. Выбор конкретных целей, целевого состояния, последовательности поставок, критериев реализации и MVP-границ принадлежит [Product Roadmap](roadmap.md) и последующему планированию после оценки возможностей. Серверная авторизация и предметные инварианты сохраняются.
+### Delivery planning
 
-### Основания
+The immediate goal is a useful, verifiable working increment. Backend and HTTP API may be sufficient for the next delivery without a mandatory full frontend. Delivery goals, release scope, sequence and acceptance evidence belong to the [Product Roadmap](roadmap.md) and subsequent planning. Server-side authorization, domain invariants and end-to-end verification remain necessary.
 
-- [Исходный Product Vision и Roadmap на baseline](https://github.com/lehater/napms-2/blob/b3feecdb4c02ce40f6fdb2a1d645e5a6ed84611a/docs/product/roadmap.md): принятое ядро, вход/выход, MVP и Discovery.
-- [Историческая продуктовая основа](../product.md): назначение, пользователи, потребности и явно принятые решения NAPMS-2; подтверждения NAPMS-1 сами по себе не означают принятия в NAPMS-2.
-- [User Journeys](../research/user-journeys.md): реконструкция J01/J02/J04 для ядра, J03/J05–J08 как основания открытых вопросов, с учётом статуса исторических гипотез и последующих решений.
-- [Engineering Profile](../../engineering/README.md), [PR #183 — принятие и disposition](https://github.com/lehater/napms-2/pull/183#issuecomment-7307210143): отделение Vision от поставки, сохранение прежних границ и идентификаторов карты при её последующей актуализации.
+### Basis
+
+- [Previous Product Vision and Roadmap](https://github.com/lehater/napms-2/blob/b3feecdb4c02ce40f6fdb2a1d645e5a6ed84611a/docs/product/roadmap.md) and [historical product foundation](../product.md).
+- [Existing Capability Map](capability-map.md) and [User Journeys](../research/user-journeys.md): prior accepted, candidate and out-of-plan distinctions; historical scenarios are not automatic commitments.
+- [Engineering Profile](../../engineering/README.md) and [PR #183 disposition](https://github.com/lehater/napms-2/pull/183#issuecomment-7307210143).
+- Owner clarifications on technical artifact intake, comparison and optional business context (2026-12-01), recorded in [PR #184](https://github.com/lehater/napms-2/pull/184).
