@@ -1,6 +1,6 @@
 # NAPMS-2 — Product Capability Map
 
-**Status:** PROPOSED — identifier migration only; the target content and [Product Vision](vision.md) were accepted in [PR #185](https://github.com/lehater/napms-2/pull/185). Contract: [Product Capability Map v0.2](../../engineering/contracts/capability-map.md).
+**Status:** PROPOSED — identifier migration only; the target content and [Product Vision](vision.md) were accepted in [PR #185](https://github.com/lehater/napms-2/pull/185). Contract: [Product Capability Map v0.2](../engineering/contracts/capability-map.md).
 
 This hierarchy describes the target abilities of NAPMS-2 within the agreed Vision, including its stakeholder needs, IN SCOPE responsibilities and OUT OF SCOPE boundaries. NAPMS-2 is the implicit root. The map describes product outcomes, independently of implementation and delivery. The Vision's product principles and current accepted specifications remain applicable; target intent does not amend existing obligations.
 
