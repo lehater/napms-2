@@ -6,7 +6,7 @@
 
 Define the desired user and organizational outcomes that guide target-state selection, gap analysis, the Product Roadmap and validation of delivered value.
 
-Inputs: [Product Vision](vision.md), including stakeholder needs and the target scope revision proposed in this PR, and the [Capability Map](capability-map.md). The map describes target abilities; goals explain why achieving selected outcomes matters. Multiple capabilities may contribute to a goal, and a capability may support multiple goals. [Operational Scenarios](operational-scenarios.md) preserve the context and rationale for these outcomes. Assessment evidence and user needs inform selection and prioritization. This document states candidate outcomes; scope changes are recorded in the accompanying Vision and Capability Map revision, and current capability coverage is not asserted.
+Inputs: [Product Vision](vision.md), including stakeholder needs and the target scope revision proposed in this PR, and the [Capability Map](capability-map.md). The map describes target abilities; goals explain why achieving selected outcomes matters. Multiple capabilities may contribute to a goal, and a capability may support multiple goals. [Operational Scenarios](operational-scenarios.md) preserve the context and rationale for these outcomes. User needs and relevant evidence inform selection and prioritization; existing implementation may be inventoried when useful. This document states candidate outcomes; scope changes are recorded in the accompanying Vision and Capability Map revision, and current capability coverage is not asserted.
 
 ## Long-term target outcome (North Star)
 
@@ -117,10 +117,10 @@ PG-09 concerns explainability of communications and their business/technical sig
 ## Use in product planning
 
 1. Confirm the beneficiary, problem, desired outcome, relevant scope and evidence of value for selected goals.
-2. Use goals and the Capability Map with evidence-based AS-IS assessment to select a bounded Target State. Identify gaps material to that outcome and plan a useful increment in the [Product Roadmap](roadmap.md).
+2. Use goals and the Capability Map to select a bounded Target State. Consider existing implementation evidence when it materially informs the decision; a complete AS-IS assessment is not a prerequisite. Identify gaps material to that outcome and plan a useful increment in the [Product Roadmap](roadmap.md).
 3. Validate the delivered increment against the selected outcome, relevant operational scenarios and its agreed success criteria. Refine goals as actual feedback becomes available.
 
-Do not require detailed goals or metrics for every capability before delivering useful increments. No goal is yet selected as the next delivery objective by this document. The CAP-05 assessment pilot remains a separate proposal.
+Do not require detailed goals or metrics for every capability before delivering useful increments. No goal is yet selected as the next delivery objective by this document. The CAP-05 assessment pilot remains separate historical research ([PR #186](https://github.com/lehater/napms-2/pull/186)); it does not select an increment.
 
 ## Basis
 

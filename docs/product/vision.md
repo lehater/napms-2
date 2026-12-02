@@ -1,6 +1,6 @@
 # NAPMS-2 — Product Vision
 
-**Status:** PROPOSED — accepted target baseline from [PR #185](https://github.com/lehater/napms-2/pull/185), with the transitional-permission scope extension agreed for preparation in owner discussion on 2026-12-02; joint review and final acceptance of this revision pending. Contract: [Product Vision v0.1](../../engineering/contracts/product-vision.md).
+**Status:** PROPOSED — accepted target baseline from [PR #185](https://github.com/lehater/napms-2/pull/185), with the transitional-permission scope extension agreed for preparation in owner discussion on 2026-12-02; joint review and final acceptance of this revision pending. Contract: [Product Vision v0.1](../engineering/contracts/product-vision.md).
 
 ## Vision Statement
 
@@ -109,14 +109,14 @@ Detailed authority, scope identity, versioning, validity and retirement criteria
 
 The immediate goal is a useful, verifiable working increment. Prefer an initial read-only relationship with equipment, including preparation of changes for independent external application and verification using fresh evidence. Direct device writes remain in target scope, not a prerequisite for useful initial delivery; select their delivery only after demonstrated demand, value, operational responsibility and acceptable risk. No advance implementation of write infrastructure is required solely by inclusion in the target scope. Backend and HTTP API may be sufficient for the next delivery without a mandatory full frontend. Production deployment, production IAM integration, operating requirements, delivery goals, release scope, sequence and acceptance evidence belong to subsequent planning and the [Product Roadmap](roadmap.md). Server-side authorization, domain invariants and end-to-end verification remain necessary.
 
-Target scope is not a claim of implementation or a commitment to the next release. Existing OpenSpec and [domain obligations](../domain.md) remain effective until explicitly changed through the established workflow. The [Capability Map](capability-map.md) represents proposed target abilities; [Product Goals](goals.md) describes candidate outcomes, including the onboarding rationale; the Roadmap retains historical planning classifications until separately revised after acceptance and assessment.
+Target scope is not a claim of implementation or a commitment to the next release. Existing OpenSpec and [domain obligations](../domain.md) remain effective until explicitly changed through the established workflow. The [Capability Map](capability-map.md) represents proposed target abilities; [Product Goals](goals.md) describes candidate outcomes, including the onboarding rationale; the Roadmap retains historical planning classifications until separately revised after separate planning decisions.
 
 ### Basis
 
 - [Previous Product Vision and Roadmap](https://github.com/lehater/napms-2/blob/b3feecdb4c02ce40f6fdb2a1d645e5a6ed84611a/docs/product/roadmap.md) and [historical product foundation](../product.md).
 - [Historical Capability Map](https://github.com/lehater/napms-2/blob/83bc977e150a2da1b474ecf2d2c5becc4e6c2772/docs/product/capability-map.md) and [User Journeys](../research/user-journeys.md): prior accepted, candidate and out-of-plan distinctions; historical scenarios are not automatic commitments.
 - [NAPMS-1 strategic capabilities](https://github.com/lehater/napms/blob/42481577fab7f795cf3a2118b7b6f1c3c075d066/docs/model/strategic/capabilities.yaml).
-- [Engineering Profile](../../engineering/README.md) and [PR #183 disposition](https://github.com/lehater/napms-2/pull/183#issuecomment-7307210143).
+- [Engineering Profile](../engineering/README.md) and [PR #183 disposition](https://github.com/lehater/napms-2/pull/183#issuecomment-7307210143).
 - Owner clarifications and scope agreement on 2026-12-01, recorded in [PR #184](https://github.com/lehater/napms-2/pull/184); subsequent capability audit [checkpoint 1](https://github.com/lehater/napms-2/pull/185#issuecomment-7323202279), [checkpoint 2](https://github.com/lehater/napms-2/pull/185#issuecomment-7324110504) and [checkpoint 3](https://github.com/lehater/napms-2/pull/185#issuecomment-7324348662), with checkpoint 3 superseding earlier A01/A11 proposals.
 
 - Owner discussion of transitional permission governance and soft onboarding on 2026-12-02, recorded in [PR #189](https://github.com/lehater/napms-2/pull/189); final acceptance of this scope revision remains pending.
