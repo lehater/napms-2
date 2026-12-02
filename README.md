@@ -125,6 +125,7 @@ cd web && npm run test:semantic
 источником данных работающего UI и не подменяют API ответы.
 
 Документация:
+- [Обзор документации и навигация](docs/README.md)
 - [Доменная модель](docs/domain.md)
 - [UI/IA Baseline v0.2](docs/research/ui-baseline-v0.2/README.md)
 - [OpenSpec ACC ревизий](openspec/changes/acc-revision-traffic-clauses/specs/application-catalog/spec.md)
