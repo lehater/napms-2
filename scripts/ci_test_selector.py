@@ -84,21 +84,27 @@ def docs_change(change):
     return change.status in {"M", "A"} and docs_path(path)
 
 
-def verify_doc_rename_modes(changes, base, head):
-    """R100 compares content; Git can report it even when the execute bit changes."""
+def verify_doc_renames(changes, base, head):
+    """Git's R100 score alone guarantees neither identical blobs nor mode."""
     renames = [change.paths for change in changes if change.status == "R100" and docs_change(change)]
     if not renames:
         return
+    blobs_by_revision = []
     for revision, paths in zip((base, head), zip(*renames)):
         entries = subprocess.check_output(
             ["git", "ls-tree", "-z", revision, "--", *paths], cwd=ROOT, stderr=subprocess.PIPE,
         )
-        regular_paths = {
-            entry.partition(b"\t")[2].decode("utf-8")
-            for entry in entries.split(b"\0") if entry.startswith(b"100644 blob ")
-        }
-        if regular_paths != set(paths):
+        blobs = {}
+        for entry in entries.split(b"\0"):
+            metadata, _, path = entry.partition(b"\t")
+            if metadata.startswith(b"100644 blob "):
+                blobs[path.decode("utf-8")] = metadata.split()[2]
+        if blobs.keys() != set(paths):
             raise ValueError("documentation rename must keep regular non-executable files")
+        blobs_by_revision.append(blobs)
+    old_blobs, new_blobs = blobs_by_revision
+    if any(old_blobs[old] != new_blobs[new] for old, new in renames):
+        raise ValueError("documentation rename must keep identical content")
 
 
 def targeted_web_e2e(change):
@@ -357,7 +363,7 @@ def main():
              args.base, args.head, "--"], cwd=ROOT, stderr=subprocess.PIPE,
         )
         changes = parse_diff(change_data)
-        verify_doc_rename_modes(changes, args.base, args.head)
+        verify_doc_renames(changes, args.base, args.head)
         scope = classify_changes(changes)
         plan = select(changes, mapping, sha=sha,
                       mapping_sha=hashlib.sha256(raw).hexdigest(),

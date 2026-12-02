@@ -8,7 +8,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from ci_required import evaluate
-from ci_test_selector import Change, MAP, classify_changes, docs_path, parse_diff, select, verify_doc_rename_modes
+from ci_test_selector import Change, MAP, classify_changes, docs_path, parse_diff, select, verify_doc_renames
 
 
 class ImpactSelectorTests(unittest.TestCase):
@@ -109,7 +109,7 @@ class ImpactSelectorTests(unittest.TestCase):
                 self.assertTrue(scope.fallback)
                 self.assertEqual(select(changes, self.mapping)["mode"], "FULL")
 
-    def test_exact_rename_rejects_executable_mode(self):
+    def test_r100_rename_requires_identical_blob_and_regular_mode(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
 
@@ -121,7 +121,8 @@ class ImpactSelectorTests(unittest.TestCase):
             old, new = root / "engineering/README.md", root / "docs/engineering/README.md"
             git("init", "--quiet")
             old.parent.mkdir()
-            old.write_text("unchanged documentation\n", encoding="utf-8")
+            lines = [f"Documentation line {i}\n" for i in range(100)]
+            old.write_text("".join(lines), encoding="utf-8")
             git("add", ".")
             base = git("write-tree").decode().strip()
             new.parent.mkdir(parents=True)
@@ -131,12 +132,20 @@ class ImpactSelectorTests(unittest.TestCase):
             changes = parse_diff(git("diff", "--name-status", "-z", "-M", base, head))
             self.assertTrue(classify_changes(changes).docs_only)
             with patch("ci_test_selector.ROOT", root):
-                verify_doc_rename_modes(changes, base, head)
+                verify_doc_renames(changes, base, head)
+                new.write_text("".join(reversed(lines)), encoding="utf-8")
+                git("add", ".")
+                reordered = git("write-tree").decode().strip()
+                self.assertEqual(parse_diff(git("diff", "--name-status", "-z", "-M", base, reordered)), changes)
+                with self.assertRaisesRegex(ValueError, "identical content"):
+                    verify_doc_renames(changes, base, reordered)
+                new.write_text("".join(lines), encoding="utf-8")
+                git("add", ".")
                 git("update-index", "--chmod=+x", str(new.relative_to(root)))
                 executable = git("write-tree").decode().strip()
                 self.assertEqual(parse_diff(git("diff", "--name-status", "-z", "-M", base, executable)), changes)
                 with self.assertRaises(ValueError):
-                    verify_doc_rename_modes(changes, base, executable)
+                    verify_doc_renames(changes, base, executable)
 
     def test_non_ascii_documentation_path_is_safe(self):
         self.assertTrue(docs_path("docs/архитектура.md"))
