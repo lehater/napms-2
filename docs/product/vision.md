@@ -1,6 +1,6 @@
 # NAPMS-2 — Product Vision
 
-**Status:** PROPOSED — target scope and capability audit decisions agreed in owner discussion on 2026-12-01; final joint document review and acceptance pending. Contract: [Product Vision v0.1](../../engineering/contracts/product-vision.md).
+**Status:** PROPOSED — target scope and capability audit decisions agreed in owner discussion on 2026-12-01; final joint document review and acceptance pending. Contract: [Product Vision v0.1](../engineering/contracts/product-vision.md).
 
 ## Vision Statement
 
@@ -115,5 +115,5 @@ Target scope is not a claim of implementation or a commitment to the next releas
 - [Previous Product Vision and Roadmap](https://github.com/lehater/napms-2/blob/b3feecdb4c02ce40f6fdb2a1d645e5a6ed84611a/docs/product/roadmap.md) and [historical product foundation](../product.md).
 - [Historical Capability Map](https://github.com/lehater/napms-2/blob/83bc977e150a2da1b474ecf2d2c5becc4e6c2772/docs/product/capability-map.md) and [User Journeys](../research/user-journeys.md): prior accepted, candidate and out-of-plan distinctions; historical scenarios are not automatic commitments.
 - [NAPMS-1 strategic capabilities](https://github.com/lehater/napms/blob/42481577fab7f795cf3a2118b7b6f1c3c075d066/docs/model/strategic/capabilities.yaml).
-- [Engineering Profile](../../engineering/README.md) and [PR #183 disposition](https://github.com/lehater/napms-2/pull/183#issuecomment-7307210143).
+- [Engineering Profile](../engineering/README.md) and [PR #183 disposition](https://github.com/lehater/napms-2/pull/183#issuecomment-7307210143).
 - Owner clarifications and scope agreement on 2026-12-01, recorded in [PR #184](https://github.com/lehater/napms-2/pull/184); subsequent capability audit [checkpoint 1](https://github.com/lehater/napms-2/pull/185#issuecomment-7323202279), [checkpoint 2](https://github.com/lehater/napms-2/pull/185#issuecomment-7324110504) and [checkpoint 3](https://github.com/lehater/napms-2/pull/185#issuecomment-7324348662), with checkpoint 3 superseding earlier A01/A11 proposals.

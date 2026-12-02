@@ -1,0 +1,22 @@
+# NAPMS-2 Documentation
+
+This is the human entry point for project documentation. [Documentation structure](structure.md) defines directory responsibilities and canonical artifact locations.
+
+## Start here
+
+| Topic | Document |
+|---|---|
+| Product purpose, stakeholders and scope | [Product Vision](product/vision.md) |
+| Target product capabilities | [Capability Map](product/capability-map.md) |
+| Delivery planning and historical results | [Product Roadmap](product/roadmap.md) |
+| Engineering activities and artifact responsibilities | [Engineering Profile](engineering/README.md) |
+| Artifact contracts | [Product Vision](engineering/contracts/product-vision.md), [Capability Map](engineering/contracts/capability-map.md) |
+| Existing system and domain baseline | [Domain model](domain.md), [first slice](first-slice.md) |
+| Accepted system obligations and proposed changes | [OpenSpec](../openspec/) |
+| Product and system research | [Research](research/) |
+| UI documentation and semantic contract | [UX](ux/), [technical contracts](contracts/README.md) |
+| Verification evidence | [Evidence](evidence/) |
+| Engineering improvement planning | [SDLC improvement roadmap](engineering/sdlc-improvement-roadmap.md) |
+| Local setup and development commands | [Repository README](../README.md) |
+
+Target intent, accepted system obligations and implementation evidence have different responsibilities. A linked historical document is not automatically a current product commitment. Use the applicable canonical source and its acceptance evidence in GitHub.

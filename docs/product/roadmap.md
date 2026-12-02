@@ -14,7 +14,9 @@
 
 ## Этапы и результаты
 
-| Этап | Проверяемый продуктовый результат | Capabilities | Статус / подтверждения |
+**Исторические ссылки на capabilities:** в таблице ниже сохранены коды `Cxx` и смысл прежней карты, действовавшей при планировании этих этапов (см. [предыдущую карту](https://github.com/lehater/napms-2/blob/83bc977e150a2da1b474ecf2d2c5becc4e6c2772/docs/product/capability-map.md)). Для сопоставления с текущими `CAP-*` используйте раздел исторических ссылок [Capability Map](capability-map.md#identity-and-historical-references). Исторические результаты и объём поставки не означают полного покрытия расширенных capabilities и не пересматриваются при смене кодировки.
+
+| Этап | Проверяемый продуктовый результат | Capabilities (legacy) | Статус / подтверждения |
 |---|---|---|---|
 | **R0 · Локальное ядро** | AccessRequest → PENDING → ALLOWED/DENIED → один canonical PolicyRule → scoped JSON/CSV | C12, C14–C16, C18 | Реализовано в [PR #5](https://github.com/lehater/napms-2/pull/5), затем расширено [PR #55](https://github.com/lehater/napms-2/pull/55). Исторический локальный срез |
 | **R1 · Реальный сквозной MVP** | Созданные пользователем Resource/Endpoint, Profile/Component/Interaction/Deployment, BusinessProcess/Need → выбор участников → Request → Decision → Rule → выбранный и текущий policy export | C01–C02, C05–C10, C12–C16, C18 | Реализация объединена в main ([#44](https://github.com/lehater/napms-2/pull/44), [#51](https://github.com/lehater/napms-2/pull/51), [#55](https://github.com/lehater/napms-2/pull/55), [#65](https://github.com/lehater/napms-2/pull/65), [#67](https://github.com/lehater/napms-2/pull/67)). Владелец принял результат [в PR #55](https://github.com/lehater/napms-2/pull/55#issuecomment-6864315294); остаётся формально связать/закрыть Issues #36/#37 и проверить Project #6 |
