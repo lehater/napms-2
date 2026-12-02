@@ -12,18 +12,20 @@ This is a tailored project view informed by SEBoK and software engineering pract
 
 | Area | Activity | Main inputs | Results |
 |---|---|---|---|
-| System Concept Definition | Product definition | Owner intent, stakeholder needs, evidence | Product Vision, Product Scope, Product Goals |
-| System Concept Definition | Business analysis | Vision, scope, needs | Capability Map |
+| System Concept Definition | Product definition | Owner intent, stakeholder needs, evidence, operational scenarios | Product Vision, Product Scope, Product Goals |
+| System Concept Definition | Business analysis | Owner and stakeholder operational knowledge, Vision, scope, needs, evidence | Operational Scenarios, Capability Map |
 | Product Planning (project adaptation) | Coverage assessment | Capability Map, implementation evidence | Capability Assessment (AS-IS), uncertainties |
 | Product Planning | Select and prioritize outcome | Goals, map, assessment | Target State, Gap Analysis, Product Roadmap |
-| System Definition | Systems analysis | Selected capabilities, needs, constraints | System Context, Functional Model, Use Cases, System Requirements |
+| System Definition | Systems analysis | Selected capabilities, needs, relevant operational scenarios, constraints | System Context, Functional Model, Use Cases, System Requirements |
 | System Definition | Domain modeling | Domain evidence, needs, behavior | Domain Model, Business Rules |
 | System Definition | Architecture and design | Requirements, functions, domain model | Architecture, design, interface contracts |
 | System Realization | Implementation and integration | Accepted obligations, design, prepared work | Working increment, code, configuration |
-| System Realization | Verification and validation | Needs, requirements, behavior, increment | Tests and evidence of conformity and fitness |
+| System Realization | Verification and validation | Needs, requirements, relevant operational scenarios, behavior, increment | Tests and evidence of conformity and fitness |
 | Deployment and Operations | Delivery, use, feedback | Verified increment, operating context | Deployment, operational evidence and feedback |
 
 Stakeholder needs and goals inform one another; requirements can constrain and be refined by modeling. Functional, domain and scenario models evolve together. Product Scope defines product responsibility; System Context defines the system boundary and external environment. A separate document is warranted only where it serves a consumer.
+
+[Operational Scenarios](../docs/product/operational-scenarios.md) preserve operational problems, actors, context, intended use and outcomes at concept-definition level. They inform needs, goals, capabilities, selected-slice analysis and validation iteratively; a scenario may span multiple actors, external activities and many Use Cases. They are not system requirements or a new mandatory stage. Use the minimal scenario contract in the scenario document itself; deepen only where a consumer needs it.
 
 Capability Map owns capabilities and sub-capabilities. Functional Model owns functions and subfunctions; functions may support multiple capabilities. Requirements are identifiable obligations, not synonyms for either. Record obligations in their canonical OpenSpec or other accepted artifact without duplication.
 
