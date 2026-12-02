@@ -12,6 +12,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MAP = ROOT / "ci/test-impact-map.json"
 
+# Exact relocations from PR #188. The legacy paths have no general docs rule.
+LEGACY_DOC_RENAMES = {
+    (f"engineering/{name}", f"docs/engineering/{name}")
+    for name in (
+        "README.md",
+        "contracts/capability-map.md",
+        "contracts/product-vision.md",
+        "research/capability-map.md",
+        "research/engineering-activity-model.md",
+        "research/product-vision.md",
+    )
+}
+
 
 @dataclass(frozen=True)
 class Change:
@@ -59,6 +72,41 @@ def docs_path(path):
     return False
 
 
+def docs_change(change):
+    if change.status == "R100":
+        return change.paths in LEGACY_DOC_RENAMES
+    if len(change.paths) != 1:
+        return False
+    path = change.paths[0]
+    if path == "AGENTS.md":
+        # Verify still checks the bootstrap file; application and web do not use it.
+        return change.status == "M"
+    return change.status in {"M", "A"} and docs_path(path)
+
+
+def verify_doc_renames(changes, base, head):
+    """Git's R100 score alone guarantees neither identical blobs nor mode."""
+    renames = [change.paths for change in changes if change.status == "R100" and docs_change(change)]
+    if not renames:
+        return
+    blobs_by_revision = []
+    for revision, paths in zip((base, head), zip(*renames)):
+        entries = subprocess.check_output(
+            ["git", "ls-tree", "-z", revision, "--", *paths], cwd=ROOT, stderr=subprocess.PIPE,
+        )
+        blobs = {}
+        for entry in entries.split(b"\0"):
+            metadata, _, path = entry.partition(b"\t")
+            if metadata.startswith(b"100644 blob "):
+                blobs[path.decode("utf-8")] = metadata.split()[2]
+        if blobs.keys() != set(paths):
+            raise ValueError("documentation rename must keep regular non-executable files")
+        blobs_by_revision.append(blobs)
+    old_blobs, new_blobs = blobs_by_revision
+    if any(old_blobs[old] != new_blobs[new] for old, new in renames):
+        raise ValueError("documentation rename must keep identical content")
+
+
 def targeted_web_e2e(change):
     """Only modified existing top-level specs are safe for local targeted E2E."""
     return (change.status == "M" and len(change.paths) == 1
@@ -93,22 +141,19 @@ def classify_changes(changes):
         for path in change.paths:
             safe_path(path)
 
-    docs_only = all(
-        len(change.paths) == 1 and docs_path(change.paths[0])
-        and change.status in {"M", "A", "D"}
-        for change in changes
-    )
+    docs_only = all(docs_change(change) for change in changes)
     fallback = False
     web = False
     opencode_test = False
     paths = set()
 
     for change in changes:
+        documentary = docs_change(change)
         for path in change.paths:
             paths.add(path)
             if path == "tests/test_opencode_role_catalog.py":
                 opencode_test = True
-            if docs_path(path):
+            if documentary:
                 continue
             if change.status != "M" or len(change.paths) != 1:
                 fallback = True
@@ -188,7 +233,7 @@ def index_map(mapping):
             if not isinstance(path, str):
                 raise ValueError("invalid path type")
             safe_path(path)
-            if path in by_path or docs_path(path):
+            if path in by_path or docs_change(Change("M", (path,))):
                 raise ValueError("duplicate or ambiguous mapping path")
             by_path[path] = item
     return groups, by_path
@@ -214,13 +259,15 @@ def select(changes, mapping, sha="unknown", mapping_sha="unknown", target_exists
         if not changes:
             reasons.add("No change records")
         for change in changes:
+            for path in change.paths:
+                safe_path(path)
+            if docs_change(change):
+                impacted.add("documentation-and-specification")
+                continue
             if change.status not in ("M", "A") or len(change.paths) != 1:
                 reasons.add("Unknown, deleted or renamed input: " + change.status)
                 continue
-            path = safe_path(change.paths[0])
-            if docs_path(path):
-                impacted.add("documentation-and-specification")
-                continue
+            path = change.paths[0]
             rule = by_path.get(path)
             if rule is None:
                 reasons.add("Unmapped file: " + path)
@@ -316,6 +363,7 @@ def main():
              args.base, args.head, "--"], cwd=ROOT, stderr=subprocess.PIPE,
         )
         changes = parse_diff(change_data)
+        verify_doc_renames(changes, args.base, args.head)
         scope = classify_changes(changes)
         plan = select(changes, mapping, sha=sha,
                       mapping_sha=hashlib.sha256(raw).hexdigest(),
