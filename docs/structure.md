@@ -35,8 +35,10 @@ Paths are repository-relative. Proposed locations are conventions for future wor
 | Methodological research | `docs/engineering/research/` |
 | Product Vision, Stakeholder Needs, Product Scope | `docs/product/vision.md` |
 | Capability Map | `docs/product/capability-map.md` |
-| Product Goals, Target State, Gap Analysis, Product Roadmap | `docs/product/roadmap.md` where sufficient; split only on demonstrated need. Goals and planning details require separate product acceptance. |
-| Capability Assessment (AS-IS) | `docs/product/capability-assessment.md` when a canonical assessment is accepted; proposals and evidence may be linked rather than copied. |
+| Product Goals | `docs/product/goals.md` |
+| Operational Scenarios | `docs/product/operational-scenarios.md` (concept definition; distinct from system-level Use Cases) |
+| Target State, Gap Analysis, Product Roadmap | `docs/product/roadmap.md` where sufficient; split only on demonstrated need. Planning details require separate product acceptance. |
+| Capability Assessment (AS-IS), optional | `docs/product/capability-assessment.md` if a canonical assessment is needed and accepted; existing research may be linked rather than copied. Not a prerequisite for target product definition. |
 | System Context, Functional Model | `docs/system/` when needed; no prescribed file per logical item. |
 | Domain Model, Business Rules | Existing `docs/domain.md`; later relocation requires explicit reference reconciliation. Normative obligations remain in their accepted specifications. |
 | Use Cases and scenarios | Existing applicable specifications and scenario documents; new canonical system-level descriptions belong in `docs/system/` if needed. |

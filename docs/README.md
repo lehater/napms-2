@@ -8,6 +8,8 @@ This is the human entry point for project documentation. [Documentation structur
 |---|---|
 | Product purpose, stakeholders and scope | [Product Vision](product/vision.md) |
 | Target product capabilities | [Capability Map](product/capability-map.md) |
+| Desired user and organizational outcomes | [Product Goals](product/goals.md) |
+| Operational context and intended use | [Operational Scenarios](product/operational-scenarios.md) |
 | Delivery planning and historical results | [Product Roadmap](product/roadmap.md) |
 | Engineering activities and artifact responsibilities | [Engineering Profile](engineering/README.md) |
 | Artifact contracts | [Product Vision](engineering/contracts/product-vision.md), [Capability Map](engineering/contracts/capability-map.md) |
