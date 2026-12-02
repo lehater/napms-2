@@ -1,10 +1,14 @@
 """Contracts for the read-only CI impact selector, with no third-party dependencies."""
 
 import json
+import subprocess
+import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
-from ci_test_selector import Change, MAP, classify_changes, docs_path, parse_diff, select
+from ci_required import evaluate
+from ci_test_selector import Change, MAP, classify_changes, docs_path, parse_diff, select, verify_doc_renames
 
 
 class ImpactSelectorTests(unittest.TestCase):
@@ -52,6 +56,96 @@ class ImpactSelectorTests(unittest.TestCase):
                          "openspec/changes/foo/.openspec.yaml", status="A")
         self.assertEqual(plan["mode"], "SELECTED")
         self.assertEqual(self.selected(plan), {"checks:validate", "checks:semantic"})
+
+    def test_pr_188_cumulative_docs_diff(self):
+        changes = parse_diff(
+            b"M\0AGENTS.md\0M\0README.md\0A\0docs/AGENTS.md\0A\0docs/README.md\0"
+            b"R100\0engineering/README.md\0docs/engineering/README.md\0"
+            b"R100\0engineering/contracts/capability-map.md\0docs/engineering/contracts/capability-map.md\0"
+            b"R100\0engineering/contracts/product-vision.md\0docs/engineering/contracts/product-vision.md\0"
+            b"R100\0engineering/research/capability-map.md\0docs/engineering/research/capability-map.md\0"
+            b"R100\0engineering/research/engineering-activity-model.md\0"
+            b"docs/engineering/research/engineering-activity-model.md\0"
+            b"R100\0engineering/research/product-vision.md\0docs/engineering/research/product-vision.md\0"
+            b"M\0docs/product/capability-map.md\0M\0docs/product/vision.md\0A\0docs/structure.md\0"
+        )
+        scope = classify_changes(changes)
+        plan = select(changes, self.mapping, sha="test-candidate")
+        self.assertTrue(scope.docs_only)
+        self.assertFalse(scope.fallback)
+        self.assertEqual(scope.local_profile, "full")  # Keep local rename behavior.
+        self.assertEqual(plan["mode"], "SELECTED")
+        self.assertEqual(self.selected(plan), {"checks:validate", "checks:semantic"})
+        self.assertEqual(evaluate({
+            "EVENT": "pull_request", "IS_DRAFT": "false", "CHANGES": "success",
+            "DOCS_ONLY": str(scope.docs_only).lower(), "PLAN_MODE": plan["mode"],
+            "CANDIDATE_SHA": plan["candidate_sha"], "GITHUB_SHA": "test-candidate",
+            "APPLICATION": "skipped", "WEB": "skipped", "VALIDATE": "success", "SEMANTIC": "success",
+        }), (True, []))
+
+        for path in ("src/napms/http.py", "unknown.py", ".github/workflows/verify.yml"):
+            with self.subTest(path=path):
+                mixed = (*changes, Change("M", (path,)))
+                self.assertFalse(classify_changes(mixed).docs_only)
+                self.assertEqual(select(mixed, self.mapping)["mode"], "FULL")
+
+    def test_unsafe_documentation_operations_fall_back(self):
+        for raw in (
+            b"R099\0engineering/README.md\0docs/engineering/README.md\0",
+            b"R100\0engineering/other.md\0docs/engineering/other.md\0",
+            b"R100\0engineering/README.md\0docs/engineering/other.md\0",
+            b"R100\0src/old.py\0docs/new.md\0",
+            b"R100\0docs/old.md\0unknown/new.md\0",
+            b"R100\0docs/old.md\0docs/new.md\0",
+            b"C100\0engineering/README.md\0docs/engineering/README.md\0",
+            b"D\0docs/README.md\0",
+            b"A\0AGENTS.md\0",
+            b"T\0AGENTS.md\0",
+        ):
+            with self.subTest(raw=raw):
+                changes = parse_diff(raw)
+                scope = classify_changes(changes)
+                self.assertFalse(scope.docs_only)
+                self.assertTrue(scope.fallback)
+                self.assertEqual(select(changes, self.mapping)["mode"], "FULL")
+
+    def test_r100_rename_requires_identical_blob_and_regular_mode(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+
+            def git(*args):
+                return subprocess.check_output(
+                    ("git", *args), cwd=root, stderr=subprocess.PIPE,
+                )
+
+            old, new = root / "engineering/README.md", root / "docs/engineering/README.md"
+            git("init", "--quiet")
+            old.parent.mkdir()
+            lines = [f"Documentation line {i}\n" for i in range(100)]
+            old.write_text("".join(lines), encoding="utf-8")
+            git("add", ".")
+            base = git("write-tree").decode().strip()
+            new.parent.mkdir(parents=True)
+            old.rename(new)
+            git("add", "-A")
+            head = git("write-tree").decode().strip()
+            changes = parse_diff(git("diff", "--name-status", "-z", "-M", base, head))
+            self.assertTrue(classify_changes(changes).docs_only)
+            with patch("ci_test_selector.ROOT", root):
+                verify_doc_renames(changes, base, head)
+                new.write_text("".join(reversed(lines)), encoding="utf-8")
+                git("add", ".")
+                reordered = git("write-tree").decode().strip()
+                self.assertEqual(parse_diff(git("diff", "--name-status", "-z", "-M", base, reordered)), changes)
+                with self.assertRaisesRegex(ValueError, "identical content"):
+                    verify_doc_renames(changes, base, reordered)
+                new.write_text("".join(lines), encoding="utf-8")
+                git("add", ".")
+                git("update-index", "--chmod=+x", str(new.relative_to(root)))
+                executable = git("write-tree").decode().strip()
+                self.assertEqual(parse_diff(git("diff", "--name-status", "-z", "-M", base, executable)), changes)
+                with self.assertRaises(ValueError):
+                    verify_doc_renames(changes, base, executable)
 
     def test_non_ascii_documentation_path_is_safe(self):
         self.assertTrue(docs_path("docs/архитектура.md"))
