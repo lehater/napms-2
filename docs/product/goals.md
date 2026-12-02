@@ -6,7 +6,7 @@
 
 Define the desired user and organizational outcomes that guide target-state selection, gap analysis, the Product Roadmap and validation of delivered value.
 
-Inputs: [Product Vision](vision.md), including agreed scope and stakeholder needs, and the [Capability Map](capability-map.md). The map describes target abilities; goals explain why achieving selected outcomes matters. Multiple capabilities may contribute to a goal, and a capability may support multiple goals. Assessment evidence and user needs inform selection and prioritization. This document neither changes the agreed scope nor declares current capability coverage.
+Inputs: [Product Vision](vision.md), including stakeholder needs and the target scope revision proposed in this PR, and the [Capability Map](capability-map.md). The map describes target abilities; goals explain why achieving selected outcomes matters. Multiple capabilities may contribute to a goal, and a capability may support multiple goals. Assessment evidence and user needs inform selection and prioritization. This document states candidate outcomes; scope changes are recorded in the accompanying Vision and Capability Map revision, and current capability coverage is not asserted.
 
 ## Long-term target outcome (North Star)
 
@@ -91,9 +91,9 @@ When NAPMS-2 starts with an empty domain authorization policy, existing configur
 
 **Contributing capabilities:** CAP-01, CAP-02, CAP-03, CAP-04, CAP-05, CAP-06, CAP-07, CAP-08, CAP-09, CAP-10 and CAP-11 as applicable.
 
-### Onboarding strategy candidates — open product-scope question
+### Onboarding strategy candidates
 
-Two transition strategies serve PG-12. They are candidate scenarios, not approved requirements or an amendment to the accepted Vision.
+Two transition strategies serve PG-12. They are candidate scenarios within the proposed Vision scope revision, not approved implementation requirements.
 
 - **Hard transition:** collect and interpret evidence, obtain domain knowledge and authorize necessary communications before a planned change to strict enforcement in a selected scope. Observation duration alone cannot establish completeness. Use profiles, owner declarations, known schedules, contingency needs and existing policy evidence as applicable; plan and authorize cutover, rollback and operational safeguards.
 - **Soft transition:** preserve explicitly agreed, scoped temporary configured permissions while gradually replacing them with justified authorized coverage and deliberately excluding reviewed unnecessary or unacceptable coverage. Neither an empty NAPMS authorization policy nor enabling NAPMS implies changing existing enforcement or opening any-to-any access. Preserve existing effective permitted coverage and safeguards unless an independently authorized change is intended.
@@ -130,7 +130,7 @@ The transition is complete in a declared scope when the residual transitional co
 
 Rare scheduled, disaster-recovery or emergency communications may be absent from observations. Zero hits cannot prove no remaining legitimate need or justify removal. Incorporate declared needs, owner review, risk acceptance and controlled change/rollback. The duration is determined by the responsible specialists; it is not a product-prescribed training period. Progress measures should distinguish known authorized coverage, unresolved transitional coverage, deliberate exclusions, incomparable coverage and technical retirement without implying guaranteed uninterrupted service or reachability.
 
-#### Candidate capability — Transitional Policy Management (PROPOSED)
+#### CAP-10.05 — Transitional Policy Management (PROPOSED revision)
 
 **Purpose:** enable accountable preservation, progressive replacement and retirement of explicitly accepted transitional permissions while bringing a defined enforcement scope under justified network access governance.
 
@@ -142,29 +142,15 @@ Rare scheduled, disaster-recovery or emergency communications may be absent from
 
 **Contributing capabilities:** CAP-06.04 (configured policy interpretation), CAP-06.05 (communication set operations), CAP-07 (domain recognition and enrichment), CAP-04 (authority and access governance), CAP-05 (desired authorized policy), CAP-08 (analysis), CAP-09 (enforcement applicability), CAP-10 (policy reconciliation and controlled changes). These remain responsible for their existing concerns; the candidate does not duplicate their operations or introduce a second authorization policy.
 
-**Proposed placement:** a child of CAP-10 is a candidate placement, subject to inter-capability review. No permanent capability identifier or map amendment is assigned. A broader generic policy-exception mechanism may be considered later only if demonstrated additional use cases warrant it.
+**Placement:** CAP-10.05 under CAP-10 in the accompanying proposed map revision. The map is the canonical capability definition; this section explains its PG-12 rationale and candidate usage. A broader generic policy-exception mechanism is deferred until demonstrated additional demand.
 
-#### Cross-contract alignment — proposed scope decision
+#### Cross-contract alignment
 
-Review against accepted Vision and Capability Map at `0779c8cf513c39655fc21c13de76c7e0def61650` identifies a target-scope gap, not an implementation deficiency. PG-12 expresses the value; the existing map provides semantic operations, recognition, authority, required policy generation, comparison and controlled technical changes, but does not own the lifecycle of approved transitional preservation constraints.
-
-**Recommended decision (owner approval pending):** include governance of scoped transitional exceptions in the target product. NAPMS maintains attributable decisions and lifecycle state, distinguishes valid preservation constraints from unresolved or expired exceptions, and supports controlled retirement. Direct device execution is not a prerequisite: changes may be prepared for an external operator under existing capabilities. Reject an observation-only target as insufficient for the discussed workflow, although observation and advisory output may be a useful initial delivery slice.
-
-**Proposed Vision addition:** within policy reconciliation and change management, support accountable onboarding of existing or newly installed enforcement configurations by governing explicitly approved, scoped temporary preservation of configured permissions, assessing progressive replacement by justified authorized coverage and preparing controlled retirement. Keep transitional exceptions separate from domain-authorized access; retain visible excess coverage, authority, validity, provenance and uncertainty. Do not automatically grant or remove network access.
-
-**Proposed Capability Map delta (not yet applied):**
-
-- Extend CAP-10 parent responsibility to include governed transition exceptions.
-- Candidate child `CAP-10.05` (provisional identifier only), **Transitional Policy Management**: govern the accountable lifecycle of explicitly accepted, scoped transitional configured permissions, including individual or bulk designation, validity and preservation constraints, assessment of replacement by authorized coverage or controlled exclusion, and retirement with attributable evidence and unresolved conditions.
-- Clarify CAP-10.01 output: distinguish excess relative to required authorized policy from the disposition of that excess under valid transitional exceptions; preserve incomparable cases. A transition exception never changes the required authorized policy.
-- Clarify CAP-10.03 preconditions: respect valid scoped preservation constraints; propose safe replacement or retirement where supported, without widening coverage, suppressing mandatory restrictions or silently restoring withdrawn authorization. Expired, altered or ambiguous exceptions require explicit disposition, not automatic continued acceptance or automatic deletion.
-- CAP-04.01/.02 provide scoped authority and admission; CAP-10.05 owns exception decisions and history, not CAP-04.04 domain access decisions. CAP-05 remains the source of authorized and required policy; CAP-06.04/.05 provide semantic interpretation and set operations; CAP-10.02/.04 retain discrepancy review and authorized execution. No new top-level capability, generalized exception framework, or changes to domain authorization requirements are proposed.
+Owner agreed on 2026-12-02 to prepare the scope extension and CAP-10.05 placement; final joint review and acceptance remain pending. The accompanying [Vision](vision.md) and [Capability Map](capability-map.md) changes address the gap identified at accepted baseline `0779c8cf513c39655fc21c13de76c7e0def61650`. NAPMS owns the lifecycle of scoped transitional exceptions; direct device execution is not required for initial useful delivery. CAP-10.01 assesses replacement and excess relative to required policy separately from exception disposition; CAP-10.03 consumes valid preservation constraints. Ordinary domain authorization obligations remain unchanged.
 
 **P0 acceptance conditions:** preserve the resolved-subject and sufficient-justification invariant for ordinary domain authorizations; keep exception approval distinct from traffic authorization and change execution authority; compare comparable effective coverage and retain evidence of restrictions, order and scope; do not infer replacement from shadowing or missing observations; preserve independently authorized coverage and prevent withdrawal/expiry from falling through to a permissive exception.
 
-**P1 follow-up questions:** appropriate authority and separation of duties for exception decisions, identity/versioning and bulk scope, review/expiry and safe treatment of stale exceptions, evidence requirements for retirement, and feasible rule attribution and representation on selected devices. These belong to subsequent domain, functional and requirements analysis, not a predetermined architecture.
-
-**Open decision:** approve or reject the proposed expansion of target scope and CAP-10 placement before changing accepted Vision or Capability Map. No permanent ID, OpenSpec change, automatic permissive startup, automatic authorization, autonomous opening/removal, physical rule-fragmentation requirement, observation period, device behavior or delivery priority is approved here.
+**P1 follow-up questions:** appropriate authority and separation of duties for exception decisions, identity/versioning and bulk scope, review/expiry and safe treatment of stale exceptions, evidence requirements for retirement, and feasible rule attribution and representation on selected devices. These belong to subsequent domain, functional and requirements analysis, not a predetermined architecture. No OpenSpec change, automatic permissive startup, automatic authorization, autonomous opening/removal, physical rule-fragmentation requirement, observation period, device behavior or delivery priority is approved here.
 
 ## Other candidate goals
 
@@ -198,4 +184,4 @@ Do not require detailed goals or metrics for every capability before delivering 
 - Accepted [Product Vision and Capability Map, PR #185](https://github.com/lehater/napms-2/pull/185).
 - [Hierarchical capability identifiers, PR #187](https://github.com/lehater/napms-2/pull/187).
 - [Engineering Profile, PR #183](https://github.com/lehater/napms-2/pull/183).
-- Owner discussion of goal candidates, communication explainability and manipulation, resource-scoped responsibility and authority, justified access, the long-term ideal, and distributed onboarding. The hard/soft transition scenarios and broad temporary exception boundary are explicitly unresolved scope questions. Detailed formulations and measures remain proposals for review, not final owner acceptance.
+- Owner discussion of goal candidates, communication explainability and manipulation, resource-scoped responsibility and authority, justified access, the long-term ideal, and distributed onboarding. The hard/soft transition scenarios are candidate delivery scenarios; the transitional exception scope revision is proposed jointly for review, with detailed authority and operational behavior unresolved. Detailed formulations and measures remain proposals for review, not final owner acceptance.
