@@ -18,6 +18,16 @@ Identify the product and reference the Vision, agreed scope and needs. One Markd
 
 Scope clarification, Basis (source or rationale), and Notes are optional fields or referenced notes when needed. Every capability must have an explainable basis; an explicit reference or rationale is required when the basis is not evident from the agreed inputs. Enabling capabilities may be justified through the abilities or constraints they support. Security abilities can be capabilities; cross-cutting obligations belong to requirements.
 
+## Capability boundaries and decomposition
+
+- Capability: what the product can do to enable a distinct, meaningful and assessable outcome. A capability may depend on other capabilities; independent execution or standalone commercial value is not required.
+- Operational scenario or use case: how an actor achieves a goal by using one or more capabilities, potentially in a particular sequence or combination. One capability can support many scenarios; one scenario can use many capabilities. Keep scenarios in their owning artifacts and reference capabilities rather than duplicating them in the map.
+- Function: behavior that realizes or supports a capability. Requirements specify obligations, constraints and quality properties; architecture specifies how the system is organized. Neither a function, requirement nor implementation element is automatically a separate capability.
+- Decompose by semantic responsibility and outcome, not by workflow steps, input sources, output formats, filters, actors or implementation components. Group related abilities at a consistent abstraction level; do not introduce a separate capability for each variant of an existing ability without a distinct outcome or responsibility.
+- For a proposed composite capability, identify the outcome and responsibility not already covered by its contributing capabilities. If the proposal only combines existing abilities to accomplish a particular goal, record it as a scenario instead. If it adds a meaningful ability (for example, managing a persistent coordinated workflow or its accountable state), it may be justified as a capability.
+- Check candidate boundaries against neighboring capabilities: identify what each owns, what it consumes or produces, and what it does not own when the distinction matters. Reuse shared abilities rather than duplicate them under different scenario names. Dependencies and shared use do not imply parent-child relationships.
+- Distinguish target-scope decisions from delivery prioritization. A deferred but justified target ability may remain in the map; an unsubstantiated candidate remains a proposal until its need and scope are established. Do not remove obligations or stakeholder needs merely because a scenario is reclassified.
+
 ## Structure and identity
 
 - The logical root is the product. Every node is a capability; one parent per non-root node. Parent expresses semantic decomposition, not implementation, sequencing or dependency. No cycles or duplicate IDs.
@@ -35,6 +45,7 @@ Scope clarification, Basis (source or rationale), and Notes are optional fields 
 | P0 | Known material needs assigned to product responsibility are covered or explicitly dispositioned; unresolved material scope/coverage questions are visible and prevent unsupported completeness claims. |
 | P1 | Capabilities have distinct, meaningful and assessable outcomes; parent-child decomposition is coherent and sufficiently complete at the selected depth. |
 | P1 | Inclusion is justified by Vision, scope and needs, directly or indirectly; implementation and channels do not drive identity. |
+| P1 | The hierarchy decomposes capabilities by semantic responsibility and outcome, not scenario sequence or variants. Composite nodes add a meaningful ability beyond reuse of existing capabilities; overlapping responsibilities are resolved or explicitly identified. |
 | P2 | Consistent terminology, stable identifiers and readable organization. |
 
 Record PASS, FAIL or NOT ASSESSED with evidence/findings. Jointly review Vision and map; resolve P0/P1 findings before accepting the pair for capability assessment. P2 may be deferred. Coverage is relative to agreed scope and known needs, not proof of an exhaustive future product.
