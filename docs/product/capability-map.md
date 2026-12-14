@@ -1,6 +1,6 @@
 # NAPMS-2 — Product Capability Map
 
-**Status:** ACCEPTED TARGET — owner-confirmed L1 revision, 2026-12-14; no implementation or release commitment. CAP-06 and CAP-12 L2 refinements reflect owner-confirmed responsibility boundaries and are pending integration. Further L2 decomposition is selective and not yet complete. Contract: [Product Capability Map](../engineering/contracts/capability-map.md).
+**Status:** ACCEPTED TARGET — owner-confirmed L1 revision, 2026-12-14; no implementation or release commitment. CAP-06 and CAP-12 L2 refinements reflect owner-confirmed responsibility boundaries, effective upon integration. Further L2 decomposition is selective and not yet complete. Contract: [Product Capability Map](../engineering/contracts/capability-map.md).
 
 This hierarchy describes target product abilities within [Product Vision](vision.md) and supports [Product Goals](goals.md). NAPMS-2 is the implicit root. Decomposition reflects responsibility and meaningful outcomes, not scenario sequence or implementation.
 
