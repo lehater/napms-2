@@ -31,14 +31,25 @@ A person may play several roles. Existing System Context actors remain unchanged
 | UC-03 | Access Source Snapshots | Workbench User | F-28 |
 | UC-04 | Normalize Source Data | Workbench User | F-29, F-30, F-28 |
 | UC-05 | Restructure Communication Set | Workbench User | F-32 |
-| UC-06 | Compose Communication Sets | Workbench User | F-32 |
+| UC-06 | Derive Communication Set | Workbench User | F-32 |
 | UC-07 | Compare Communication Sets | Workbench User | F-32 |
 | UC-08 | Save Communication Set | Workbench User | F-31 |
 | UC-09 | Access Saved Communication Sets | Workbench User | F-31 |
 | UC-10 | Manage Saved Communication Sets | Workbench User | F-31 |
 | UC-11 | Export Normalized Data | Workbench User | F-33 |
+| UC-12 | Create Communication Set | Workbench User | F-31/F-32 input admission; direct normalized input |
 
 Lifecycle goal groupings and identities are provisional; distinct goals may be split when elaborating. Operand selection and direct normalized input are candidate reusable interaction paths, not mandatory acquisition or persistence steps. No mandatory end-to-end sequence is implied.
+
+## Workbench composition and future domain-assisted operations
+
+Owner clarification: the Workbench supports iterative, user-directed assembly of communication sets from fragments of multiple sources, not a prescribed linear workflow. Users can compare sets, reuse common or differing coverage, filter, combine, manually add or exclude coverage, and save selected intermediate or final results. The intended product also supports domain-assisted mass processing of otherwise anonymous address-based communication data.
+
+Candidate catalog refinement (pending detailed review): UC-06 derives coverage from one or more operands, including semantic filtering and manually supplied additions/exclusions. UC-07 makes matching and differing coverage available as reusable set values where requested. UC-12 represents direct creation of valid normalized input (including an empty value with defined interpretation), without mandatory source snapshots or persistence. It is not a new function; validation responsibility remains to be elaborated. Any valid intermediate set can be reused without saving; transformations do not mutate inputs. The generalized construction scenario composes use cases, not a mandatory workflow or history entity.
+
+Future cross-capability scenario (outside the current CAP-06.07–06.10 / CAP-12.01–12.02 analysis): take selected normalized sets, recognize full/partial/ambiguous/unresolved associations with resources, applications, deployments and interactions using CAP-07 and CAP-01/02 knowledge; optionally compare with selected comparable configured or required authorized coverage (CAP-05/06 and relevant CAP-08/09 context); inspect and filter by supported associations and analysis findings; derive a selected semantic subset and continue normal Workbench operations, saving or exporting when desired. See OS-05 and PG-10. This is a candidate integrated scenario, not an accepted extension of this stage or a new CAP-12 responsibility.
+
+Recognition and analysis findings are distinct from membership semantics. Domain-based selection must not silently include unrecognized portions or discard ambiguity; exact selection criteria and handling of partial or conflicting associations require later analysis. Recognition alone does not authorize communications, change coverage, or create authoritative catalogue facts. No generic annotation engine, persistent enriched-set entity, mandatory region-level lineage, or cross-capability architecture is selected here. The current slice remains usable without any domain recognition.
 
 ## Modeling continuation
 
