@@ -39,6 +39,7 @@ A person may play several roles. Existing System Context actors remain unchanged
 | UC-11 | Export Normalized Data | Workbench User | F-33 |
 | UC-12 | Create Communication Set | Workbench User | F-31/F-32 input admission; direct normalized input |
 | UC-13 | Discover Data by Content | Workbench User | F-28/F-31/F-32 (candidate; coverage gap to review) |
+| UC-14 | Explore and Profile Data | Workbench User | F-28/F-31/F-32 (candidate; coverage gap to review) |
 
 Lifecycle goal groupings and identities are provisional; distinct goals may be split when elaborating. Operand selection and direct normalized input are candidate reusable interaction paths, not mandatory acquisition or persistence steps. No mandatory end-to-end sequence is implied.
 
@@ -143,14 +144,34 @@ The actor can inspect accessible normalized snapshot objects, including individu
 - Preliminary traceability: F-28/F-31 retrieval and F-32 semantic relations; CAP-06.08, CAP-12.01/.02; OS-05, PG-04/10. Current models do not explicitly define corpus-wide content discovery or source-native content search. Review functional coverage and minimally elaborate responsibilities if needed before acceptance; do not presume the existing models fully specify this behavior or create a new capability without demonstrated need.
 - Status: owner-raised need recorded; separate UC-13 and detailed search scope proposed for owner review. Not a delivery commitment.
 
+## Research adoption and discovery/exploration refinement (proposed details)
+
+Owner accepted [PR #209](https://github.com/lehater/napms-2/pull/209) research at [d9a0ec4f](https://github.com/lehater/napms-2/commit/d9a0ec4ff6caf19a3fd383ca72c6016c3fae1cec); [consumer review](https://github.com/lehater/napms-2/pull/209#issuecomment-7730267980) ACCEPT with R209-01–03 nonblocking; [owner acceptance record](https://github.com/lehater/napms-2/pull/209#issuecomment-7730384691). Research is evidence, not normative requirements. Retain R01–R28 as analysis cross-reference and W1–W10 as candidate sufficiency scenarios alongside S1–S6. The current modeling baseline remains c6948e8d for accepted functional/domain semantics; integrating a research-only document does not amend them.
+
+UC-13 refinement (R05/R18, W1): a reference Communication Set may be a search criterion; identify equivalent, containing, contained or overlapping eligible sets using applicable exact coverage relations. Direction of containment and scope of evaluation are explicit. Similar profile summaries do not establish equality. Return independently identifiable objects and match context; inspect/select whole objects or deliberately derive matching fragments through UC-06. Distinguish unevaluated/unavailable/incompatible data from negative matches. Access restrictions apply to previews, summaries and counts as well as payloads. Retain source-native text search separately from semantic coverage search.
+
+### UC-14 — Explore and Profile Data (R06/R07/R23; proposed)
+
+- Goal / primary actor: Workbench User understands the composition, characteristics and limitations of selected unfamiliar data, independently of a preformulated search predicate or intended transformation.
+- Preconditions: accessible artifact, normalized object, named set or valid transient working value; applicable read/processing authority. Trigger: need to understand available data or assess its usefulness.
+- Success guarantee: meaningful characteristics and available material context are accessible, with units, evaluation scope and limitations; actor can refine focus and choose content for subsequent operations.
+- Minimal guarantee: inspection does not mutate input; inaccessible or unsupported characteristics are not fabricated; incomplete or sampled evaluation is not represented as exact full coverage; protected details are not disclosed.
+- Main success scenario: (1) actor selects data; (2) system presents applicable composition characteristics and available source/interpretation context; (3) actor examines relevant dimensions or relationships; (4) actor refines focus, inspects relevant content or identifies a subset to derive explicitly through UC-06; (5) actor can conclude inspection or continue with selected data.
+- Profile categories: representation (e.g. number of described regions); semantic coverage (address families, address/port ranges, protocols and applicable joint relationships); source context (assertion meaning, scope, source/observation time); interpretation/evidence limitations. Raw/native content inspection does not establish normalized coverage. Exact supported measures and units are requirements decisions. Region counts depend on representation, are not traffic frequency or set cardinality; marginal projections do not determine joint coverage. No obligation to enumerate elementary communications or introduce unrestricted statistics.
+- Task-relative fitness extension (R07/R23, W3/W6): actor specifies intended use or explicit expectation; system exposes relevant available validity, context, completeness, time, provenance and comparability facts, including gaps and reasons; use applicable UC-07/06 exact relation/subset checks for specified coverage criteria. A valid set can be unsuitable for a task; system does not invent a universal quality score or establish policy compliance/reachability without the relevant capabilities and evidence. Independent invocation of inspection for a fitness question is supported; separate assessment UC only if a distinct outcome beyond inspection and explicit checks is demonstrated.
+- Extensions: unknown or unavailable original; unsupported or not applicable characteristic; known empty set; partial or ambiguous context; exact result unavailable; actor changes focus. Distinguish an empty result from an unavailable measure. No generic per-region attribution, profiling engine architecture, mandatory history, new persisted profile entity or UI design.
+- Traceability: R06/R07/R23, W2/W3/W6; OS-05; F-28/F-31/F-32 plausible responsibility bases, explicit descriptive characterization and transient input scope to be reviewed before model acceptance. CAP-06.08 and CAP-12.01/.02 as applicable. Domain-based enrichment and contextual policy assessment remain adjacent responsibilities.
+
 ## Modeling continuation
 
 1. Confirm actor–goal catalog, particularly distinct restructuring, composition and comparison goals.
 2. Sources, acquisition and retrieval — owner-confirmed.
 3. Normalization, source object selection and direct normalized input admission — proposed for owner review.
-4. Elaborate set operations and named set lifecycle.
-5. Elaborate external representation.
-6. Verify S1–S6, applicable authority/accountability, exceptions and traceability.
-7. Prepare a Draft PR for independent and owner review.
+4. Discovery and exploration (UC-13/14), including task-relative fitness — proposed for owner review.
+5. Resolve minimal organization/curation and reusable criteria (R08–R10); review required model responsibilities.
+6. Elaborate set operations, independent fragment outputs, mass processing patterns (R209-01) and named set lifecycle; clarify working-value availability (R21) and context (R23).
+7. Elaborate external representation.
+8. Verify S1–S6 and research W1–W10 as applicable, authority/accountability, exceptions and traceability; reconcile demonstrated functional gaps.
+9. Prepare a Draft PR for independent and owner review.
 
 Apply the [follow-up domain review](https://github.com/lehater/napms-2/pull/208#issuecomment-7727822696) and [review addendum](https://github.com/lehater/napms-2/pull/208#issuecomment-7728054981): validate local ACL selection/context and mathematical compatibility versus contextual comparability in S1/S2. Defer attachment/applicability, required-versus-configured policy reconciliation and expanded region-level attribution to their consumers. Preserve explicit normalization outcomes, direct-input validity, independent retention and applicable accountability. Change accepted upstream models only on demonstrated need.
