@@ -1,6 +1,6 @@
 # NAPMS-2 — Use Case Model: Communication Set Workbench
 
-**Status:** DRAFT / PROPOSED — integrated review checkpoint. Actor grouping, all 15 detailed use cases and the upstream reconciliation allocation are owner-confirmed. Integrated sufficiency has been assessed by the coordinator; independent review and final acceptance remain pending. Not a delivery commitment, architecture or amendment of accepted OpenSpec obligations.
+**Status:** ACCEPTED TARGET — all 15 detailed use cases, actor grouping and upstream reconciliation allocation are owner-confirmed and integrated through [PR #210](https://github.com/lehater/napms-2/pull/210) after independent ACCEPT and coordinator verification of UC210-01/02. The bounded model is sufficient for System Requirements Modeling. Not a delivery commitment, architecture or amendment of accepted OpenSpec obligations.
 
 **Source baseline:** [c6948e8d](https://github.com/lehater/napms-2/commit/c6948e8d5e31d08cfa341e4647c94457fcf17319), including accepted [PR #207](https://github.com/lehater/napms-2/pull/207) and [PR #208](https://github.com/lehater/napms-2/pull/208).
 
@@ -347,7 +347,7 @@ F-33 and the accepted conceptual model already support this goal. No new capabil
 
 ## Integrated conceptual sufficiency review — owner-confirmed allocation
 
-This is a coordinator-side static review of the owner-confirmed use cases, the accepted functional/domain baseline and PR #209 research. Coverage means that a scenario has a coherent conceptual path at this modeling depth, not implementation, performance, requirements or empirical usability verification. The upstream refinements below are owner-confirmed and incorporated in the companion Functional Model and Domain Model in this branch; independent review and final acceptance remain pending.
+This is a coordinator-side static review of the owner-confirmed use cases, the accepted functional/domain baseline and PR #209 research. Coverage means that a scenario has a coherent conceptual path at this modeling depth, not implementation, performance, requirements or empirical usability verification. The upstream refinements below are owner-confirmed and incorporated in the companion Functional Model and Domain Model and integrated through [PR #210](https://github.com/lehater/napms-2/pull/210) after independent ACCEPT and coordinator verification of UC210-01/02.
 
 ### Original domain scenarios
 
@@ -403,7 +403,7 @@ F-52–54 are owner-confirmed shared system-level functions (primary parent is t
 
 Collection references identify retained entities/objects, including local object identities qualified by snapshot identity. Their availability can change; collection access and member access are distinct. Removing a reference or deleting a collection does not delete members; deleting/expiring a member does not delete its collection or other members. Expose unavailable references within permitted visibility; exact cleanup/retention, eligible metadata targets, grants and naming rules remain requirements questions. No automatic persistence of transient values follows from collection membership.
 
-These allocations are implemented as proposed target refinements in the canonical Functional Model and Domain Model in this branch. UC traceability now references F-52–54 and Collection; the integrated changes await independent review and final acceptance. Product Roadmap/Goals alignment for the integrated Workbench remains a separate product task.
+These allocations are incorporated as accepted target refinements in the canonical Functional Model and Domain Model through PR #210. UC traceability references F-52–54 and Collection. Product Roadmap/Goals alignment for the integrated Workbench remains a separate product task.
 
 ## Modeling continuation
 
@@ -411,11 +411,11 @@ These allocations are implemented as proposed target refinements in the canonica
 2. Sources, acquisition and retrieval — owner-confirmed.
 3. Normalization, source object selection and direct normalized input admission (UC-04/12) — owner-confirmed.
 4. Discovery and exploration (UC-13/14), including task-relative fitness — owner-confirmed.
-5. Minimal organization/curation (UC-15/R08) and disposition of reusable criteria (R10) — owner-confirmed; functional/domain responsibilities reconciled in this branch.
+5. Minimal organization/curation (UC-15/R08) and disposition of reusable criteria (R10) — owner-confirmed; functional/domain responsibilities reconciled through PR #210.
 6. Coverage transformation/comparison, separation, expectation checks and mass-processing patterns (UC-05–07, R209-01) — owner-confirmed.
 7. Named set lifecycle and working-value availability (UC-08–10, R20/R21/R23) — owner-confirmed; automatic recovery of unsaved values after unexpected interruption is not a mandatory guarantee.
 8. External representation (UC-11, R27/W8) — owner-confirmed.
-9. Conceptual sufficiency review of S1–S6, W1–W10 and R01–R28 recorded above; owner-confirmed functional/domain refinements incorporated; verify integrated changes in independent review.
-10. Prepare a Draft PR for independent and owner review.
+9. Conceptual sufficiency review of S1–S6, W1–W10 and R01–R28 recorded above; owner-confirmed functional/domain refinements incorporated; independent review ACCEPT, with UC210-01/02 resolved by targeted coordinator verification.
+10. PR #210 integrated; continue with bounded System Requirements Modeling.
 
 Apply the [follow-up domain review](https://github.com/lehater/napms-2/pull/208#issuecomment-7727822696) and [review addendum](https://github.com/lehater/napms-2/pull/208#issuecomment-7728054981): validate local ACL selection/context and mathematical compatibility versus contextual comparability in S1/S2. Defer attachment/applicability, required-versus-configured policy reconciliation and expanded region-level attribution to their consumers. Preserve explicit normalization outcomes, direct-input validity, independent retention and applicable accountability. Change accepted upstream models only on demonstrated need.

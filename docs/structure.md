@@ -42,7 +42,7 @@ Paths are repository-relative. Proposed locations are conventions for future wor
 | System Context, Functional Model | `docs/system/` when needed; no prescribed file per logical item. |
 | Domain Model, Business Rules | Existing `docs/domain.md`; later relocation requires explicit reference reconciliation. Normative obligations remain in their accepted specifications. |
 | Use Cases and scenarios | Existing applicable specifications and scenario documents; new canonical system-level descriptions belong in `docs/system/` if needed. |
-| System Requirements | `openspec/specs/`; proposed changes in `openspec/changes/`. |
+| System Requirements | Accepted normative obligations: `openspec/specs/`; proposed changes to those obligations: `openspec/changes/`. Bounded target requirements analysis before increment selection: `docs/system/` (e.g. `workbench-requirements.md`), explicitly distinguishing target intent from accepted OpenSpec obligations. Trace subsequent normative specifications to their target basis without maintaining competing versions of the same obligation. |
 | Architecture, Design, Interface Contracts | `docs/architecture/` when a separate description is useful; existing specification, code and machine-readable contract locations remain authoritative for their own obligations. |
 | Verification and implementation evidence | `docs/evidence/` or the owning investigation, with links to existing tests, commits and GitHub results. |
 | Deployment and operational documentation | `docs/operations/` when needed. |
