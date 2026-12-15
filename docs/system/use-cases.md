@@ -298,7 +298,7 @@ Research R20/R21/R23, W4–W6; F-31 and F-32; CAP-12.01/.02; OS-05; Named Commun
 - Before intentionally leaving work that would lose working-only values, the actor can save selected values or knowingly discard them. After an unexpected interruption, resume from successfully retained checkpoints; recovery of the complete former work state is not promised (R21).
 - F-31 and the Named Communication Set definition cover the core lifecycle. Reconcile user-maintained descriptions separately from immutable provenance and Collection references in the upstream functional/domain refinement already identified by UC-15/R08. Clarify shared F-31/F-32 working-value availability and loss guarantees at the functional/requirements boundary without making persistent sessions a capability or entity. No change to accepted OpenSpec obligations is proposed.
 
-## Detailed use case — external representation (proposed)
+## Detailed use case — external representation (owner-confirmed)
 
 ### UC-11 — Export Normalized Data
 
@@ -336,7 +336,7 @@ F-33 and the accepted conceptual model already support this goal. No new capabil
 5. Minimal organization/curation (UC-15/R08) and disposition of reusable criteria (R10) — owner-confirmed; reconcile functional/domain responsibility and the conceptual reference-collection entity before final model acceptance.
 6. Coverage transformation/comparison, separation, expectation checks and mass-processing patterns (UC-05–07, R209-01) — owner-confirmed.
 7. Named set lifecycle and working-value availability (UC-08–10, R20/R21/R23) — owner-confirmed; automatic recovery of unsaved values after unexpected interruption is not a mandatory guarantee.
-8. External representation (UC-11, R27/W8) — proposed for owner review.
+8. External representation (UC-11, R27/W8) — owner-confirmed.
 9. Verify S1–S6 and research W1–W10 as applicable, authority/accountability, exceptions and traceability; reconcile demonstrated functional gaps.
 10. Prepare a Draft PR for independent and owner review.
 
