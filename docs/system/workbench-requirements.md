@@ -31,8 +31,8 @@ Record immediate basis references to applicable F, UC, and named domain invarian
 |---|---|---|
 | SR-00 | Scope, artifact location, method and baseline | Accepted approach |
 | SR-01 | Semantic correctness and data admission | ACCEPTED TARGET |
-| SR-02 | Sources, acquisition, retention and normalization | Next |
-| SR-03 | Set creation, transformations, relations and batch operations | Planned |
+| SR-02 | Sources, acquisition, retention and normalization | ACCEPTED TARGET |
+| SR-03 | Set creation, transformations, relations and batch operations | Next |
 | SR-04 | Working values and saved-set lifecycle | Planned |
 | SR-05 | Discovery, profiling, descriptions and Collection | Planned |
 | SR-06 | External representation | Planned |
@@ -74,3 +74,48 @@ The [Domain Model](../domain.md) owns mathematical definitions and admissibility
 ### Block verification and traceability
 
 The eight guarantees cover semantic admission, interpretation, extensional equality, exact operations, assertion context and distinct outcomes. They support S1–S6 and W3–W8 where applicable and form shared constraints for subsequent blocks. They do not replace the detailed obligations for normalization atomicity, set operation families, retention, search completeness, export or authority. No upstream semantic model or accepted OpenSpec specification is changed.
+
+## SR-02 — Sources, acquisition, retention and normalization
+
+**Status:** ACCEPTED TARGET — owner accepted SR-CW-009–022 and mandatory support for ACL and observed network communication data. Concrete source format and acquisition method support remains to be determined from practically relevant sources.
+
+Scope: CAP-06.07–06.09, F-27–30/F-51, UC-01–04; Domain Model sections on connectivity data sources, raw and normalized snapshots, and Source Context. SR-01 semantic guarantees and applicable authority/accountability constraints apply throughout.
+
+### Source management and acquisition
+
+| ID | Requirement | Basis | Verification criteria |
+|---|---|---|---|
+| SR-CW-009 | The system SHALL support registration, inspection, modification and removal from future use of reusable data sources with stable identity. | CAP-06.07; F-51; UC-01; Connectivity Data Source | Register a valid source without acquiring data; retrieve and modify its description without changing its identity; remove it from future use. Reject invalid or unauthorized changes without changing existing state. |
+| SR-CW-010 | Modification or removal of a registered source SHALL NOT modify previously acquired snapshots, their captured provenance or their independent retention conditions. | F-51/28; UC-01/02; source/snapshot invariants | Modify and remove a source with retained raw and normalized snapshots; their content, historical context and independent availability are unaffected by the source lifecycle action. |
+| SR-CW-011 | The system SHALL support acquisition from registered sources and direct submission of source data without requiring source registration. | CAP-06.08; F-27; UC-02 | Acquire from a registered source and submit a one-off artifact without registration. An authorized explicit association of a manual submission with an existing source is distinguishable from acquisition through that source's configured means. |
+| SR-CW-012 | Each successful independent acquisition SHALL establish an identifiable raw snapshot retaining original content unchanged and material acquisition-time provenance. | F-27/28; UC-02; Raw Data Snapshot and Source Context | Repeated independent acquisitions of identical content yield distinct identities. Jointly meaningful artifacts may form one snapshot; independently registered sources are not implicitly combined. Preserve known original source, immediate provider, submitting actor, acquisition time and represented time/scope, distinguishing unknowns and source assertions. |
+| SR-CW-013 | The system SHALL preserve independent acquisition outcomes; a failed acquisition of one snapshot SHALL NOT invalidate other successfully acquired snapshots. | F-27/28; UC-02 | In an acquisition yielding multiple independent snapshots, fail one and retain the successful others. Report attributable outcomes without fabricating a retained snapshot for a failed acquisition. |
+| SR-CW-014 | The system SHALL retain successfully acquired raw data independently of whether its format can be determined or its content normalized, subject to applicable security and retention conditions. | F-27–30; UC-02/04 | Acquire an artifact of unknown or unsupported format; original content remains available under its retention conditions. A later interpretation failure does not alter it. |
+
+### Snapshot access
+
+| ID | Requirement | Basis | Verification criteria |
+|---|---|---|---|
+| SR-CW-015 | The system SHALL support identification, retrieval and reuse of available authorized raw and normalized snapshots with their material context. | F-28; UC-03; S4 | Retrieve a specified retained snapshot by identity or applicable identifying criteria and access its content and context without mutation or reacquisition. Unavailable or inaccessible data is not substituted with unrelated or empty data. |
+| SR-CW-016 | The system SHALL support unambiguous identification and independent selection of eligible objects within a normalized snapshot without implicitly combining them. | F-28/32; UC-03; reusable operand selection; S1/S2 | Select individual ACL objects, including same-name objects in different snapshots, by snapshot-qualified identity. Selecting several objects leaves them independently available and does not union their coverage. |
+
+### Normalization
+
+| ID | Requirement | Basis | Verification criteria |
+|---|---|---|---|
+| SR-CW-017 | The system SHALL establish or accept an indication of source format, validate its applicability and expose supported normalization types for that format. | F-29/30; UC-04; source format and normalized data type | Expose applicable supported type choices for a recognized format. An explicit format indication does not bypass validation; unresolved format or unsupported combinations prevent a claimed successful interpretation. |
+| SR-CW-018 | The system SHALL interpret all relevant data of the selected type within the raw snapshot faithfully and completely, including necessary referenced definitions; incomplete interpretation SHALL NOT be published as a successful normalized snapshot. | F-29/30; UC-04; snapshot/type atomicity; SR-CW-002/006/008 | If one relevant ACL or required reference cannot be interpreted faithfully, fail that snapshot/type execution with attributable diagnostics identifying the snapshot, type and cause. Distinguish complete nonempty, complete empty, established absence and interpretation failure. Preserve separate object identities; interpretation completeness does not imply exhaustive source coverage. |
+| SR-CW-019 | For ACL normalization, the system SHALL derive effective permitted coverage accounting for rule order, permit/deny actions, default action and applicable membership-affecting conditions. | F-29/30; UC-04; Domain Model snapshot invariants; S1/S2 | For a supported ordered ACL containing overlapping permit/deny rules and a default action, the positive normalized set equals its effective permitted coverage. An unrepresentable material condition fails normalization rather than being ignored. An existing ACL with no permits remains an identifiable object with valid empty coverage; absence of ACL data is distinct. |
+| SR-CW-020 | The system SHALL support independent normalization of different data types of a raw snapshot and independent repeated normalization executions. | F-29/30; UC-04; S4/S5 | Repeat normalization without reacquiring available original data. Failure of one selected type does not invalidate independently successful types or earlier successful snapshots. Do not require normalization of another type as a universal prerequisite. |
+| SR-CW-021 | The system SHALL automatically retain each successfully interpreted normalization result as a new immutable normalized snapshot; normalization SHALL NOT be reported as successfully completed unless retention is established. | F-28/29; UC-04; Normalized Data Snapshot and Normalization Outcome | Successful repeat interpretation yields a new retained identity even for identical content, preserving raw origin, type, interpretation basis, time and material context. If retention cannot be established, distinguish that outcome from interpretation failure; do not claim a retained identity or invalidate raw evidence or independent successes. |
+| SR-CW-022 | Raw and normalized snapshots SHALL have independent retention lifecycles; unavailability of a raw original SHALL NOT invalidate a retained normalized result or change its captured historical context. | F-28; UC-03/04; Domain Model snapshot invariants; S4 | After expiry or deletion of an original, retrieve and reuse its still-retained normalized result with preserved historical provenance and an authorized indication of reduced verifiability. Re-normalization from the unavailable original cannot be claimed successful. |
+
+### Supported data and remaining decisions
+
+- ACL and observed network communications are mandatory normalization data types within this target Workbench scope. IPv4 support and semantic exactness follow SR-01. Concrete source formats, protocol/condition support combinations, and acquisition methods remain open pending identification of relevant operational sources; no vendor or protocol is selected by this block.
+- Routing, interface and other normalized data types are not mandatory Workbench obligations at this stage. Their detailed semantics and support belong to analysis for the relevant consumers (including enforcement applicability). Independence of normalization by data type remains an obligation whenever multiple types are supported. S5 is a conditional cross-type adequacy scenario, not an implicit commitment to routing support in this slice.
+- Acquisition initiation and scheduling, exact retention conditions, diagnostic detail beyond attributable outcomes, and eligible metadata edits remain to be resolved in their dependent blocks. No autonomous polling, physical deletion mechanism or retention duration is prescribed.
+
+### Block verification and traceability
+
+SR-CW-009–022 cover UC-01–04 core source lifecycle, acquisition, access and normalization outcomes, and support S1–S5, W1/W6/W7 and R01–04/R23 as applicable. UC-03 descriptive editing is elaborated with shared metadata requirements in SR-05. Retention and working-value lifecycle policy is elaborated in SR-04, authority and accountability in SR-07. No additional domain entity, implementation decision or OpenSpec obligation is introduced.
