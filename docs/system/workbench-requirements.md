@@ -35,8 +35,8 @@ Record immediate basis references to applicable F, UC, and named domain invarian
 | SR-03 | Set creation, transformations, relations and batch operations | ACCEPTED TARGET |
 | SR-04 | Working values and saved-set lifecycle | ACCEPTED TARGET |
 | SR-05 | Discovery, profiling, descriptions and Collection | ACCEPTED TARGET |
-| SR-06 | External representation | Next |
-| SR-07 | Scoped authority and accountability | Planned; constraints apply throughout |
+| SR-06 | External representation | ACCEPTED TARGET |
+| SR-07 | Scoped authority and accountability | Next; constraints apply throughout |
 | SR-08 | Quality and operating conditions | Planned |
 | SR-09 | Integrated adequacy and traceability review | Planned |
 | SR-10 | Independent review, owner acceptance and integration | Planned |
@@ -294,3 +294,37 @@ Eligible targets are raw and normalized snapshots, independently identifiable ob
 ### Block verification and traceability
 
 SR-CW-058–082 cover UC-13–15 and UC-03 descriptive editing, with retrieval, algebra and saved-set requirements reused from SR-01–04. Search and profile correctness preserve joint communication semantics and distinguish evaluation limitations from negative findings. W9 remains subject to later empirical validation under realistic operating conditions. Detailed authority and disclosure requirements follow in SR-07, performance and operating bounds in SR-08. No domain-based enrichment, new managed entity beyond the accepted Collection, implementation design or OpenSpec change is introduced.
+
+## SR-06 — External representation
+
+**Status:** ACCEPTED TARGET — owner accepted SR-CW-083–092 and two mandatory classes of external representation.
+
+Scope: CAP-06.10, F-33, UC-11, R27, W8; Representation Format, External Representation and Conversion Outcome in the Domain Model. SR-01 semantic guarantees and applicable authority/accountability constraints apply throughout. Conversion is not source-native round-trip reconstruction, policy reconciliation, deployment preparation or device change execution.
+
+| ID | Requirement | Basis | Verification criteria |
+|---|---|---|---|
+| SR-CW-083 | The system SHALL support conversion of eligible valid normalized data to supported external representation formats. | F-33; UC-11; CAP-06.10 | Obtain a usable external representation of selected normalized communication coverage in a supported format under its defined interpretation. Other supported data types use their respective equivalence semantics. |
+| SR-CW-084 | The system SHALL expose applicable supported representation formats and the interpretation parameters necessary for their use. | F-33; UC-11 | For a selected normalized subject, identify supported format/type combinations and required parameters; unresolved material parameters prevent a claimed successful conversion. |
+| SR-CW-085 | The system SHALL support export of eligible normalized objects, directly supplied valid sets, saved sets and available intermediate results without mandatory prior named saving. | F-28/31/32/33; UC-11/12; S6 | Convert each eligible input kind directly; no mandatory source acquisition, restructuring or named retention follows. Select the exact subject; derivation of a subset is an explicit separate operation. |
+| SR-CW-086 | An external representation of a Communication Set SHALL express the complete selected coverage under the applicable target-format interpretation. | F-33; UC-11; Domain Model external representation; SR-CW-004/006 | Interpret the output under the selected target semantics and establish equality with the input coverage, preserving direction, joint correlations and membership-affecting constraints. Account for ordering, actions, defaults and wildcard conventions where applicable. A valid empty set requires determinate empty coverage, not merely absent output. |
+| SR-CW-087 | If semantic equivalence cannot be established, the system SHALL explicitly report conversion failure without delivering a usable non-equivalent partial representation as successful export. | F-33; UC-11; SR-CW-006 | Select a target unable to express a material membership condition; report inability with relevant diagnostics. Do not silently omit, broaden or narrow coverage. A different supported format or explicitly derived different subject may be requested separately. |
+| SR-CW-088 | The system SHALL make material interpretation, provenance/assertion context and evidence limitations available with the export result, even if the native target format cannot encode those descriptive facts. | F-33; UC-11; SR-CW-007 | Export a mixed-source union or observed coverage. Relevant context and limitations remain available without claiming configuration on a particular device, authorization or actual reachability. Distinguish inability to encode descriptive context natively from inability to represent membership semantics. |
+| SR-CW-089 | The system SHALL support independent export of multiple selected subjects with separately attributable conversion outcomes. | F-33; UC-11; R209-01 | Convert several selected subjects; one unsupported or failed conversion does not invalidate independently successful outputs. Do not implicitly union selected sets. |
+| SR-CW-090 | When exporting multiple subjects in a single representation, the system SHALL preserve all required selected content without implicit combination or omission. | UC-11 aggregate extension; F-33; SR-CW-038 | Request one representation containing several distinct selected objects. Preserve each object's intended semantics and boundaries; if any required content cannot be faithfully represented, do not report complete aggregate success. |
+| SR-CW-091 | Export SHALL NOT modify its input values, source snapshots or named sets. | F-33; UC-11; SR-CW-025 | After successful or failed conversion, original coverage, captured context and retained identities remain unchanged. |
+| SR-CW-092 | The system SHALL distinguish successful conversion, unsupported format, semantic unrepresentability and failure to make the result available. | UC-11; Conversion Outcome; SR-CW-008 | Exercise unsupported format/type, unrepresentable coverage, and a failure to provide a produced result. Distinguish those outcomes from successful export, invalid or unavailable input and valid empty coverage, within permitted disclosure. Do not claim successful completion when delivery has failed. |
+
+### Supported representation scope
+
+Two classes of external representation are mandatory for this target Workbench:
+
+- General structured representation for independent external processing of normalized Communication Sets.
+- ACL representation in supported access-list syntax, preserving effective permitted coverage.
+
+Specific formats, supported source/target combinations and interpretation parameters remain open pending identification of practically relevant sources and consumers, in conjunction with SR-02. CSV, JSON and Cisco ACL syntax are candidates, not selected requirements. Empty values, ranges, protocol applicability and unconstrained selectors must have defined interpretation in any chosen format. No requirement to import every export format, reconstruct original native syntax, maintain export history, introduce a managed Export entity or perform deployment follows.
+
+Existing accepted policy-export obligations and F-42 remain separate and unchanged. General representation must not bypass scoped authority, coherent evaluation, provenance or incomplete materialization requirements applicable to authorized-policy export. Conversion of normalized coverage alone does not establish traffic authorization.
+
+### Block verification and traceability
+
+SR-CW-083–092 cover UC-11, support S1/S2/S3/S6, W8, R27 and OS-05, and reuse exact semantic and non-destructive operation guarantees. Specific context delivery, format contracts and operational limits remain subsequent requirements/design decisions. No upstream model, implementation or accepted OpenSpec specification is changed.
