@@ -1,4 +1,8 @@
-# NAPMS 2.0 — минимальная доменная модель
+# NAPMS-2 — Domain Model
+
+The existing first-slice baseline below retains its original status, semantics and obligations. The Communication Set Workbench section adds a bounded proposed target model; it does not supersede accepted obligations.
+
+## Existing first-slice domain baseline
 
 **Статус:** REVIEW READY; **Confirmed** ниже означает подтверждение источниками NAPMS 1.0. Правило подачи заявки source-only и границы первого среза явно приняты для NAPMS 2.0 (2026-11-06).
 **Зафиксированный источник:** `lehater/napms@42481577fab7f795cf3a2118b7b6f1c3c075d066`.
@@ -85,3 +89,188 @@
 ## Исключено из переноса
 
 Старые Bounded Context boundaries, aggregate decomposition как обязательная структура приложения, persistence schema, API, OIDC integration, Harness Authority/Capability graph, workflow tooling и тестовые/миграционные механизмы. **Исключается привязка к реализации, а не необходимость соблюдения признанных доменных смыслов.**
+
+---
+
+## Communication Set Workbench — conceptual domain model
+
+**Status:** ACCEPTED — owner acceptance on 2026-12-15 following [independent follow-up review](https://github.com/lehater/napms-2/pull/208#issuecomment-7727822696) and [cross-capability assessment](https://github.com/lehater/napms-2/pull/208#issuecomment-7728054981) (ACCEPT; DM-208-01–04 resolved; no new findings). Accepted conceptual basis for Use Case Modeling. Not a delivery scope, architecture, physical data model or amendment of accepted requirements.
+
+**Basis:** [Product Vision](product/vision.md), [Capability Map](product/capability-map.md), [Product Roadmap](product/roadmap.md), [Operational Scenarios](product/operational-scenarios.md) (particularly OS-05), [Functional Model](system/functional-model.md) (F-04/F-05, F-27–33, F-51), integrated baseline [724ed3a7](https://github.com/lehater/napms-2/commit/724ed3a7861f121b78794d07ba18370b68e90314). [Engineering Profile](engineering/README.md) defines the artifact's purpose; no separate domain-model contract exists at this baseline. [Research PR #205](https://github.com/lehater/napms-2/pull/205) informs the mathematical semantics but does not select a library or architecture. Follow-up evidence: [sections 9–10 at bca80a58](https://github.com/lehater/napms-2/blob/bca80a589712498869b12af439964e818ed8ef83/docs/system/research/communication-set-algebra.md); research remains PROPOSED. Section 10.6 records the owner's greenfield scope clarification: prototype representation and test data impose no backward-compatibility or migration requirement on the target. Clarifications address [DM-208-01–03](https://github.com/lehater/napms-2/pull/208#issuecomment-7725023060) and [DM-208-04](https://github.com/lehater/napms-2/pull/208#issuecomment-7726702760).
+
+### Scope and relationship to the existing domain
+
+This section elaborates CAP-06.07–.10 and CAP-12.01–.02. CAP-09.01 owns enforcement-device identity and applicability knowledge; sources and snapshots may reference those subjects when known, without duplicating their catalogue. Recognition, access governance, required-policy generation, applicability assessment and actual enforcement are adjacent responsibilities, not prerequisites for working with a valid communication set.
+
+The preceding first-slice model, D-01–D-13 and accepted [OpenSpec obligations](../openspec/specs/) remain in effect. In particular:
+
+- Network Communication below is not the existing Interaction / InteractionRevision, which identifies a directed application-profile relationship and its traffic semantics independently of address realization.
+- Configured or observed coverage and working sets are not PolicyRules or access decisions. Only the applicable authorized decision process establishes access authorization; existing Need, exact-subject, authority and decision-provenance obligations are preserved.
+- External Representation below is general normalized-data conversion, not a replacement for the accepted [policy-export](../openspec/specs/policy-export/spec.md) contract. That contract preserves identities, provenance, both-resource scope authorization, coherent evaluation and INCOMPLETE rows for missing addresses. Such rows are not executable permits or complete concrete communication values. No implicit omission or reinterpretation of those obligations is introduced.
+- The System Context and unrelated legacy Functional Model entries predate parts of the revised Vision. In particular, device configuration change execution and a separately governed transitional-exception lifecycle are not current target responsibilities. Existing accepted obligations are not superseded by target modeling; reconciliation outside this slice is deferred.
+
+### Sources and snapshots (CAP-06)
+
+| Entity | Meaning and identity | Essential information |
+|---|---|---|
+| Connectivity Data Source | Registered reusable source, with stable identity independent of its mutable description and the infrastructure described. | Identity, name, acquisition description, known described scope. |
+| Raw Data Snapshot | Identifiable immutable logical unit of independently acquired source data, possibly comprising multiple jointly meaningful artifacts. | Identity, original content, acquisition time, acquisition-time format information when known, Source Context. |
+| Normalized Data Snapshot | Identifiable immutable result of a successful normalization of one raw snapshot for one semantic data type, including a known empty result. Each successful execution creates a new logical snapshot. | Identity, historical raw snapshot identity, normalized data type, normalized content, normalization time, material resolved interpretation basis, source context and limitations. |
+
+Source Context is a value object capturing acquisition-time provenance: registered source reference when applicable, known original source(s), immediate provider, submitting actor, source time or observation period, scope, coverage, quality and uncertainty where known. Distinguish facts about acquisition from claims made by a source. The acquisition time is not necessarily the time of the represented state. Unknown information stays unknown. Retain the material context independently of subsequent modification or disappearance of a source.
+
+Source format describes native representation (including unknown format); Normalized Data Type describes semantic subject matter, e.g. ACL, observed traffic, routing or interfaces. Acquisition-time format claims or evidence remain unchanged. A subsequent normalization may recognize or receive an explicit format indication without modifying or reacquiring the raw snapshot; resolve the format and any interpretation choices needed for faithful normalization before publishing a successful result. Preserve the material resolved interpretation basis with the result, and relevant evidence in failure diagnostics. An unresolved format is not a successful interpretation. They are independent classifications, not separately managed entities. One format may provide several types. A normalized snapshot contains the objects of the selected type, each with its relevant context. ACL objects have local identity within the snapshot, can be independently selected and each expresses its own effective permitted Communication Set. Their identity is qualified by the containing snapshot; no global ACL identity across snapshots or independent ACL retention lifecycle is required. Other types have their own semantics and object granularity; not all normalized content consists of communication sets.
+
+| Relationship | Cardinality and meaning |
+|---|---|
+| Registered source — raw snapshot | One source has zero or more acquired snapshots; a snapshot originates from zero or one registered source. One-off submission needs no registration. A source may describe many infrastructure objects and vice versa. |
+| Raw snapshot — normalized snapshot | A raw snapshot may yield zero or more normalized snapshots across types and executions; each normalized snapshot has exactly one historical raw snapshot origin. This is provenance, not a lifetime dependency. |
+| Normalized snapshot — ACL objects (ACL type) | Zero or more locally identified objects as appropriate to the valid type-specific result; each belongs to one containing snapshot. An existing ACL with no permitted coverage is not the same as absence of ACL data. |
+| Snapshot — context | Each snapshot carries its material provenance and semantic context, which may contain explicit unknowns. A live source or original payload is not required for the retained context to remain meaningful. |
+
+Multiple independently registered sources do not jointly constitute one raw snapshot. Their data remain separate acquisitions; later combination is a distinct operation where semantically applicable. A single provider can deliver jointly meaningful artifacts and evidence about multiple original subjects or sources. An acquisition can yield multiple independent snapshots, and failure of one need not invalidate others.
+
+#### Snapshot invariants and normalization outcomes
+
+- Registration, modification and removal of a reusable source are independent of snapshot retention. Previous provenance is unchanged by later source edits. Source removal does not cascade-delete snapshots.
+- Preserve original raw content unchanged even when format is unknown or normalization is unsupported, subject to security and retention conditions. Distinct acquisitions may have identical content but distinct identities.
+- Normalization does not modify raw content. Interpret all relevant data of the selected type within the raw snapshot, resolving necessary referenced definitions and preserving separate object identities and context; do not implicitly union ACLs.
+- Semantic atomicity is per raw snapshot and selected normalization type for each execution. Unsupported syntax or conditions affecting meaning, unresolved necessary references or other interpretation failures preclude publishing a partial usable normalized snapshot for that execution/type. Different types and previously successful executions are independent.
+- For ACLs, interpret ordered permit/deny rules, default action and applicable supported conditions into effective positive-only permitted coverage. Native syntax and deny rules remain in raw evidence. Never silently broaden or narrow coverage to fit the supported model.
+- Distinguish complete nonempty result (new snapshot), complete empty result (new snapshot), established absence of relevant data (no snapshot), and interpretation failure (no snapshot, attributable diagnostics). Completeness of interpretation is distinct from source coverage, freshness and quality. Empty data is not a substitute for missing or failed input.
+- Automatically retain successful normalization results under CAP-06.08, independently of explicit CAP-12 saving. Repeated successful normalization creates a new logical snapshot without replacing prior results, even if content is equal. No managed version chain or physical duplication is implied.
+- Raw and normalized snapshots have independent retention policies. Expiry or deletion of an original does not delete retained normalized results. Preserve historical identity, material provenance and an indication of original-evidence unavailability; do not imply an available live reference. A retained normalized value remains usable within its stated limitations.
+
+Normalization Outcome is a value-level result distinguishing the four outcomes above, with affected raw snapshot/type and diagnostics where relevant. It is not a separate managed execution entity or a mandatory execution-history catalogue. The retention of operational diagnostics and physical deletion/archiving mechanisms are not decided here.
+
+### Network communication and mathematical coverage (shared semantics)
+
+| Value concept | Meaning |
+|---|---|
+| IP Address / IP Address Range | A typed address or inclusive contiguous interval within one address family. A single address, CIDR or interval may express equivalent coverage. |
+| Address Pair | One directed pair of source and destination IP addresses; ordinary IP communication uses the same family. |
+| Address Pair Set | Mathematical set of directed address pairs, preserving their source/destination correlation. |
+| IP Protocol | Numeric IP protocol identifier (8-bit namespace); its selector and applicable parameter semantics must be defined in the relevant interpretation. |
+| Protocol Parameter / Constraint | A semantically defined parameter with its own value domain and applicability, or a restriction on admissible values/combinations. Not an arbitrary descriptive annotation. |
+| Port / Port Range | Integer in 0–65535 or inclusive contiguous interval for protocols with applicable port fields. |
+| Traffic | One elementary protocol-tagged value in an applicable parameter domain, independent of concrete source/destination addresses. |
+| Traffic Region | Description of a subset of traffic coverage (e.g. TCP with two port ranges, ICMP with correlated type/code, or a protocol-only selector). |
+| Traffic Set | Mathematical set of Traffic values independent of description or decomposition. |
+| Network Communication | One admissible combination of a directed Address Pair and Traffic value; not an observed packet, connection, Interaction identity or authorization. |
+| Communication Region | Description of a subset of communication coverage; may express a product of address and traffic subsets subject to admissibility. |
+| Communication Set | Mathematical set of Network Communications, preserving joint address/traffic correlations independently of representation. |
+
+#### Typed protocol domains and semantic universe
+
+Let A be the typed domain of directed address pairs, T the disjoint union of protocol-tagged parameter domains D_p, and U the admissible subset of A × T. A Communication Set S is a subset of U. Traffic Set and Address Pair Set have the corresponding extensional subset semantics. The admissibility conditions include address-family, protocol and relevant header/parameter applicability. Protocol identification must distinguish, where material, an immediate IPv6 Next Header selector from a resolved transport-protocol selector; a numeric identifier alone does not determine the interpretation.
+
+Each value's semantic universe and material interpretation must be unambiguously determinable and retained through saving, reuse, transformation and conversion, including empty sets and unconstrained selectors. This does not mandate a separate entity or version field. Operations require a justified common interpretation; changes in supported protocols, parameters or granularity do not silently change a retained value. An exact meaning-preserving mapping is required when comparing or converting across different universes. A source wildcard must not be restricted to the currently implemented subset while claiming full equivalence.
+
+Protocol domains are typed and can have dependent parameters. Illustrative examples: TCP/UDP source and destination ports; TCP flags; ICMP/ICMPv6 type and code (code interpretation depends on type); SCTP/DCCP ports; optional GRE key or ESP/AH SPI. These examples do not commit to support. Header presence and field applicability matter, including fragmentation and encapsulation where relevant. Protocol-only coverage selects the entire applicable protocol domain; it does not fabricate zero ports. It can be represented without detailed parameter support only if truly unconstrained over those parameters or an exact abstraction is justified. Unknown conditions cannot become wildcards. Unsupported conditions affecting coverage require explicit failure under the normalization/conversion invariants. Nonlocal or dynamic conditions (e.g. connection state, interface applicability, routing, L7 identification) are not automatically protocol parameters; separate semantics are needed where they affect coverage.
+
+For applicable numeric port fields the target range invariant is 0 ≤ start ≤ end ≤ 65535. Port zero is representable; this does not assert that every value is a valid ordinary application service. Unconstrained port coverage over the full target numeric domain is expressed by the interval 0–65535. Source-native named services, object groups, wildcard tokens and other format-specific syntax are resolved by the corresponding normalization adapter into equivalent normalized values. Presentation shortcuts are not domain values. Unknown, inapplicable and known unconstrained values remain distinct. A protocol without applicable port fields has no fabricated port coordinates.
+
+The conceptual model admits IPv6, but delivery priority and the supported protocol/condition matrix remain for requirements. TCP/UDP and protocol-only selectors are initial analysis candidates, with ICMP type/code a priority extension candidate; no release scope is committed. Protocol-specific domains may be refined without redefining classical set algebra; compatibility and exactness still require justification. No universal arbitrary-attribute model, physical decomposition or engine choice follows.
+
+#### Extensional coverage and correlation
+
+A region represents coverage without enumerating elementary points. The set is the union of its described regions. Equal coverage does not depend on order, duplicates, overlaps, number of rows or syntax. Empty sets are valid mathematical values. Duplicates and overlaps are representational redundancy, not intrinsic mathematical errors. No globally minimal region count, mandatory canonical form, disjoint partition or fixed region-count limit is a mathematical invariant.
+
+In general a Communication Set cannot be reconstructed by multiplying its independent address and traffic projections. For example, {(a1,t1),(a2,t2)} and {(a1,t2),(a2,t1)} have the same projections but different coverage. Preserve address-pair and traffic correlations; an existential projection does not establish uniformity over every address pair. A product block can be used only where its joint coverage is warranted and admissible.
+
+Classical set operations and relations (F-32) operate on compatible coverage: union, intersection, directed and symmetric difference, subset selection, equality, inclusion, overlap and disjointness. Coverage-preserving restructuring (deduplication, consolidation, decomposition) preserves membership. Deliberate coverage changes are distinct. Operands are not modified; results are normalized values. Scope/time and assertion compatibility govern real-world interpretation separately from mathematical compatibility. Incompatible or indeterminate requested semantics must be exposed, not silently coerced.
+
+#### Shared traffic semantics and existing InteractionRevision
+
+The target InteractionRevision (CAP-02) owns an immutable, nonempty Traffic Set value describing the traffic of its directed logical Component relationship independently of address realization. TrafficClause is a description of a Traffic Region, not a second mathematical model. Revision identity, history, publication and exact AccessSubject references are not determined by mathematical equality. A valid empty Traffic Set does not imply a valid published revision, revocation of access or absence of a need.
+
+Target publication may accept overlapping or duplicate descriptions of the same coverage; simplification must preserve semantics and any material provenance. No fixed region-count ceiling is a domain invariant; resource limits may be requirements. The target is greenfield; the experimental implementation does not constrain its mathematical semantics. Align implementation and affected specifications in subsequent approved work. This model does not itself amend accepted OpenSpec or change implementation.
+
+For later required-policy derivation (CAP-05), an eligible exact authorized AccessSubject contributes coverage by combining its associated directed realized address pairs and exact revision traffic value, subject to U and applicable scope/time and authority. Aggregate eligible contributions by exact union without cross-multiplying unrelated participants. Missing addresses remain incomplete under existing policy-export obligations. Recognition (CAP-07) may use restricted address/traffic relations and catalogue knowledge; equal traffic does not establish a logical identity, need, approval or reachability. CAP-06/12 operations do not require catalogue recognition or authorization of the traffic itself. These are shared semantic relationships, not a new integration requirement or a redesign of adjacent capabilities.
+
+### Context and working sets (CAP-12)
+
+**Communication Set Context** is a value object carrying assertion meaning, known provenance, time or period, scope and material evidence limitations. **Contextualized Communication Set** is the combination of one Communication Set value and its context. A context may be sparse, but must not invent missing information or discard material qualifications. It may preserve references or captured facts as appropriate; references alone must not make essential meaning disappear when original evidence expires.
+
+Assertion meaning and derivation are distinct dimensions. Configured coverage expresses what an interpreted ACL permits within its stated context; Observed coverage expresses interactions observed within a stated scope and period; Authorized coverage is supported by effective authorized access decisions; Proposed coverage expresses a proposal or intended communication without implying approval. These are meanings, not lifecycle states or an exhaustive taxonomy. Derived describes origin (a transformation result), not a mutually exclusive assertion kind. Direct input does not establish a configured, observed or authorized fact merely by supplying a claim. A coverage-only result may have no warranted source-specific assertion about all of its elements.
+
+A restructuring of one set that preserves its coverage and material context can preserve its assertion meaning. For mixed or derived coverage, retain material source/assertion distinctions and limitations; assert facts about the whole or a portion only where supported. For example, union of observed ports 83–89 and configured ports 80–85 (all other coordinates equal) covers ports 80–89, but is not wholly observed or wholly configured. Even two configured ACLs from different devices do not establish that the union is configured on either device. Mathematical equality does not imply equality of context, provenance, infrastructure state, applicability or authorization. Lack of observation does not establish lack of permission or reachability.
+
+Minimum context granularity is the set, not each region or elementary communication. Mandatory per-region lineage, arbitrary annotation processing, precedence and aggregation are not introduced. Where the relation between a resulting region and a source assertion has not been retained or established, expose the limitation rather than infer an attribution. Full transformation history is optional; material source context and limitations are not optional where known and relevant.
+
+**Named Communication Set** is an independently managed entity holding exactly one immutable Contextualized Communication Set value, with its own stable identity, human-readable name and creation time. Identical coverage (or identical content and context) may belong to different named entities. Names do not establish equality or identity. The saved value is independent of the lifetime of originating snapshots and subsequent normalization.
+
+| Lifecycle operation | Effect |
+|---|---|
+| Explicit save | Creates a new named entity for a selected valid contextualized value; no prior source snapshot or transformation is required. |
+| Retrieve / reuse | Provides the saved value for transformation, conversion or other applicable consumers, subject to authority. |
+| Rename | Changes the name, not identity, coverage or captured context. |
+| Delete | Ends independent availability of that saved entity, without mutating other retained source snapshots, named sets or already derived values. |
+| Transform | Produces a new value or relation finding; neither the input nor a named entity is modified. Saving the result is optional and creates a new named entity. |
+
+No in-place replacement of saved content, managed version chain, automatic saving of intermediate results or mandatory transformation-history catalogue. Retention of named content does not require physical copying. Availability of referenced evidence can change without altering the captured content or its original claims.
+
+A selected source-normalized ACL or observed communication value, a valid directly supplied normalized value, a retrieved named value and a transient transformation result are all eligible inputs to applicable set operations and conversion. Direct normalized input need not create a raw or normalized source snapshot; source-native submissions follow CAP-06 acquisition/normalization as applicable. Invalid or semantically incomplete input is not a valid Communication Set. Precise validation/admission responsibility belongs to subsequent use-case and requirements analysis.
+
+### External representation (CAP-06.10)
+
+Representation Format is the classification of an external representation; it is independent of Normalized Data Type and source format. External Representation is a derived value expressing a selected normalized subject in a supported external format and applicable interpretation context. Conversion Outcome is either a valid representation or explicit failure with diagnostics; it does not introduce an independently managed export entity.
+
+Conversion consumes normalized semantic content and its material context, not the identity or lifecycle of the containing entity. Selection may refer directly to a named entity or normalized snapshot object; no separate externally visible retrieval step is required. Transient or directly supplied valid values may be converted without saving. For sets, the interpreted coverage of the output must equal the selected set in the compatible semantic universe; other data types use their own equivalence semantics. If equivalence cannot be established, fail explicitly and do not provide a usable non-equivalent partial output. Material evidence limitations remain visible with the result, even if not expressible in its native syntax.
+
+Conversion does not authorize access, establish actual reachability, determine enforcement applicability, or execute a device configuration change. No managed export history or artifact-retention lifecycle is introduced. Existing policy-export obligations remain separate.
+
+### Integrated relationships and responsibility
+
+The following is a conceptual view of values, entities and possible operations, not a mandatory pipeline, component diagram or persistence schema.
+
+```mermaid
+flowchart TD
+    DS["Connectivity Data Source (entity)"] -->|"0..1 source; 0..* snapshots"| RAW["Raw Data Snapshot (entity)"]
+    ONE["One-off submission"] --> RAW
+    RAW --- SC["Source Context (value)"]
+    RAW -->|"1 historical origin; 0..* successful results"| NS["Normalized Data Snapshot (entity)"]
+    NS --> OBJ["Type-specific objects / values"]
+    OBJ -->|"select communication coverage"| CCS["Contextualized Communication Set (value)"]
+    DIRECT["Valid direct normalized input"] --> CCS
+    CCS --- SET["Communication Set (value)"]
+    SET -. "joint address/traffic semantics" .- AP["Address Pair Set (value)"]
+    SET -. "joint address/traffic semantics" .- TS["Traffic Set (value)"]
+    IR["InteractionRevision (existing entity)"] -. "owns traffic value" .- TS
+    CCS --- CTX["Communication Set Context (value)"]
+    CCS -->|"transform"| CCS
+    CCS -->|"explicit save"| NAMED["Named Communication Set (entity)"]
+    NAMED -->|"retrieve value"| CCS
+    CCS -->|"convert"| REP["External Representation (value)"]
+    OBJ -->|"convert other normalized types"| REP
+```
+
+| Responsibility | Canonical subject |
+|---|---|
+| CAP-06.07 / F-51 | Reusable source descriptions and lifecycle. |
+| CAP-06.08 / F-27–28 | Acquisition and independent retention of raw and successful normalized source snapshots and their provenance. |
+| CAP-06.09 / F-29–30 | Faithful type-specific source interpretation. |
+| CAP-06.10 / F-33 | Faithful external representation of selected normalized values. |
+| CAP-12.01 / F-31 | Explicitly saved named sets and their lifecycle. |
+| CAP-12.02 / F-32 | Semantic set transformations and relations, independent of persistence. |
+
+There are four independently managed entities in this slice. Local object identities inside a normalized snapshot do not imply additional independent lifecycle owners. Shared mathematical and contextual value concepts are not duplicated by capability. Applicable action/read/export authority is required throughout; none of these operations establishes traffic authorization. Preserve applicable cross-cutting accountability obligations (including F-15) for attributable material actions and outcomes. The absence of a managed transformation, execution or export history does not waive required activity recording; neither does it mandate persistence of every intermediate value. Exact event scope, fields and retention remain requirements work.
+
+### Scenario-based conceptual validation
+
+| Check | Model path and acceptance of meaning |
+|---|---|
+| S1 Optimize one ACL and convert | Raw snapshot → successful ACL normalization → select local ACL value → coverage-preserving restructuring → equivalent representation; source and input unchanged. |
+| S2 Combine two ACLs and convert | Independently select two valid contextualized ACL values → union in compatible universe → derived contextualized value → equivalent representation. No implied combined configured state or automatic saving. |
+| S3 Derive coverage from observed traffic | Raw observation snapshot → successful traffic normalization → observed contextualized set with scope, period and limitations. No inference of authorization or unobserved traffic. |
+| S4 Repeat normalization without reacquisition | Retrieve available raw snapshot → new successful normalization result with its own identity; old result unchanged. If original unavailable, disclose inability to repeat from it. |
+| S5 Independent routing success and ACL failure | Same raw snapshot, distinct types → retain successful routing result; no usable ACL snapshot for failed execution, diagnostics distinguish failure from absence/empty. |
+| S6 Direct valid normalized input | Supply contextualized value → transform → explicitly save new named entity. No required source snapshot; retrieve and convert independently. |
+
+These are conceptual adequacy checks, not accepted Use Cases, verified behavior or final MVP scope. Follow-up counterexamples for the same checks: S1/S2 preserve correlated protocol and address constraints, including zero vs wildcard and unsupported conditions; equal projections are insufficient for equality. S3 retains observation scope and does not infer uniform traffic over address pairs. S4 allows later format resolution without rewriting original claims. S5 preserves independent outcome and applicable activity evidence. S6 retains the semantic universe even for empty saved coverage and does not create authorization. Exact cross-universe conversion requires a justified meaning-preserving mapping.
+
+### Open questions and deferred investigation
+
+- Requirements / use cases: supported format/type/protocol combinations; IPv6 delivery priority; exact validation/admission responsibility; name uniqueness rules; retention periods and lifecycle handling; diagnostics; representation of unavailable evidence and material context. Routing and interface semantic detail beyond the independent snapshot boundary remains for their consuming scenarios. These questions do not require new independently managed entities for the six checks.
+- Subsequent specification and implementation work: align InteractionRevision / TrafficClause publication, validation and representation with the shared target traffic semantics. No backward compatibility or data migration for experimental prototype records is required by the owner; existing accepted OpenSpec is not amended by this domain model. Revision immutability and independent authorization remain target invariants.
+- Technical research candidate (not a domain attribute, required operation, architecture or implementation commitment): **lazy semantic fingerprinting** of mathematical coverage. Investigate deterministic representation-independent fingerprints within a defined compatible semantic universe and canonicalization version, computing on demand or during existing processing and reusing a valid cached result for immutable coverage. Compare cost, collision handling and exact equality fallback; do not treat a hash match alone as mathematical proof. A fingerprint is neither a human name nor entity identity, nor proof of context or authorization. Potential applications include detecting equivalent ACL coverage across sources and repeated snapshots and accelerating later policy reconciliation. Aggregate required and configured coverage must be compared within the same applicable context; a device's merged rules cannot in general reconstruct the individual original access needs. Evaluate alongside the mathematical-engine candidates in [PR #205](https://github.com/lehater/napms-2/pull/205), without making it a prerequisite for Workbench or selecting an algorithm now.
