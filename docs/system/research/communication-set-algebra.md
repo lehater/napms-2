@@ -309,3 +309,11 @@ Evaluate port zero vs unrestricted vs unknown vs inapplicable; overlapping/dupli
 - S34 — [PyBatfish data model documentation](https://batfish.readthedocs.io/en/latest/datamodel.html).
 
 Limitations: targeted inspection of standards and public documentation and existing TrafficClause validator/contracts; no independent proof of vendor internals, full protocol conformance audit, exhaustive legacy wildcard semantics or empirical performance evidence.
+
+### 10.6 Owner clarification — greenfield target, no prototype compatibility requirement
+
+Owner clarification (2026-12-15): NAPMS-2 is being designed as a new application; there are no historical operational data requiring migration or backward compatibility with the experimental TrafficClause representation. Sections 9–10 retain observations of the prototype as research evidence, not target constraints. This clarification supersedes their recommendations to investigate historical wildcard compatibility, preserve legacy nullable encoding or plan a data migration. Align the prototype with the accepted target when implementation is addressed; review affected specifications separately, without treating existing test data or implementation limits as product requirements.
+
+The target normalized model uses explicit inclusive ranges for applicable numeric port fields (0–65535). Source-native named services, object groups, wildcard tokens and similar syntax are interpreted and resolved by the corresponding normalization adapter. A full-range selection in an interface is presentation convenience, not a domain value. Source-native unrestricted selectors must retain their actual semantics, including narrower ranges when that is what the source defines. Unsupported membership-affecting constraints require explicit normalization failure; no loss of coverage is permitted. The general universe/interpretation compatibility requirement remains, independently of any prototype compatibility.
+
+Immutability of published revisions, exact AccessSubject references and the independence of access decisions remain domain invariants for the new application; they do not imply a migration requirement for the prototype. No change to code or accepted OpenSpec is made by this research.
