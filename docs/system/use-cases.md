@@ -38,6 +38,7 @@ A person may play several roles. Existing System Context actors remain unchanged
 | UC-10 | Manage Saved Communication Sets | Workbench User | F-31 |
 | UC-11 | Export Normalized Data | Workbench User | F-33 |
 | UC-12 | Create Communication Set | Workbench User | F-31/F-32 input admission; direct normalized input |
+| UC-13 | Discover Data by Content | Workbench User | F-28/F-31/F-32 (candidate; coverage gap to review) |
 
 Lifecycle goal groupings and identities are provisional; distinct goals may be split when elaborating. Operand selection and direct normalized input are candidate reusable interaction paths, not mandatory acquisition or persistence steps. No mandatory end-to-end sequence is implied.
 
@@ -126,6 +127,21 @@ The actor can inspect accessible normalized snapshot objects, including individu
 - Extensions: actor supplies empty coverage with a defined semantic universe; redundant/overlapping descriptions are permitted where semantically valid; invalid or indeterminate coverage is rejected with a relevant explanation and may be corrected and resubmitted; source-native submissions instead use UC-02/04 as applicable. Unknown optional provenance is distinct from unknown membership conditions. Direct input does not establish a configured, observed or authorized fact by assertion alone.
 - Proposed owner decision: admit only the complete valid submitted value; do not silently discard invalid fragments or widen/narrow coverage. An actor can correct the supplied content or explicitly submit a different valid subset. Admission is also a shared constraint of any consumer accepting direct input (UC-06/08/11 etc.); no mandatory separate invocation of UC-12 or persistence is imposed. No additional managed entity or top-level function is introduced.
 - Traceability: CAP-12.01/.02 as applicable, F-31/F-32 and F-33 direct input path, Communication Set, Contextualized Communication Set, semantic universe and typed membership constraints, S6, OS-05.
+
+## Candidate discovery use case — owner-raised need, proposed scope
+
+### UC-13 — Discover Data by Content
+
+- Goal / primary actor: Workbench User finds relevant retained artifacts or normalized objects without knowing their identity or location in advance; inspect matches and select data for further work.
+- Preconditions: applicable read/search authority; relevant searchable data may or may not exist. Trigger: actor has a content criterion or question rather than a known operand.
+- Success guarantee: matching authorized artifacts/objects are identifiable with relevant context and matching evidence or coverage; the actor can inspect and select whole objects or explicitly derive matching semantic fragments where supported.
+- Minimal guarantee: protected data is not disclosed; no-match is distinguished from unavailable, unsupported or unevaluated content; no mutation or automatic union of found objects.
+- Main success scenario: (1) actor defines search scope (including all eligible authorized retained data), search mode and criteria; (2) system evaluates applicable candidates; (3) system presents matches, material context and search limitations; (4) actor inspects matching content, refines criteria or selects one or more objects; (5) actor may use selected normalized values or explicitly derived matching subsets in subsequent use cases.
+- Candidate search modes: metadata (source, time, type, context); source-native content (literal or supported structured predicates, including original rule text); normalized semantic fields and coverage relations (including overlap, containment and equality as applicable); combinations within defined semantics. Raw text matches are not proof of effective permitted coverage. Normalized semantic matching uses correlated communication semantics, not row-string equality or independent field projections. Search need not automatically normalize raw data. Unsupported, absent or failed normalization cannot establish absence of semantic coverage.
+- Extensions: unknown or unsupported format, unavailable original, incompatible semantic universe, no matches, incomplete search coverage, unauthorized candidates, repeat/refine query. For semantic matches, reuse UC-06 to derive an explicitly requested fragment; whole-object selection and semantic fragment extraction are distinct. Preview means inspect relevant content and context, not a prescribed UI. No persistent search history, search index architecture, mandatory cross-type query grammar or new managed entity is selected.
+- Scope: retained raw artifacts, normalized snapshots and their locally identified objects, and named Communication Sets as applicable. Domain-based filtering is an adjacent future CAP-07/08 scenario. Search across retained evidence is not a conclusion about current network state or policy authorization.
+- Preliminary traceability: F-28/F-31 retrieval and F-32 semantic relations; CAP-06.08, CAP-12.01/.02; OS-05, PG-04/10. Current models do not explicitly define corpus-wide content discovery or source-native content search. Review functional coverage and minimally elaborate responsibilities if needed before acceptance; do not presume the existing models fully specify this behavior or create a new capability without demonstrated need.
+- Status: owner-raised need recorded; separate UC-13 and detailed search scope proposed for owner review. Not a delivery commitment.
 
 ## Modeling continuation
 
