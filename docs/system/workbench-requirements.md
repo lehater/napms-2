@@ -34,8 +34,8 @@ Record immediate basis references to applicable F, UC, and named domain invarian
 | SR-02 | Sources, acquisition, retention and normalization | ACCEPTED TARGET |
 | SR-03 | Set creation, transformations, relations and batch operations | ACCEPTED TARGET |
 | SR-04 | Working values and saved-set lifecycle | ACCEPTED TARGET |
-| SR-05 | Discovery, profiling, descriptions and Collection | Next |
-| SR-06 | External representation | Planned |
+| SR-05 | Discovery, profiling, descriptions and Collection | ACCEPTED TARGET |
+| SR-06 | External representation | Next |
 | SR-07 | Scoped authority and accountability | Planned; constraints apply throughout |
 | SR-08 | Quality and operating conditions | Planned |
 | SR-09 | Integrated adequacy and traceability review | Planned |
@@ -227,3 +227,70 @@ Scope: CAP-12.01, F-28/31/32, UC-08–10, shared working-value guarantees, Named
 ### Block verification and traceability
 
 SR-CW-043–057 cover UC-08–10 and shared working-value guarantees, including independent availability, foreseeable loss, confirmed or uncertain saving, retained retrieval, descriptive edits and deletion. They support W4–W6 and R08/R20/R21/R23. Shared source metadata and collection references are elaborated in SR-05, authority/accountability in SR-07, operating bounds in SR-08. No accepted OpenSpec specification or upstream model is changed.
+
+## SR-05 — Discovery, profiling, metadata and collections
+
+**Status:** ACCEPTED TARGET — owner accepted SR-CW-058–082, the minimum search and profiling scope, and the collection lifecycle decisions below.
+
+Scope: F-52–54, UC-03/13–15, R05–10/R18/R23, W1–W3/W6/W9 and the Domain Model's descriptive metadata and Collection semantics. Discovery identifies relevant materials; profiling characterizes them; descriptive metadata makes them recognizable; collections retain references. These functions do not modify mathematical coverage or source evidence. SR-01–04 and applicable authority/accountability constraints apply throughout.
+
+### Discovery
+
+| ID | Requirement | Basis | Verification criteria |
+|---|---|---|---|
+| SR-CW-058 | The system SHALL support discovery within an explicitly specified scope, including the entire eligible authorized retained corpus. | F-52; UC-13; R05/W1 | Search all eligible authorized retained materials, explicitly selected materials and the members of a selected collection. No implicit expansion to related materials outside the chosen scope. |
+| SR-CW-059 | The system SHALL support discovery by available descriptive metadata and material provenance characteristics. | F-52; UC-03/13; R05/R08 | Find eligible retained materials using the applicable name, description, source, data type, acquisition time or known observation period. Unknown provenance is not fabricated to satisfy a criterion. |
+| SR-CW-060 | The system SHALL support discovery by original content of raw data without requiring normalization. | F-52; UC-13; R05 | Find an explicitly requested text fragment in eligible available textual raw content, including content of unknown native format. A native text match is not a normalized coverage match. |
+| SR-CW-061 | The system SHALL support discovery by normalized semantic fields and their combinations, preserving correlations between communication dimensions. | F-52/32; UC-13; SR-CW-004 | Find normalized coverage matching selected source and destination addresses/ranges, protocols and applicable parameters. Do not report a joint match based solely on separate matching marginal projections. |
+| SR-CW-062 | The system SHALL support use of a reference Communication Set as a search criterion through mathematical equality, directed inclusion and overlap. | F-52/32; UC-13; R05/R18; SR-CW-035 | Search with a reference set for equal, containing, contained or overlapping eligible sets as explicitly requested. Return the correct objects irrespective of representation; incompatible semantics are not negative matches. |
+| SR-CW-063 | Discovery results SHALL provide sufficient information to identify matching objects, understand the basis of the match and recognize material search limitations. | F-52; UC-13; R05 | Inspect independently identified matches, relevant context and matching evidence or semantic coverage within permitted disclosure. Same-name objects in different snapshots remain distinguishable. |
+| SR-CW-064 | The system SHALL distinguish absence of matches from inability to evaluate the full specified search scope. | F-52; UC-13; SR-CW-008 | Where an eligible candidate cannot be evaluated because of unavailable content, unsupported normalization or incompatible semantics, do not report an unqualified complete negative result. Expose material limitations without disclosing protected content, identities or counts. |
+| SR-CW-065 | The system SHALL support refinement of discovery criteria, independent selection of matching objects and derivation of matching semantic subsets through applicable set operations. | F-52/32; UC-13/06; SR-CW-030 | Refine a search, select multiple matches independently, and explicitly derive matching coverage from an eligible set. Selection of entire objects neither changes nor implicitly combines their coverage. |
+
+Mandatory search scope: available names and descriptions; source, data type, acquisition time and known observation period; literal text fragments in accessible textual source data; normalized source/destination addresses and ranges, protocols and applicable parameters; equality, directed inclusion and overlap; entire eligible authorized corpus, selected materials and collection members. Supported combinations of semantic fields follow the admitted communication semantics. No mandatory regular expressions, specialized query language, persistent search history or saved query definitions; no automatic normalization as a search prerequisite.
+
+### Profiling and task fitness
+
+| ID | Requirement | Basis | Verification criteria |
+|---|---|---|---|
+| SR-CW-066 | The system SHALL support independent examination of accessible material characteristics without requiring discovery, transformation or persistence of the profile. | F-53; UC-14; R06/W2 | Profile a selected available raw artifact, normalized object, named set or valid working value as applicable without altering it or creating a managed profile entity. |
+| SR-CW-067 | The system SHALL provide applicable characteristics of data representation. | F-53; UC-14; R06 | For a Communication Set provide the number of represented regions. Two descriptions of equal coverage may have different region counts; no inference of traffic frequency or elementary set cardinality follows. |
+| SR-CW-068 | The system SHALL provide characteristics of semantic coverage, including individual dimensions and material relationships between dimensions. | F-53/32; UC-14; SR-CW-004 | Examine source and destination address coverage, protocol composition, applicable parameter coverage and directed source/destination relationships. Equivalent sets yield equivalent exact semantic characteristics; marginal summaries do not establish joint coverage. |
+| SR-CW-069 | The system SHALL provide known provenance, time, scope/applicability context and interpretation limitations of selected materials. | F-53; UC-14; R07/R23; SR-CW-007 | Inspect material source/assertion meaning, scope, acquisition or observation time and known evidence gaps. Unknown information remains unknown; native inspection is not evidence of normalized coverage. |
+| SR-CW-070 | Provided characteristics SHALL identify what is measured, applicable units, evaluation scope and material precision or completeness limitations. | F-53; UC-14 | Distinguish exact coverage from partial or sampled evaluation, representation counts from semantic quantities, and valid empty results from unavailable or inapplicable measures. No unsupported statistic is fabricated. |
+| SR-CW-071 | The system SHALL support assessment of fitness for an explicitly stated task through available characteristics, limitations and applicable mathematical checks. | F-53/32; UC-14/07; R07/R23; W3/W6 | Given an explicit coverage expectation or time/context need, provide relevant available facts, gaps and applicable exact checks. A valid set need not be fit for the task; no universal quality score, unsupported policy-conformity or reachability conclusion is inferred. |
+| SR-CW-072 | The system SHALL support refinement of examination scope and subsequent selection of objects or derivation of semantic subsets of interest. | F-53/32; UC-14/06 | Narrow the examined scope, inspect the relevant material, select an eligible object or explicitly derive a subset without changing the original. |
+
+Minimum Communication Set profiling characteristics: representation region count; source and destination address coverage; protocol composition; coverage of applicable protocol parameters; directed source/destination relationships; known provenance, assertion context and time; interpretation/evidence limitations. Characteristics apply where defined for the selected material type. No mandatory enumeration of elementary communications, universal statistical model or independently retained Profile entity.
+
+### Descriptive metadata
+
+| ID | Requirement | Basis | Verification criteria |
+|---|---|---|---|
+| SR-CW-073 | The system SHALL support assignment and modification of user-maintained names and descriptions of eligible retained materials. | F-28/31/54; UC-03/10/15; R08 | Assign or edit a name and optional description of an eligible raw snapshot, normalized snapshot, snapshot-qualified normalized object, named set or collection under applicable authority. Reusable source descriptions are governed by SR-CW-009. |
+| SR-CW-074 | Descriptive metadata changes SHALL NOT modify a material's identity, content, mathematical coverage or captured provenance. | Domain Model descriptive metadata; UC-03/10/15; SR-CW-054 | Rename or describe an ACL object; snapshot-qualified identity, original content, coverage and captured context remain unchanged. Reject invalid or unauthorized edits without changing existing metadata. |
+| SR-CW-075 | Current user-maintained descriptive metadata SHALL be available during subsequent authorized retrieval and discovery of the corresponding materials. | F-28/31/52/54; UC-03/09/13/15; R08 | Retrieve and find an edited material using its updated description, subject to visibility. A descriptive name does not replace captured source-native identity or establish authorization. |
+
+Eligible targets are raw and normalized snapshots, independently identifiable objects within normalized snapshots, named sets and collections. No arbitrary annotation engine, tags or extensible user-defined region attributes are required.
+
+### Collections
+
+| ID | Requirement | Basis | Verification criteria |
+|---|---|---|---|
+| SR-CW-076 | The system SHALL support creation, identification, retrieval, descriptive modification and deletion of named collections. | F-54; UC-15; Collection | Create and retrieve an empty or populated collection with stable identity, name and optional description; rename it without changing membership or identity; explicitly delete it. |
+| SR-CW-077 | The system SHALL support adding and removing references to eligible retained materials in a collection. | F-54; UC-15; Collection membership | Add and remove references to raw snapshots, normalized snapshots, eligible snapshot-qualified objects and named sets. A transient working value requires eligible retention before referencing for later reuse. |
+| SR-CW-078 | The system SHALL allow a material to be referenced by multiple collections without changing its identity or content. | F-54; UC-15 | Reference the same object from two independent collections; both reference the same identity, not copies of its content. |
+| SR-CW-079 | The system SHALL support use of available eligible collection members for independent operand selection and determination of search scope. | F-54/52/32; UC-15/13 | Retrieve a collection, independently select eligible available operands and search within its stated member scope. A collection itself is not a Communication Set. |
+| SR-CW-080 | Collection membership SHALL NOT imply copying, semantic combination, lifetime extension or additional authority over referenced materials. | F-54; UC-15; Domain Model reference semantics | Add members with different contexts and independent lifetimes; no union, mutation, retention extension or access grant follows. Access to the collection does not grant member access. |
+| SR-CW-081 | Deletion of a collection or removal of a reference SHALL NOT delete referenced materials. | F-54; UC-15; SR-CW-056 | Remove a reference and delete its collection; member entities and their other collection memberships remain independently available subject to their own conditions. |
+| SR-CW-082 | The system SHALL expose material unavailability of collection members within permitted visibility without silently substituting materials or implying complete resolution. | F-54; UC-15; Collection availability | Delete, expire or lose access to a referenced member; preserve independent collection and other members. Expose applicable availability limitations without protected disclosure or substituting another object. |
+
+### Collection policy and scope
+
+- Empty collections are valid; unique collection names and nested collections are not required. Collections are retained until explicit deletion by default, subject to applicable mandatory retention restrictions.
+- Retain unavailable member references until explicitly removed, unless security or mandatory retention constraints require otherwise. Automatic cleanup of unavailable references is not required. Disclosure of references and availability remains subject to authority.
+- Saved queries (R10) and procedure replay (R22) are deferred. Collection membership implies neither a stored query or procedure nor retention of the previous working state.
+
+### Block verification and traceability
+
+SR-CW-058–082 cover UC-13–15 and UC-03 descriptive editing, with retrieval, algebra and saved-set requirements reused from SR-01–04. Search and profile correctness preserve joint communication semantics and distinguish evaluation limitations from negative findings. W9 remains subject to later empirical validation under realistic operating conditions. Detailed authority and disclosure requirements follow in SR-07, performance and operating bounds in SR-08. No domain-based enrichment, new managed entity beyond the accepted Collection, implementation design or OpenSpec change is introduced.
