@@ -38,7 +38,7 @@ Record immediate basis references to applicable F, UC, and named domain invarian
 | SR-06 | External representation | ACCEPTED TARGET |
 | SR-07 | Scoped authority and accountability | ACCEPTED TARGET |
 | SR-08 | Quality and operating conditions | ACCEPTED TARGET |
-| SR-09 | Integrated adequacy and traceability review | Next |
+| SR-09 | Integrated adequacy and traceability review | Review findings — correction proposals pending owner confirmation |
 | SR-10 | Independent review, owner acceptance and integration | Planned |
 
 Resolve open decisions at the dependent block: supported semantic and format/type combinations; acquisition initiation; mass-operation guarantees and bounds; naming, availability, retention and deletion; search and profiling scope; representation support; action authority and material audit events; realistic measurement conditions and quality targets. Do not select release support or quantitative thresholds by default. W9 requires later empirical validation.
@@ -442,3 +442,103 @@ Use representative input distributions, including overlap, correlation and outpu
 Evaluate S1–S6 and W1–W9 using task completion and result correctness, end-to-end task time, avoidable re-entry/manual intermediate work, reuse of accumulated materials, and retention/recovery outcomes. W9 requires empirical evidence at realistic corpus scale; S5 is conditional on multiple supported normalization types. No claim of measured usability, performance or recovery is made. No high-availability architecture, clustering, distributed transaction design, mandatory persistent work session or new quality framework is selected.
 
 SR-CW-106–120 cover the remaining qualitative quality and operating-condition obligations while explicitly retaining unresolved quantitative parameters. SR-09 must distinguish target requirements sufficiency for further modeling from readiness for delivery acceptance and identify material unresolved dependencies. No accepted OpenSpec specification or upstream model is changed.
+
+## SR-09 — Integrated adequacy and traceability review
+
+**Status:** coordinator review completed at [400aeb9a](https://github.com/lehater/napms-2/commit/400aeb9a87a21c3dd7fe286b36f0782e16a1a0ea); corrections proposed, not accepted or applied. Independent review remains pending. Scope: static requirements analysis only.
+
+### Review method and result
+
+Reviewed all 120 statements against the accepted bounded Functional Model, Domain Model and Use Case Model, and their product, operational and research bases; inspected verification criteria and the five existing accepted OpenSpec specifications. Checked unique consecutive requirement identifiers, populated basis/verification fields, consistency of the working-branch baseline and canonical artifact placement. No implementation assessment, execution of tests, delivery selection or architecture choice.
+
+Result: the existing catalog covers the independent Workbench actor goals and core mathematical and lifecycle invariants. No critical contradiction requiring a change to the Capability Map or mathematical model was found within this scope. Four material clarifications and two minor refinements are proposed below before independent review. This is a coordinator-side assessment, not an independent ACCEPT or a claim that every quantitative criterion is already executable.
+
+### Reverse traceability — responsibilities and actor goals
+
+SR-CW identifiers below are abbreviated to their numeric suffixes; shared SR-01, SR-07 and SR-08 guarantees apply wherever relevant.
+
+| Responsibility / capability | Functions | Principal requirements |
+|---|---|---|
+| CAP-06.07 source management | F-51 | 009–010 |
+| CAP-06.08 acquisition, retention and retrieval | F-27/28 | 011–016, 021–022, 116–118 |
+| CAP-06.09 normalization | F-29/30 | 001–008, 017–022 |
+| CAP-06.10 external representation | F-33 | 083–092 |
+| CAP-12.01 set lifecycle | F-31 | 043–057 |
+| CAP-12.02 set transformation | F-32 | 001–008, 023–042 |
+| Shared discovery, profiling and curation | F-52/53/54, F-28/31/32 as applicable | 058–082 |
+| CAP-13 applicable authority | F-24/25/26 | 093–099, 113–115 |
+| CAP-11 applicable accountability | F-15 | 100–105, 112, 116 |
+| Operating conditions and task effectiveness | Applicable cross-cutting guarantees | 106–120 |
+
+| Use case | Principal requirements | Assessment |
+|---|---|---|
+| UC-01 Manage Data Sources | 009–010 | Source identity and independent snapshot lifecycle. |
+| UC-02 Acquire Source Data | 011–014 | Registered and direct acquisition, provenance, independent outcomes. |
+| UC-03 Access Source Snapshots | 015–016, 022, 073–075 | Retrieval, local object selection, evidence limitations and descriptive edits. |
+| UC-04 Normalize Source Data | 017–022, 001–008 | Complete type-specific interpretation and retention; observed-data refinement proposed in SR09-02. |
+| UC-05 Restructure Communication Set | 025, 032–034, 040–042 | Equivalent coverage and independent outcomes. |
+| UC-06 Derive Communication Set | 024–031, 038–042 | Exact operations, split and reusable outputs; predicate clarification proposed in SR09-03. |
+| UC-07 Compare Communication Sets | 035–037, 039, 041–042, 005/007 | Relations, fragments, expectations, contextual limits. |
+| UC-08 Save Communication Set | 043–052, 057 | Explicit independent retention and uncertain outcome. |
+| UC-09 Access Saved Communication Sets | 046, 050, 053 | Exact identity and reuse across interruptions/source expiry. |
+| UC-10 Manage Saved Communication Sets | 054–057 | Descriptive changes, explicit deletion and independent outcomes. |
+| UC-11 Export Normalized Data | 083–092 | Faithful representation, contextual limitations and failure boundaries. |
+| UC-12 Create Communication Set | 001–003, 023–024 | Complete direct admission without mandatory persistence. |
+| UC-13 Discover Data by Content | 058–065 | Corpus, native/semantic search and reference relations; predicate clarification proposed in SR09-03. |
+| UC-14 Explore and Profile Data | 066–072 | Composition, context, task fitness and scope refinement. |
+| UC-15 Organize Workbench Materials | 073–082 | Independent descriptions and curated references, no implied union or authority. |
+
+PG-04 and PG-10 are the principal candidate product-goal bases, supported by source intake, semantic transformation, discovery, reuse and SR-CW-119/120. OS-05 is the primary operational scenario. The independent Workbench contributes to PG-05/09 and other adjacent outcomes but does not establish their complete coverage. PG-08 is supported through scoped accountability. Product Goals and Operational Scenarios retain their existing proposed status. The roadmap priority discrepancy for the integrated domain-assisted direction is already identified; it remains separate product work, not an expansion of this requirements catalog.
+
+### Scenario and research disposition
+
+| Check | Principal requirements | Assessment |
+|---|---|---|
+| S1 Optimize one ACL and convert | 016, 018–019, 032–034, 083–092 | Covered at target depth; concrete supported format and operating profile remain open. |
+| S2 Combine ACLs and convert | 016, 005/007, 026, 038, 083–092 | Covered; mixed assertion and source context preserved. |
+| S3 Derive coverage from observed traffic | 011–018, 020–021, 007, 024–030, 083–092 | General obligations present; explicit observation-to-coverage verification is needed (SR09-02). |
+| S4 Repeat normalization without reacquisition | 015, 020–022 | Covered; original availability is a precondition. |
+| S5 Independent routing success and ACL failure | 018–021, 008 | Conditional: normalization independence is required; routing support is not committed in this slice. |
+| S6 Direct valid normalized input | 001–003, 023, 025, 047–053, 085 | Covered, including empty valid values and no fictitious source. |
+| W1 Discover and select | 058–065 | Covered; refine predicate semantics (SR09-03). |
+| W2 Characterize unfamiliar data | 066–072 | Covered at agreed minimum profile depth. |
+| W3 Compare with context limits | 005/007, 035–037, 071 | Covered; mathematical findings do not establish policy discrepancies. |
+| W4 Construct and reuse alternatives | 023–031, 043, 047, 119 | Covered; no mandatory intermediate saving. |
+| W5 Reuse separate results, restructure exactly | 031–042, 043–045 | Covered. |
+| W6 Save and reuse after source expiry | 022, 046–057, 069, 117 | Covered; reduced verifiability is visible. |
+| W7 Distinguish invalid, absent, empty, inaccessible and unevaluated | 002–003, 008, 013–021, 064, 092, 097, 108 | Covered through explicit outcome distinctions. |
+| W8 Faithful external conversion | 083–092 | Covered at target depth; format support remains open. |
+| W9 Reuse at realistic corpus scale | 053, 058–065, 076–082, 106–109, 119–120 | Functional path covered; empirical effectiveness and quantitative bounds remain unresolved. |
+| W10 Integrated domain-assisted Workbench | Subsequent CAP-07/01/02 and applicable adjacent capabilities | Explicitly outside the independent slice; prioritized subsequent product modeling. |
+
+Research disposition is consistent with the accepted Use Case Model: R01–04 map to 009–022; R05/R18 to 058–065; R06–07 to 066–072 and 037; R08–09 to 054/073–082; R11–19 to 023–043; R20 to 047–057; R27 to 083–092; R28 to 037. R21 is bounded to saved checkpoints and loss boundaries (043–046, 051–052), not recovery of all unsaved state. R23 covers material context and evidence limitations (007, 012, 021–022, 048/050, 069, 088), not mandatory per-region lineage or complete derivation history. R10 saved criteria and R22 procedure replay remain deferred. R24–26 belong to W10 subsequent integrated modeling. No research goal is silently converted into a delivery commitment.
+
+### Findings and proposed corrections
+
+| ID | Priority | Finding and consequence | Proposed correction (pending owner confirmation) |
+|---|---|---|---|
+| SR09-01 | P1 | The mandatory data types and representation classes are established, but the minimum communication semantics remain phrased as candidates in SR-01. Without a minimum, support can be claimed for an arbitrarily narrow IPv4 subset and the basic scenarios cannot be evaluated meaningfully. | Explicitly require IPv4, TCP/UDP with applicable source/destination port ranges, and unambiguous protocol-only selectors without restricting their meaning to the currently detailed parameter subset. Keep IPv6 deferred and ICMP type/code or additional conditions as candidates. Require at least one practically usable supported source format per mandatory normalization type and at least one format per mandatory representation class; identify concrete formats in subsequent bounded source/consumer analysis. No universal representability in every format or release selection is implied. |
+| SR09-02 | P1 | Observed communications are a mandatory normalization type, but SR-CW-018/019 verify general interpretation and ACL semantics without an equally explicit observation-to-coverage guarantee for S3. An implementation could lose joint correlations, turn unknown parameters into wildcards or extrapolate beyond evidence while appearing to satisfy a generic test. | Add a focused observed-data normalization obligation (new stable identifier if approved): derive exactly the coverage warranted by admitted observation facts and their resolved interpretation; preserve joint correlations, known scope, observation period and sampling/aggregation limitations. Do not extrapolate to unobserved, configured or authorized coverage. Unknown membership-affecting data prevents a claimed complete interpretation. Add S3 positive and negative criteria. |
+| SR09-03 | P1 | SR-CW-030/061/065 allow field/range predicates but do not distinguish an overlapping region, a wholly contained region, and a region containing the query. A search and its derived fragment could use different meanings. | Define a supported field criterion as a coverage predicate over joint communication dimensions; matching objects have nonempty intersection with that predicate, and requested matching fragments are the exact intersection. Expose equality and directional inclusion as explicitly selected reference-set relations (SR-CW-062). Empty sets and unevaluated candidates retain their distinct meanings. No new query language or algebra. |
+| SR09-04 | P1 | SR-CW-112 prohibits claiming fully successful completion when mandatory accountability is unavailable, but does not prevent knowingly unauditable material effects, especially irreversible external disclosure. Reporting failure after disclosure is insufficient. | Clarify that an action requiring mandatory accountability is not admitted when inability to establish that accountability is known before the protected effect. If an unexpected failure occurs after an effect, disclose its established/uncertain outcome within permitted visibility and preserve evidence for reconciliation; never imply rollback or fully accountable success. Detailed fault handling belongs to CAP-11/13. No transaction or storage mechanism is selected. |
+| SR09-05 | P2 | Scoped authority is generally covered (093–099/113), but current criteria do not exercise a restricted operand in multi-input processing or an attempt to use derived-value access as an implicit authority grant. | Strengthen negative verification criteria under 094/097/098: no unauthorized operand processing or result disclosure through aggregation, saving, search or export; independently authorized access to a derived value does not automatically grant original access. Do not introduce mandatory permanent inheritance of all source grants. Clarify 114 that access credentials/secrets are protected during ordinary handling, including native-content search; preserve authorized original evidence without silently rewriting it. |
+| SR09-06 | P2 | Several shared guarantees recur at operation-specific or quality level (025/091; 031/041; 054/073–074; 006/108; 097/104/113; 022/050/117; 044/118). General/specialized obligations are mostly complementary, but repeated normative wording can drift. | Preserve stable identifiers and specialized verification criteria; clarify general-to-specific dependency and use references rather than duplicate definitions, particularly metadata immutability and independent retention. Keep 113 as protection across handling, not merely a repeat of action visibility. Do not delete requirements solely to reduce the count. |
+
+No P0 or P3 findings recorded. The P1 findings are blockers to the coordinator's integrated baseline recommendation, not a judgment that the accepted functional/domain models are invalid. Proposed corrections are not yet normative or accepted target requirements.
+
+### Existing obligations, open decisions and readiness
+
+Checked the existing access-requests, access-decisions, policy-export, access-requests-web-ui and local-dev-runtime specifications at the reviewed SHA. The independent Workbench does not change exact access-subject identity, source-only request admission, historical author visibility, separate authorized terminal decisions, canonical Rule semantics, both-resource scope for policy export, coherent current evaluation, READY/INCOMPLETE semantics or existing trusted-actor/runtime/channel obligations. SR-CW-086/087 concern valid normalized subjects, not incomplete policy materialization rows. The target model does not supersede accepted obligations.
+
+The following decisions remain explicitly open, rather than implied by accepted qualitative requirements:
+
+- Source/representation support: concrete vendor/native formats, observed-data representation and acquisition methods, supported protocol/condition combinations beyond the minimum, target interpretation contracts and context delivery. Resolve before selecting dependent adapter/interface obligations or claiming scenario acceptance.
+- Shared authority and audit: concrete grant/visibility semantics, event retention and exceptional reconciliation behavior. Refine in CAP-13/CAP-11 while preserving SR-07 constraints.
+- Operating profile: representative datasets, overlap/output expansion, workload, capacity, time, retention/availability conditions, concurrency and recovery assumptions. SR-CW-106/107/118 and quantitative verification remain parameterized; no numeric acceptance target is established. Resolve before a corresponding delivery or empirical validation claim.
+- Product alignment and W10: reconcile the Roadmap and Goals, then elaborate the domain-assisted scope separately; no expansion of independent Workbench requirements or AS-IS assessment.
+
+The catalog is suitable for bounded integrated correction and subsequent independent review after the findings are resolved. It is not yet a complete delivery-ready quantitative specification. Do not infer MVP scope, implementation choices or empirical performance from this review.
+
+### Verification limitations and next action
+
+Structural read-back confirmed 120 unique consecutive IDs, four populated columns per requirement, and the unchanged main baseline. Local git diff --check and OpenSpec CLI checks were not executed; applicable repository checks remain required before integration. No independent review, Draft PR creation or merge is claimed at this checkpoint. The next action is owner confirmation of the targeted corrections, followed by their implementation and re-verification of the resulting document, then SR-10 independent review.
