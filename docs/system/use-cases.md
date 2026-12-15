@@ -51,6 +51,14 @@ Future cross-capability scenario (outside the current CAP-06.07–06.10 / CAP-12
 
 Recognition and analysis findings are distinct from membership semantics. Domain-based selection must not silently include unrecognized portions or discard ambiguity; exact selection criteria and handling of partial or conflicting associations require later analysis. Recognition alone does not authorize communications, change coverage, or create authoritative catalogue facts. No generic annotation engine, persistent enriched-set entity, mandatory region-level lineage, or cross-capability architecture is selected here. The current slice remains usable without any domain recognition.
 
+## Product priority hypothesis — owner input, pending product-level acceptance
+
+The owner considers a practically complete, domain-assisted Communication Set Workbench a potentially central and highest-priority product outcome, rather than merely an initial mathematical tool. Its immediate usefulness for iterative ACL preparation and bulk processing should motivate users to contribute resource, application and other domain knowledge. Increased knowledge may improve recognition, filtering and construction, which in turn may increase Workbench utility and benefit adjacent capabilities. This is a proposed positive feedback mechanism, not demonstrated adoption evidence.
+
+Implication for delivery planning: distinguish a useful independent mathematical increment (CAP-06/12) from the prioritized integrated outcome (including applicable CAP-07 recognition and domain-assisted selection, supported by CAP-01/02 knowledge; CAP-05/08/09 where justified by concrete goals). Evaluate the minimum end-to-end domain-assisted workflow before prioritizing unrelated capabilities; do not require complete catalogue population before first use. Unrecognized or ambiguous coverage remains usable with explicit limitations. Investigate low-friction knowledge contribution and reuse under applicable authority, not automatic acceptance of inferred facts.
+
+The Workbench is a cross-capability product experience, not a proposal to merge capability responsibilities. Validate the adoption hypothesis through actual use, contribution effort, recognition quality and improved task outcomes. Review priority and delivery sequencing in the canonical Product Roadmap and Goals as appropriate in a separate owner decision. No change to the accepted product baseline, MVP selection, current use-case scope or architectural commitments is made by this note.
+
 ## Modeling continuation
 
 1. Confirm actor–goal catalog, particularly distinct restructuring, composition and comparison goals.
