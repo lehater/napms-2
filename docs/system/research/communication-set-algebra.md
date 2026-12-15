@@ -248,3 +248,64 @@ Extend the existing E1–E5 comparative investigation only as needed; retain the
 - S24 — *PGA: Using Graphs to Express and Automatically Reconcile Network Policies*, SIGCOMM 2015: [authors' paper](https://utns.cs.utexas.edu/assets/papers/pga-sigcomm15.pdf).
 
 Limitations: targeted inspection of public product documentation, publication records/excerpts and selected project code/specification changes. Not a systematic literature review, full proof audit or full-text revalidation of all prior chat references. Earlier preliminary quantitative comparisons and secondary sources not independently substantiated here are not relied upon. No proprietary engine internals, dependency audit, benchmarks, tests or implementation changes. The proposal does not widen the supported universe or delivery scope. Owner disposition and independent review remain open.
+
+## 10. Follow-up research — protocol-specific traffic semantics and TrafficClause alignment
+
+**Date:** 2026-12-15. **Status:** RESEARCH / PROPOSED. Basis: section 9, main 724ed3a7 and Domain Model PR #208. Owner agreed to the target conceptual direction; this investigation does not approve an implementation, migration, supported-protocol matrix or release scope.
+
+### 10.1 Standards and implementation precedents
+
+| Source | Relevant evidence | Consequence for the target model |
+|---|---|---|
+| IANA Protocol Numbers [S25] | 8-bit IP protocol/Next Header field; IPv6 extension-header types are also assigned numbers. | Numeric protocol identification is preferable to a closed enumeration of service names. Distinguish the actual selector (e.g. immediate Next Header versus resolved transport protocol); numbers alone do not define parsing semantics. |
+| RFC 9293 / RFC 768 / IANA port registry [S26–28] | TCP/UDP carry 16-bit ports; UDP source port zero has defined special meaning; port zero is within the numeric space, although reserved for service assignment. | Use inclusive 0–65535 as the target numeric port domain. Numeric representability is not approval for ordinary service use. |
+| RFC 8519 / RFC 9899 [S29–30] | Extensible ACL match model with specialized header fields; enhanced ICMP type/code sets and TCP flags bitmask operations. | Typed protocol-specific constraints, not mandatory port fields on all protocols. These configuration models do not themselves establish an algebra or canonical form. |
+| OpenConfig ACL [S31] | Network and transport match structures, protocol identifiers, TCP flags and specialized conditions. | Shared typed vocabulary and conditional applicability; no requirement to adopt the YANG schema as storage. |
+| Cisco ASA service objects [S32] | Protocol-number or name selection, TCP/UDP/SCTP with optional source/destination ports, ICMP/ICMPv6 with optional type/code, heterogeneous service groups. | A reusable heterogeneous traffic set can express protocol-only and protocol-specific coverage. Vendor omission/wildcard meaning must be interpreted, not guessed. |
+| nftables [S33] | Typed header expressions, ICMP type/code, range/set expressions; immediate IPv6 next-header matching differs from transport-header matching. | Preserve precise header/field meaning and applicability, including fragments and extension headers where material. |
+| Batfish public HeaderConstraints [S34] | IP protocols, source/destination ports, ICMP types/codes, TCP flags, DSCP and fragment/packet-length fields. | Practical analysis precedent for multidimensional header constraints; not evidence of performance for our offline algebra. |
+
+### 10.2 Target semantics
+
+Let T be a disjoint union of protocol-tagged parameter domains D_p. A protocol parameter has an established meaning, value domain and applicability conditions; a constraint selects admissible values or combinations. Domains may be dependent (e.g. ICMP code meaning depends on type), and the admissible communication universe U further restricts address-family and header applicability. Traffic Region denotes a subset; Traffic Set is extensional coverage, including the empty set. All classical set relations/operations remain defined on compatible universes. No physical type hierarchy, generic user-defined attribute registry, separate engine or fixed box decomposition is selected.
+
+| Protocol | Illustrative parameters (not committed support) |
+|---|---|
+| TCP (6), UDP (17) | Source/destination ports; TCP can additionally constrain flags. |
+| SCTP (132), DCCP (33) | Ports and their distinct protocol-specific conditions. |
+| ICMP (1), ICMPv6 (58) | Type/code and applicable dependent fields; preserve family and type/code correlation. |
+| GRE (47), ESP (50), AH (51) | Protocol-specific fields such as optional GRE key or SPI, if supported and semantically relevant. |
+| Protocol-only selector | Entire relevant protocol domain, not a point with fictitious zero ports. |
+
+Unconstrained applicable fields denote their full domain; target numeric port wildcard is the interval 0–65535, not an extra value or nullable sentinel. Unknown is not unconstrained; non-applicability is neither. A protocol-only rule may be represented without detailed parameter support only when its semantics are truly unrestricted over those parameters (or an exact abstraction is justified). A restricted rule that cannot be represented faithfully must fail. Wildcards are interpreted in their original universe, not silently truncated to the currently implemented subset. Extension to a finer universe requires a justified meaning-preserving mapping; old values do not automatically gain new coverage. Stateful, interface, routing, L7 and other nonlocal conditions are not automatically protocol parameters; additional semantic modeling is required if they affect membership.
+
+### 10.3 Alignment with InteractionRevision / TrafficClause
+
+| Aspect | Target mathematical semantics | Existing boundary / transition |
+|---|---|---|
+| Port domain | Inclusive 0–65535 | Existing validator accepts explicit 1–65535; zero support requires separately approved change. |
+| ANY | Full applicable domain; no separate normalized port value | Existing nullable source port and overlap approximation 1–65535 are historical evidence, not proof of actual complete legacy wildcard semantics. Determine exact meaning from contracts, consumers and source evidence before mapping. Never silently widen a historical authorization to include zero. |
+| Duplicate / overlapping regions | Valid coverage; redundant descriptions may be simplified without changing membership | Existing publication validation rejects them. Target accepts such mathematical input; changes to publication/export contracts and preservation of clause provenance require separate analysis. |
+| Empty set | Valid mathematical value and transient/saved set | Published InteractionRevision remains nonempty; absence of a traffic need or withdrawal of permission is not an implicit new empty revision. |
+| Region count | No mathematical cardinality ceiling | Existing 32-clause limit is implementation-specific; resource/UX limits may be specified separately. |
+
+TrafficClause is a legacy restricted description of Traffic Region; InteractionRevision owns an immutable nonempty Traffic Set in the target conceptual model, with identity, publication history and exact AccessSubject references independent of coverage equality. No historical revision or permission is modified. Existing policy-export per-clause provenance and READY/INCOMPLETE obligations remain effective. No source code or OpenSpec modification in this research; later transition requires a separately reviewed change.
+
+### 10.4 Follow-up validation and delivery boundary
+
+Evaluate port zero vs unrestricted vs unknown vs inapplicable; overlapping/duplicate descriptions; empty result vs missing data; ICMP type/code correlations; TCP-only constraints; protocol-only selectors with unsupported detailed fields; IPv6 next-header vs resolved transport; fragment/header availability; exact export or explicit failure; legacy ANY and immutable authorizations. Use the existing research experiments where applicable. Prioritize TCP/UDP and protocol-only selectors for requirements analysis, with ICMP type/code a candidate; remaining parameters only for justified scenarios. No approved MVP matrix or new engine requirement. No benchmarks, conformance testing or migration executed.
+
+### 10.5 Additional references
+
+- S25 — [IANA Protocol Numbers](https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml).
+- S26 — [RFC 9293, Transmission Control Protocol](https://www.rfc-editor.org/rfc/rfc9293.html).
+- S27 — [RFC 768, User Datagram Protocol](https://www.rfc-editor.org/rfc/rfc768).
+- S28 — [IANA Service Name and Transport Protocol Port Number Registry](https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml).
+- S29 — [RFC 8519, YANG Data Model for ACLs](https://www.rfc-editor.org/rfc/rfc8519.html).
+- S30 — [RFC 9899, Extensions to the YANG Data Model for ACLs](https://www.rfc-editor.org/rfc/rfc9899.html).
+- S31 — [OpenConfig ACL schema documentation](https://openconfig.net/projects/models/schemadocs/yangdoc/openconfig-acl.html).
+- S32 — [Cisco ASA 9.24, Objects for Access Control](https://www.cisco.com/c/en/us/td/docs/security/asa/asa924/configuration/firewall/asa-924-firewall-config/access-objects.html).
+- S33 — [nftables manual](https://netfilter.org/projects/nftables/manpage.html).
+- S34 — [PyBatfish data model documentation](https://batfish.readthedocs.io/en/latest/datamodel.html).
+
+Limitations: targeted inspection of standards and public documentation and existing TrafficClause validator/contracts; no independent proof of vendor internals, full protocol conformance audit, exhaustive legacy wildcard semantics or empirical performance evidence.
