@@ -186,7 +186,7 @@ Support user-provided names/descriptions for eligible retained materials to make
 
 A retained query/selection criterion would be distinct from both a fixed saved result and a curated reference collection: re-evaluation may produce different results as eligible data changes. Retaining a criterion would require explicit scope/binding, access and lifecycle semantics. Defer persistent saved query definitions until a recurring user task demonstrates benefit beyond UC-13 query refinement and UC-15 reference reuse; this does not preclude adjusting/reapplying criteria during current work. R22 procedure replay remains subsequent development, not implied by query or collection management. No general-purpose workflow automation or history entity is introduced. This is an owner-confirmed modeling disposition, not a permanent product exclusion or delivery commitment.
 
-## Detailed use cases — coverage transformation and comparison (proposed)
+## Detailed use cases — coverage transformation and comparison (owner-confirmed)
 
 Research R12–R19, R28, R209-01, W3–W5 and S1–S3/S6. Distinguish coverage-preserving representation changes, intentional derivation of coverage and determination of relations as independent actor goals. All use the accepted F-32 mathematical semantics. No new mathematical engine, arbitrary per-region attributes, procedure entity or managed intermediate lifecycle is implied.
 
@@ -251,7 +251,7 @@ A batch may combine supported operations, including previous successful normaliz
 3. Normalization, source object selection and direct normalized input admission — proposed for owner review.
 4. Discovery and exploration (UC-13/14), including task-relative fitness — owner-confirmed.
 5. Minimal organization/curation (UC-15/R08) and disposition of reusable criteria (R10) — owner-confirmed; reconcile functional/domain responsibility and the conceptual reference-collection entity before final model acceptance.
-6. Coverage transformation/comparison, separation, expectation checks and mass-processing patterns (UC-05–07, R209-01) — proposed for owner review.
+6. Coverage transformation/comparison, separation, expectation checks and mass-processing patterns (UC-05–07, R209-01) — owner-confirmed.
 7. Elaborate named set lifecycle and working-value availability (UC-08–10, R21/R23).
 8. Elaborate external representation.
 9. Verify S1–S6 and research W1–W10 as applicable, authority/accountability, exceptions and traceability; reconcile demonstrated functional gaps.
