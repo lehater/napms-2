@@ -244,7 +244,7 @@ Research R12–R19, R28, R209-01, W3–W5 and S1–S3/S6. Distinguish coverage-p
 
 A batch may combine supported operations, including previous successful normalization paths, but does not imply a stored recipe, scheduling, transactional grouping, automatic all-pairs comparison, automatic conflict resolution or a new mathematical operator. Exact supported invocation forms and scale/limits belong to requirements. Material failure conditions are attributable to the affected input or dependent operation; preserve independently successful outcomes.
 
-## Detailed use cases — saved communication set lifecycle (proposed)
+## Detailed use cases — saved communication set lifecycle (owner-confirmed)
 
 Research R20/R21/R23, W4–W6; F-31 and F-32; CAP-12.01/.02; OS-05; Named Communication Set and Contextualized Communication Set in the Domain Model. Distinguish an independently retained named snapshot from a valid working value, a source-normalized snapshot and a collection of references. Saving is an explicit retention decision, not a prerequisite for transformation, inspection or conversion.
 
@@ -306,7 +306,7 @@ Research R20/R21/R23, W4–W6; F-31 and F-32; CAP-12.01/.02; OS-05; Named Commun
 4. Discovery and exploration (UC-13/14), including task-relative fitness — owner-confirmed.
 5. Minimal organization/curation (UC-15/R08) and disposition of reusable criteria (R10) — owner-confirmed; reconcile functional/domain responsibility and the conceptual reference-collection entity before final model acceptance.
 6. Coverage transformation/comparison, separation, expectation checks and mass-processing patterns (UC-05–07, R209-01) — owner-confirmed.
-7. Named set lifecycle and working-value availability (UC-08–10, R20/R21/R23) — proposed for owner review.
+7. Named set lifecycle and working-value availability (UC-08–10, R20/R21/R23) — owner-confirmed; automatic recovery of unsaved values after unexpected interruption is not a mandatory guarantee.
 8. Elaborate external representation.
 9. Verify S1–S6 and research W1–W10 as applicable, authority/accountability, exceptions and traceability; reconcile demonstrated functional gaps.
 10. Prepare a Draft PR for independent and owner review.
