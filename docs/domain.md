@@ -94,9 +94,9 @@ The existing first-slice baseline below retains its original status, semantics a
 
 ## Communication Set Workbench — conceptual domain model
 
-**Status:** ACCEPTED — owner acceptance on 2026-12-15 following [independent follow-up review](https://github.com/lehater/napms-2/pull/208#issuecomment-7727822696) and [cross-capability assessment](https://github.com/lehater/napms-2/pull/208#issuecomment-7728054981) (ACCEPT; DM-208-01–04 resolved; no new findings). Accepted conceptual basis for Use Case Modeling. Not a delivery scope, architecture, physical data model or amendment of accepted requirements.
+**Status:** ACCEPTED — owner acceptance on 2026-12-15 following [independent follow-up review](https://github.com/lehater/napms-2/pull/208#issuecomment-7727822696) and [cross-capability assessment](https://github.com/lehater/napms-2/pull/208#issuecomment-7728054981) (ACCEPT; DM-208-01–04 resolved; no new findings). Accepted conceptual basis for Use Case Modeling. The owner-confirmed refinements from the [Use Case Model](system/use-cases.md) below (Collection, descriptive metadata, admission and availability) remain proposed for integrated independent review and acceptance. Not a delivery scope, architecture, physical data model or amendment of accepted requirements.
 
-**Basis:** [Product Vision](product/vision.md), [Capability Map](product/capability-map.md), [Product Roadmap](product/roadmap.md), [Operational Scenarios](product/operational-scenarios.md) (particularly OS-05), [Functional Model](system/functional-model.md) (F-04/F-05, F-27–33, F-51), integrated baseline [724ed3a7](https://github.com/lehater/napms-2/commit/724ed3a7861f121b78794d07ba18370b68e90314). [Engineering Profile](engineering/README.md) defines the artifact's purpose; no separate domain-model contract exists at this baseline. [Research PR #205](https://github.com/lehater/napms-2/pull/205) informs the mathematical semantics but does not select a library or architecture. Follow-up evidence: [sections 9–10 at bca80a58](https://github.com/lehater/napms-2/blob/bca80a589712498869b12af439964e818ed8ef83/docs/system/research/communication-set-algebra.md); research remains PROPOSED. Section 10.6 records the owner's greenfield scope clarification: prototype representation and test data impose no backward-compatibility or migration requirement on the target. Clarifications address [DM-208-01–03](https://github.com/lehater/napms-2/pull/208#issuecomment-7725023060) and [DM-208-04](https://github.com/lehater/napms-2/pull/208#issuecomment-7726702760).
+**Basis:** [Product Vision](product/vision.md), [Capability Map](product/capability-map.md), [Product Roadmap](product/roadmap.md), [Operational Scenarios](product/operational-scenarios.md) (particularly OS-05), [Functional Model](system/functional-model.md) (F-04/F-05, F-27–33, F-51; proposed shared F-52–54), integrated baseline [724ed3a7](https://github.com/lehater/napms-2/commit/724ed3a7861f121b78794d07ba18370b68e90314). [Engineering Profile](engineering/README.md) defines the artifact's purpose; no separate domain-model contract exists at this baseline. [Research PR #205](https://github.com/lehater/napms-2/pull/205) informs the mathematical semantics but does not select a library or architecture. Follow-up evidence: [sections 9–10 at bca80a58](https://github.com/lehater/napms-2/blob/bca80a589712498869b12af439964e818ed8ef83/docs/system/research/communication-set-algebra.md); research remains PROPOSED. Section 10.6 records the owner's greenfield scope clarification: prototype representation and test data impose no backward-compatibility or migration requirement on the target. Clarifications address [DM-208-01–03](https://github.com/lehater/napms-2/pull/208#issuecomment-7725023060) and [DM-208-04](https://github.com/lehater/napms-2/pull/208#issuecomment-7726702760).
 
 ### Scope and relationship to the existing domain
 
@@ -141,7 +141,7 @@ Multiple independently registered sources do not jointly constitute one raw snap
 - Automatically retain successful normalization results under CAP-06.08, independently of explicit CAP-12 saving. Repeated successful normalization creates a new logical snapshot without replacing prior results, even if content is equal. No managed version chain or physical duplication is implied.
 - Raw and normalized snapshots have independent retention policies. Expiry or deletion of an original does not delete retained normalized results. Preserve historical identity, material provenance and an indication of original-evidence unavailability; do not imply an available live reference. A retained normalized value remains usable within its stated limitations.
 
-Normalization Outcome is a value-level result distinguishing the four outcomes above, with affected raw snapshot/type and diagnostics where relevant. It is not a separate managed execution entity or a mandatory execution-history catalogue. The retention of operational diagnostics and physical deletion/archiving mechanisms are not decided here.
+Normalization Outcome is a value-level result distinguishing the four semantic interpretation outcomes above, with affected raw snapshot/type and diagnostics where relevant. Successful interpretation and established automatic retention are distinct facts; retention failure does not establish a successful retained snapshot or fictitious identity. It does not erase prior evidence or independent successes. It is not a separate managed execution entity or a mandatory execution-history catalogue. The retention of operational diagnostics and physical deletion/archiving mechanisms are not decided here.
 
 ### Network communication and mathematical coverage (shared semantics)
 
@@ -198,19 +198,37 @@ A restructuring of one set that preserves its coverage and material context can 
 
 Minimum context granularity is the set, not each region or elementary communication. Mandatory per-region lineage, arbitrary annotation processing, precedence and aggregation are not introduced. Where the relation between a resulting region and a source assertion has not been retained or established, expose the limitation rather than infer an attribution. Full transformation history is optional; material source context and limitations are not optional where known and relevant.
 
-**Named Communication Set** is an independently managed entity holding exactly one immutable Contextualized Communication Set value, with its own stable identity, human-readable name and creation time. Identical coverage (or identical content and context) may belong to different named entities. Names do not establish equality or identity. The saved value is independent of the lifetime of originating snapshots and subsequent normalization.
+**Named Communication Set** is an independently managed entity holding exactly one immutable Contextualized Communication Set value, with its own stable identity, human-readable name, optional user-maintained description and creation time. Identical coverage (or identical content and context) may belong to different named entities. Names do not establish equality or identity. The saved value is independent of the lifetime of originating snapshots and subsequent normalization.
 
 | Lifecycle operation | Effect |
 |---|---|
 | Explicit save | Creates a new named entity for a selected valid contextualized value; no prior source snapshot or transformation is required. |
 | Retrieve / reuse | Provides the saved value for transformation, conversion or other applicable consumers, subject to authority. |
-| Rename | Changes the name, not identity, coverage or captured context. |
-| Delete | Ends independent availability of that saved entity, without mutating other retained source snapshots, named sets or already derived values. |
+| Rename / describe | Changes only user-maintained descriptive metadata, not identity, creation time, coverage or captured context. |
+| Delete | Ends independent availability of that saved entity, without mutating other retained source snapshots, named sets or independently available derived values. Collections may reference an unavailable member; no cascading collection or member deletion. |
 | Transform | Produces a new value or relation finding; neither the input nor a named entity is modified. Saving the result is optional and creates a new named entity. |
 
 No in-place replacement of saved content, managed version chain, automatic saving of intermediate results or mandatory transformation-history catalogue. Retention of named content does not require physical copying. Availability of referenced evidence can change without altering the captured content or its original claims.
 
-A selected source-normalized ACL or observed communication value, a valid directly supplied normalized value, a retrieved named value and a transient transformation result are all eligible inputs to applicable set operations and conversion. Direct normalized input need not create a raw or normalized source snapshot; source-native submissions follow CAP-06 acquisition/normalization as applicable. Invalid or semantically incomplete input is not a valid Communication Set. Precise validation/admission responsibility belongs to subsequent use-case and requirements analysis.
+A selected source-normalized ACL or observed communication value, a valid directly supplied normalized value, a retrieved named value and a transient transformation result are all eligible inputs to applicable set operations and conversion. Direct normalized input need not create a raw or normalized source snapshot; source-native submissions follow CAP-06 acquisition/normalization as applicable. Invalid or semantically incomplete input is not a valid Communication Set. Admit only the complete valid directly supplied value, including determinate empty coverage; unknown optional provenance is not unknown membership. Do not silently drop fragments or substitute wildcard or empty coverage. A corrected or explicitly changed value may be submitted independently. Applicable consuming functions establish validity without a separate managed admission entity.
+
+A working-only value has no independent named retention by implication. Multiple independently available valid working values may be reused without saving; transformations and failed saves do not silently consume them. Successful named retention changes availability, not semantics. See UC-05–10/12 for loss and interruption guarantees; no managed session or automatic intermediate saving is required.
+
+### Workbench reference curation and descriptions (shared CAP-06/CAP-12)
+
+**Collection** is an independently managed entity representing a curated selection of references to eligible retained materials. It has stable identity, a human-readable name, optional user-maintained description and zero or more member references. A member reference identifies a raw snapshot, normalized snapshot, eligible snapshot-local object (qualified by its containing snapshot identity) or Named Communication Set. A target may belong to multiple collections. A Collection is neither a Communication Set nor a copied or combined dataset; membership does not establish mathematical compatibility, shared assertion meaning, authority or a retention dependency.
+
+| Lifecycle action | Effect |
+|---|---|
+| Create / retrieve | Establish or access the named collection and authorized member references, including material availability limitations. An empty collection is valid. |
+| Describe / rename | Change only collection descriptive metadata. |
+| Add / remove reference | Change membership without changing member contents, provenance or independent availability. |
+| Delete collection | End availability of that collection without deleting any member. |
+| Member expires, is deleted or becomes inaccessible | Other members and the collection remain independent. Expose material unavailability within permitted visibility; do not substitute another object or imply complete resolution. Exact reference cleanup/retention policy is deferred. |
+
+No nested collections, mandatory sharing model, stored procedures or saved query definitions are introduced. A working-only value requires explicit eligible retention before it can become a reference for later reuse. Access to a collection or saved value does not grant access to restricted referenced content or metadata.
+
+**User-maintained descriptive metadata** (name and optional description as applicable) is distinct from captured immutable Source Context, Communication Set Context and normalized content. Authorized descriptive edits may apply to eligible retained source snapshots/objects, named sets and collections; they do not alter captured provenance, source facts, local object identity, membership semantics or traffic authorization. Reusable source descriptions remain governed by F-51. Exact eligible targets, name constraints and authority are requirements work. No arbitrary annotation engine or separately managed description entity is introduced.
 
 ### External representation (CAP-06.10)
 
@@ -241,6 +259,10 @@ flowchart TD
     CCS -->|"transform"| CCS
     CCS -->|"explicit save"| NAMED["Named Communication Set (entity)"]
     NAMED -->|"retrieve value"| CCS
+    COL["Collection (entity)"] -. "references" .-> RAW
+    COL -. "references" .-> NS
+    COL -. "qualified object reference" .-> OBJ
+    COL -. "references" .-> NAMED
     CCS -->|"convert"| REP["External Representation (value)"]
     OBJ -->|"convert other normalized types"| REP
 ```
@@ -253,8 +275,10 @@ flowchart TD
 | CAP-06.10 / F-33 | Faithful external representation of selected normalized values. |
 | CAP-12.01 / F-31 | Explicitly saved named sets and their lifecycle. |
 | CAP-12.02 / F-32 | Semantic set transformations and relations, independent of persistence. |
+| Shared / F-52–53 | Discovery and profiling of eligible materials; no new independently managed result entity. |
+| Shared / F-54 | Collection lifecycle and member reference semantics, independent of member content. |
 
-There are four independently managed entities in this slice. Local object identities inside a normalized snapshot do not imply additional independent lifecycle owners. Shared mathematical and contextual value concepts are not duplicated by capability. Applicable action/read/export authority is required throughout; none of these operations establishes traffic authorization. Preserve applicable cross-cutting accountability obligations (including F-15) for attributable material actions and outcomes. The absence of a managed transformation, execution or export history does not waive required activity recording; neither does it mandate persistence of every intermediate value. Exact event scope, fields and retention remain requirements work.
+There are five independently managed entities in this slice, including Collection. Local object identities inside a normalized snapshot do not imply additional independent lifecycle owners. Shared mathematical and contextual value concepts are not duplicated by capability. Applicable action/read/export authority is required throughout; none of these operations establishes traffic authorization. Preserve applicable cross-cutting accountability obligations (including F-15) for attributable material actions and outcomes. The absence of a managed transformation, execution or export history does not waive required activity recording; neither does it mandate persistence of every intermediate value. Exact event scope, fields and retention remain requirements work.
 
 ### Scenario-based conceptual validation
 
