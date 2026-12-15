@@ -102,7 +102,7 @@ These use cases are independently usable. Applicable authority and F-15 accounta
 - Constraints: independent retention, immutable snapshot identity/content, historical provenance. Selection of individual ACL objects inside a normalized snapshot is elaborated separately as operand selection; retrieving a snapshot does not imply union of its ACLs or automatic normalization. Exact supported search criteria and retention periods remain requirements work.
 - Traceability: CAP-06.08, F-28, Raw/Normalized Data Snapshot and Source Context, S4 and relevant reuse paths in S1/S2, OS-01/05.
 
-## Detailed use cases — normalization and working input (proposed)
+## Detailed use cases — normalization and working input (owner-confirmed)
 
 ### UC-04 — Normalize Source Data
 
@@ -127,10 +127,10 @@ The actor can inspect accessible normalized snapshot objects, including individu
 - Minimal guarantee: invalid, incomplete or unsupported membership semantics do not become a usable set or silently turn into wildcard/empty coverage; existing sets remain unchanged.
 - Main success scenario: (1) actor specifies normalized communication coverage and available context; (2) system establishes the semantic interpretation, checks membership constraints and applicable authority; (3) system provides the valid contextualized working value.
 - Extensions: actor supplies empty coverage with a defined semantic universe; redundant/overlapping descriptions are permitted where semantically valid; invalid or indeterminate coverage is rejected with a relevant explanation and may be corrected and resubmitted; source-native submissions instead use UC-02/04 as applicable. Unknown optional provenance is distinct from unknown membership conditions. Direct input does not establish a configured, observed or authorized fact by assertion alone.
-- Proposed owner decision: admit only the complete valid submitted value; do not silently discard invalid fragments or widen/narrow coverage. An actor can correct the supplied content or explicitly submit a different valid subset. Admission is also a shared constraint of any consumer accepting direct input (UC-06/08/11 etc.); no mandatory separate invocation of UC-12 or persistence is imposed. No additional managed entity or top-level function is introduced.
+- Owner-confirmed decision: admit only the complete valid submitted value; do not silently discard invalid fragments or widen/narrow coverage. An actor can correct the supplied content or explicitly submit a different valid subset. Admission is also a shared constraint of any consumer accepting direct input (UC-06/08/11 etc.); no mandatory separate invocation of UC-12 or persistence is imposed. No additional managed entity or top-level function is introduced.
 - Traceability: CAP-12.01/.02 as applicable, F-31/F-32 and F-33 direct input path, Communication Set, Contextualized Communication Set, semantic universe and typed membership constraints, S6, OS-05.
 
-### Normalization and direct-input adequacy checks (proposed for owner review)
+### Normalization and direct-input adequacy checks (owner-confirmed)
 
 These checks clarify the existing UC-04/UC-12 guarantees rather than introduce new capabilities or semantic rules.
 
@@ -348,7 +348,7 @@ F-33 and the accepted conceptual model already support this goal. No new capabil
 
 1. Confirm actor–goal catalog, particularly distinct restructuring, composition and comparison goals.
 2. Sources, acquisition and retrieval — owner-confirmed.
-3. Normalization, source object selection and direct normalized input admission — proposed for owner review.
+3. Normalization, source object selection and direct normalized input admission (UC-04/12) — owner-confirmed.
 4. Discovery and exploration (UC-13/14), including task-relative fitness — owner-confirmed.
 5. Minimal organization/curation (UC-15/R08) and disposition of reusable criteria (R10) — owner-confirmed; reconcile functional/domain responsibility and the conceptual reference-collection entity before final model acceptance.
 6. Coverage transformation/comparison, separation, expectation checks and mass-processing patterns (UC-05–07, R209-01) — owner-confirmed.
