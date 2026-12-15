@@ -61,6 +61,44 @@ Implication for delivery planning: distinguish a useful independent mathematical
 
 The Workbench is a cross-capability product experience, not a proposal to merge capability responsibilities. Reconcile this owner direction with the canonical Product Roadmap and Goals as appropriate in subsequent product work. The accepted main baseline, exact delivery selection, current use-case scope and architectural commitments are not changed by this note.
 
+## Detailed use cases — sources, acquisition and retrieval (proposed)
+
+These use cases are independently usable. Applicable authority and F-15 accountability govern material actions and outcomes. Failure does not fabricate successful data or mutate unrelated retained facts. Exact grant model, event retention, acquisition mechanisms and physical storage are requirements/design matters.
+
+### UC-01 — Manage Data Sources
+
+- Goal / primary actor: Source Administrator maintains a reusable means of acquiring connectivity data. This is a lifecycle scenario family at the current modeling depth, not a mandatory sequence of CRUD actions.
+- Preconditions: applicable authority. Trigger: need to register, inspect, modify or remove a source.
+- Success guarantee: requested source lifecycle outcome is available; a registered source has stable identity and acquisition description.
+- Minimal guarantee: rejected actions do not establish an invalid source or alter existing snapshots or their provenance.
+- Main success scenario (registration): (1) actor supplies source description and acquisition information; (2) system validates applicable information and authority; (3) system registers source and provides its identity and description.
+- Extensions: inspect an existing authorized source; modify its description for subsequent acquisitions; remove it from future use; reject invalid descriptions or unauthorized actions. A source may be registered without successful acquisition. Physical deletion versus deactivation/archiving is deferred.
+- Constraints: source identity is not device identity; one-off submission requires no registration; source changes/removal do not rewrite or cascade-delete previous snapshots.
+- Traceability: CAP-06.07, F-51, Connectivity Data Source and source/snapshot invariants in Domain Model, OS-01/05 as applicable.
+
+### UC-02 — Acquire Source Data
+
+- Goal / primary actor: Workbench User obtains retained raw source data. Supporting actors: ES-02/03 for supported direct exchanges.
+- Preconditions: applicable authority and a means of providing data; registration and known format are not universal prerequisites. Trigger: need for new source data.
+- Success guarantee: identities of successfully acquired retained raw snapshots, material acquisition context and outcome are available.
+- Minimal guarantee: failed acquisition does not create a fictitious successful snapshot; independent successful snapshots and pre-existing snapshots remain unaffected.
+- Main success scenario: (1) actor selects a reusable source or supplies data directly; (2) system obtains original content and available acquisition/source evidence; (3) system identifies independent logical snapshots; (4) system retains successfully acquired raw content unchanged under applicable conditions; (5) system provides snapshot references, context and outcomes.
+- Extensions: unknown or unsupported format does not block raw retention; independent snapshot failures are reported without discarding other successes; multiple jointly meaningful artifacts can constitute one snapshot; repeated successful acquisition creates a distinct snapshot even for identical content; unavailable source or acquisition failure is explicit; unauthorized actions are rejected.
+- Constraints: preserve acquisition-time provenance and distinguish original source, immediate provider, submitting actor, acquisition time and represented time where known; never silently combine independently registered sources into one raw snapshot. Normalization is independent (UC-04).
+- Open owner question: may a manual submission be explicitly associated with an existing registered source when justified, without implying it was acquired through that source's configured acquisition means? Proposed yes, subject to authority and truthful provenance. No source registration or mandatory attribution for ad hoc submission. Association semantics must remain consistent with Domain Model.
+- Traceability: CAP-06.08, F-27/28, Raw Data Snapshot, Source Context and source/snapshot invariants; S1–S5 when acquiring originals, OS-01/05.
+
+### UC-03 — Access Source Snapshots
+
+- Goal / primary actor: Workbench User finds, inspects and obtains authorized previously retained raw or normalized snapshots for use.
+- Preconditions: applicable authority. Trigger: need for existing evidence, repeat processing or historical inspection.
+- Success guarantee: selected available snapshot and its material provenance/context are accessible without mutation; information about availability and limitations is truthful.
+- Minimal guarantee: inaccessible or unavailable data is not substituted with a valid empty snapshot or unrelated data, and protected content is not disclosed.
+- Main success scenario: (1) actor supplies search or identification criteria; (2) system provides matching authorized snapshot descriptions and relevant context; (3) actor identifies a desired snapshot; (4) system provides the available snapshot for inspection or subsequent use.
+- Extensions: no matching authorized data; requested snapshot unavailable; original raw content no longer available but normalized snapshot retained (provide normalized result and disclose reduced verifiability); access denied as applicable without exposing protected content. Direct reuse of already identified/available snapshots need not repeat search.
+- Constraints: independent retention, immutable snapshot identity/content, historical provenance. Selection of individual ACL objects inside a normalized snapshot is elaborated separately as operand selection; retrieving a snapshot does not imply union of its ACLs or automatic normalization. Exact supported search criteria and retention periods remain requirements work.
+- Traceability: CAP-06.08, F-28, Raw/Normalized Data Snapshot and Source Context, S4 and relevant reuse paths in S1/S2, OS-01/05.
+
 ## Modeling continuation
 
 1. Confirm actor–goal catalog, particularly distinct restructuring, composition and comparison goals.
