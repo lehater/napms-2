@@ -33,8 +33,8 @@ Record immediate basis references to applicable F, UC, and named domain invarian
 | SR-01 | Semantic correctness and data admission | ACCEPTED TARGET |
 | SR-02 | Sources, acquisition, retention and normalization | ACCEPTED TARGET |
 | SR-03 | Set creation, transformations, relations and batch operations | ACCEPTED TARGET |
-| SR-04 | Working values and saved-set lifecycle | Next |
-| SR-05 | Discovery, profiling, descriptions and Collection | Planned |
+| SR-04 | Working values and saved-set lifecycle | ACCEPTED TARGET |
+| SR-05 | Discovery, profiling, descriptions and Collection | Next |
 | SR-06 | External representation | Planned |
 | SR-07 | Scoped authority and accountability | Planned; constraints apply throughout |
 | SR-08 | Quality and operating conditions | Planned |
@@ -180,3 +180,50 @@ Mathematical findings remain distinct from contextual comparability and conclusi
 ### Scope and traceability
 
 SR-CW-023–042 cover UC-05–07/12 and support S1–S3/S6, W3–W5 and applicable R11–19/R28. SR-CW-025 and SR-CW-042 establish non-destructive operation behavior; SR-04 will elaborate working-value availability and retention rather than repeat the same obligations. No implicit priority, overlay, arbitrary attribute aggregation, conflict-resolution engine, persistent recipe, automatic all-pairs comparison or mandatory operation-history entity is introduced. Supported predicate scope is elaborated with discovery and profiling; quantitative mass-processing limits and measurement conditions remain for SR-08. No implementation or accepted OpenSpec specification is changed.
+
+## SR-04 — Working values and saved-set lifecycle
+
+**Status:** ACCEPTED TARGET — owner accepted SR-CW-043–057 and the retention policy below.
+
+Scope: CAP-12.01, F-28/31/32, UC-08–10, shared working-value guarantees, Named Communication Set, R20/R21/R23 and W4–W6. Source snapshot retention (SR-02) and non-destructive operations (SR-03) remain applicable. Working-only values, retained source snapshots and explicitly saved named sets have distinct availability guarantees; saving is not a mandatory prerequisite for using a valid value.
+
+### Working-value availability and interruption
+
+| ID | Requirement | Basis | Verification criteria |
+|---|---|---|---|
+| SR-CW-043 | The system SHALL support simultaneous independent availability of multiple working values during ongoing work. | F-31/32; UC-05–10; W4/W5; SR-CW-025 | Select and reuse distinct earlier operands, intermediate results and alternatives; producing another result or saving one does not silently consume the others. Availability remains subject to disclosed operating conditions. |
+| SR-CW-044 | The system SHALL make the retention status of a value and material conditions of its further availability apparent. | F-31/32; UC-08–10 shared guarantees; R21 | Distinguish working-only values, retained source snapshots and successfully saved named sets before reliance on future availability. Mere inspection, transformation or selection does not imply retention. |
+| SR-CW-045 | Before a supported user-initiated action that would discard available unsaved values, the system SHALL disclose the material loss consequences and allow selective saving, cancellation or knowing discard. | UC-08–10 shared guarantees; R21 | With several available unsaved values, request an action that would discard them; allow saving selected values, cancelling or knowingly discarding. Failed saving does not count as retention. Actions without such loss need not trigger a warning. |
+| SR-CW-046 | Following an interruption, the system SHALL support retrieval of successfully saved values and other still-available retained materials under applicable authority and lifecycle conditions. Recovery of unsaved working values is not mandatory. | UC-08/09 shared interruption guarantees; R21; W6 | After ordinary or unexpected interruption, resume new work using retained named values and evidence. Do not promise recovery of the previous working state or silently substitute stale, reconstructed or empty values for lost ones. |
+
+### Explicit saving
+
+| ID | Requirement | Basis | Verification criteria |
+|---|---|---|---|
+| SR-CW-047 | The system SHALL support explicit saving of any selected eligible valid contextualized Communication Set as an independent named entity. | F-31; UC-08; R20 | Save a selected source-normalized value, directly supplied valid value, prior saved value or available working result, including a valid determinate empty set. Do not implicitly save or union other selected or available values. |
+| SR-CW-048 | A saved set SHALL have stable identity, a human-readable name, creation time, immutable coverage, determinate semantic interpretation and material captured provenance/context. | Named Communication Set; F-31; UC-08; SR-CW-001/007 | Retrieve a saved value and verify its identity, name, creation time, coverage, interpretation and available material context. Optional user description remains separate from captured evidence. |
+| SR-CW-049 | Saving a set SHALL NOT replace existing saved sets, modify its input or cause loss of other otherwise available working values. | F-31/32; UC-08 | Save equal coverage again, including under an equal name, and obtain a distinct identity. A failed save does not alter the selected value or discard otherwise available working values. |
+| SR-CW-050 | A saved set SHALL retain its semantic completeness and usability independently of the subsequent availability of originating snapshots. | F-31; UC-08/09; W6 | Delete or expire the original raw and normalized snapshots; the still-retained named set remains usable with unchanged coverage and captured context, and material evidence-availability limitations are apparent within permitted disclosure. |
+| SR-CW-051 | The system SHALL report successful saving only when independent availability of the saved entity has been established. | F-31; UC-08 | Successful save establishes an independently retrievable entity; failed or uncertain retention does not yield a fictitious success or incomplete saved entity. |
+| SR-CW-052 | If the outcome of an attempted save is uncertain, the system SHALL allow determination of whether the corresponding retained entity exists before reliance on the outcome or retrying. | UC-08 shared interruption guarantees; R21 | Simulate loss of confirmation after an attempted save; the actor can establish whether that attempt produced a retained entity, distinguishing it from other entities with equal names or coverage. No specific idempotency or recovery mechanism is prescribed. |
+
+### Access and management
+
+| ID | Requirement | Basis | Verification criteria |
+|---|---|---|---|
+| SR-CW-053 | The system SHALL support identification, retrieval and reuse of available authorized saved sets. | F-31; UC-09; R20/R23 | Identify and retrieve exact saved identities directly or through applicable criteria, including when names are equal. Obtain the immutable value and material context without reacquisition or transformation. Missing or inaccessible values are not substituted. |
+| SR-CW-054 | The system SHALL support modification of a saved set's name and optional description without altering its identity, creation time, content or captured provenance. | F-31; UC-10; R08 | Rename and describe a selected authorized saved entity; identity-based references and captured value remain unchanged. Reject invalid or unauthorized edits without changing existing metadata. Changing coverage or captured context requires a new derived or directly specified value and explicit save. |
+| SR-CW-055 | The system SHALL support explicit deletion of a saved set after disclosing material consequences within the actor's permitted visibility. | F-31; UC-10 | Identify the exact entity, disclose material loss and known affected references where authorized, and establish deletion under applicable authority and retention constraints before reporting success. Retrieval of the deleted entity no longer succeeds. |
+| SR-CW-056 | Deletion of a saved set SHALL NOT cascade-delete originating snapshots, other saved sets, independently available derived values or collections. | F-31/54; UC-10/15; Named Communication Set | Delete a member set; other retained or independently available values and the collection remain unaffected. Unavailable membership is not silently substituted. A working reference dependent on the deleted entity need not keep its payload available. |
+| SR-CW-057 | The system SHALL support independent saving, descriptive editing and deletion of multiple explicitly selected sets, with separately attributable outcomes. | F-31; UC-08–10; R209-01 | Apply each lifecycle action to multiple eligible values/entities with the respective requested metadata where applicable. Failure of one independent action does not invalidate unrelated successes. |
+
+### Retention policy and scope
+
+- Names need not be unique; stable identity, not name or mathematical equality, distinguishes entities. A collision never silently overwrites another saved entity.
+- Raw and normalized snapshots have independent applicable retention policies (SR-CW-022). Exact periods and capacity conditions remain for SR-08; no arbitrary duration is set.
+- Named sets are retained by default until explicit deletion, subject to mandatory applicable retention restrictions. Retention and disclosure remain subject to authority.
+- Automatic saving of working values, recovery of unsaved state, trash/restore, managed version chains and mandatory transformation history are not required. No managed session, physical copying or physical deletion mechanism is prescribed.
+
+### Block verification and traceability
+
+SR-CW-043–057 cover UC-08–10 and shared working-value guarantees, including independent availability, foreseeable loss, confirmed or uncertain saving, retained retrieval, descriptive edits and deletion. They support W4–W6 and R08/R20/R21/R23. Shared source metadata and collection references are elaborated in SR-05, authority/accountability in SR-07, operating bounds in SR-08. No accepted OpenSpec specification or upstream model is changed.
