@@ -1,6 +1,6 @@
 # NAPMS-2 — Use Case Model: Communication Set Workbench
 
-**Status:** DRAFT / PROPOSED — incremental modeling checkpoint. Actor grouping below is owner-confirmed; the candidate catalog and modeling conventions remain subject to review. Not a delivery commitment, architecture or amendment of accepted OpenSpec obligations.
+**Status:** DRAFT / PROPOSED — integrated review checkpoint. Actor grouping and all 15 detailed use cases are owner-confirmed; integrated sufficiency, upstream model reconciliation and independent review remain pending. Not a delivery commitment, architecture or amendment of accepted OpenSpec obligations.
 
 **Source baseline:** [c6948e8d](https://github.com/lehater/napms-2/commit/c6948e8d5e31d08cfa341e4647c94457fcf17319), including accepted [PR #207](https://github.com/lehater/napms-2/pull/207) and [PR #208](https://github.com/lehater/napms-2/pull/208).
 
@@ -14,7 +14,7 @@ Use actor goals and black-box use cases, following Alistair Cockburn, *Writing E
 
 | Role in this model | Existing context | Responsibility in scope |
 |---|---|---|
-| Workbench User | EA-06, EA-07 and other applicable authorized users | Obtain, interpret, inspect, transform, compare, save, reuse and convert suitable data and sets. |
+| Workbench User | EA-06, EA-07 and other applicable authorized users | Obtain, interpret, discover, inspect, organize, transform, compare, save, reuse and convert suitable data and sets. |
 | Source Administrator | EA-08, source-administration aspect | Manage reusable connectivity data sources. |
 | Configuration Evidence Provider | ES-02 | Supply configuration evidence in supported direct exchanges. |
 | Traffic Evidence Provider | ES-03 | Supply traffic observations in supported direct exchanges. |
@@ -22,7 +22,7 @@ Use actor goals and black-box use cases, following Alistair Cockburn, *Writing E
 
 A person may play several roles. Existing System Context actors remain unchanged. Roles are not IAM grants. One-off submission does not require source administration. Manual submission is an exchange with the submitting actor; provider roles participate directly only when supported. External clients have no additional authority by virtue of their channel.
 
-## Candidate actor–goal catalog — proposed
+## Actor–goal catalog — owner-confirmed goals; integrated review pending
 
 | ID (provisional) | Goal | Principal role | Functional basis |
 |---|---|---|---|
@@ -48,7 +48,7 @@ Lifecycle goal groupings and identities are provisional; distinct goals may be s
 
 Owner clarification: the Workbench supports iterative, user-directed assembly of communication sets from fragments of multiple sources, not a prescribed linear workflow. Users can compare sets, reuse common or differing coverage, filter, combine, manually add or exclude coverage, and save selected intermediate or final results. The intended product also supports domain-assisted mass processing of otherwise anonymous address-based communication data.
 
-Candidate catalog refinement (pending detailed review): UC-06 derives coverage from one or more operands, including semantic filtering and manually supplied additions/exclusions. UC-07 makes matching and differing coverage available as reusable set values where requested. UC-12 represents direct creation of valid normalized input (including an empty value with defined interpretation), without mandatory source snapshots or persistence. It is not a new function; validation responsibility remains to be elaborated. Any valid intermediate set can be reused without saving; transformations do not mutate inputs. The generalized construction scenario composes use cases, not a mandatory workflow or history entity.
+Composition of owner-confirmed use cases: UC-06 derives coverage from one or more operands, including semantic filtering and manually supplied additions/exclusions. UC-07 makes matching and differing coverage available as reusable set values where requested. UC-12 represents direct creation of valid normalized input (including an empty value with defined interpretation), without mandatory source snapshots or persistence. It is not a new function; validation responsibility remains to be elaborated. Any valid intermediate set can be reused without saving; transformations do not mutate inputs. The generalized construction scenario composes use cases, not a mandatory workflow or history entity.
 
 Future cross-capability scenario (outside the current CAP-06.07–06.10 / CAP-12.01–12.02 analysis): take selected normalized sets, recognize full/partial/ambiguous/unresolved associations with resources, applications, deployments and interactions using CAP-07 and CAP-01/02 knowledge; optionally compare with selected comparable configured or required authorized coverage (CAP-05/06 and relevant CAP-08/09 context); inspect and filter by supported associations and analysis findings; derive a selected semantic subset and continue normal Workbench operations, saving or exporting when desired. See OS-05 and PG-10. This is a candidate integrated scenario, not an accepted extension of this stage or a new CAP-12 responsibility.
 
@@ -344,9 +344,69 @@ Research R20/R21/R23, W4–W6; F-31 and F-32; CAP-12.01/.02; OS-05; Named Commun
 
 F-33 and the accepted conceptual model already support this goal. No new capability, function or independently managed entity is justified by these scenarios. Supported formats, data-type coverage, exact context delivery, resource limits and verification criteria remain requirements work.
 
+## Integrated conceptual sufficiency review — proposed for owner review
+
+This is a coordinator-side static review of the owner-confirmed use cases, the accepted functional/domain baseline and PR #209 research. Coverage means that a scenario has a coherent conceptual path at this modeling depth, not implementation, performance, requirements or empirical usability verification. The upstream refinements below must be integrated and checked before final model acceptance.
+
+### Original domain scenarios
+
+| Check | Use case composition (illustrative, not mandatory workflow) | Assessment |
+|---|---|---|
+| S1 Optimize one ACL and convert | UC-02/04, UC-03 local ACL selection, UC-05, UC-11 | Covered: snapshot-qualified object identity, exact coverage preservation, faithful export; no mandatory save. |
+| S2 Combine two ACLs and convert | UC-03 selects distinct contextualized operands, UC-06 union, optionally UC-07 comparison, UC-11 | Covered: common semantic universe, no implicit union of all ACLs, mixed-source assertion limitations and contextual comparability distinct from mathematical compatibility. |
+| S3 Derive coverage from observed traffic | UC-02/04, UC-03, optionally UC-06/11 | Covered: observed scope and period retained; no inferred authorization or unobserved traffic. |
+| S4 Repeat normalization without reacquisition | UC-03/04 | Covered: available raw original, distinct successful retained results, explicit unavailability if original expired. |
+| S5 Independent routing success and ACL failure | UC-04 independently per selected type | Covered: atomic interpretation by snapshot/type, independent outcomes, absence distinct from empty and failure. |
+| S6 Direct valid normalized input | UC-12, UC-05/06, UC-08/09, UC-11 | Covered: complete value admission, determinate empty value allowed, independent saving/retrieval/export, no fictitious source. |
+
+The two PR #208 follow-up checks (local ACL identity/context and mathematical vs contextual comparability) are addressed by UC-03 operand selection and UC-06/07 respectively. No further mathematical model change is justified by S1–S6.
+
+### Workbench sufficiency scenarios
+
+| Check | Use cases | Assessment |
+|---|---|---|
+| W1 Discover relevant content and choose exact subject | UC-03/13/06 | Goal covered; explicit shared discovery function needed. |
+| W2 Characterize unfamiliar data | UC-14 | Goal covered; explicit shared profiling function needed. |
+| W3 Compare with context limitations | UC-07/14 | Covered; no unsupported real-world conclusion. |
+| W4 Construct from selected fragments and direct input | UC-03/06/07/12 | Covered; non-destructive intermediate reuse. |
+| W5 Reuse separate results and restructure exactly | UC-05/06/07/08 | Covered; working-value guarantees apply. |
+| W6 Save, re-find and reuse after source expiry | UC-08/09/10/14 | Covered conceptually; descriptive metadata and shared availability guarantees need upstream alignment. |
+| W7 Distinguish invalid, absent, empty, inaccessible and unevaluated data | UC-02/03/04/12/13; independent outcomes throughout | Covered conceptually; preserve distinct interpretation, retention and delivery outcomes. |
+| W8 Faithful external conversion | UC-11 | Covered; failure rather than non-equivalent output; no change authorization. |
+| W9 Reuse task materials at corpus scale | UC-03/09/13/15 | Curation goal covered; shared responsibility and Collection domain concept needed. Actual adequacy at realistic scale remains to be validated; persistent search criteria deferred. |
+| W10 Integrated domain-assisted work | Future CAP-07/01/02 scenario; reuse UC-05–15 where applicable | Subsequent prioritized cross-capability scope; not covered or claimed complete by the independent CAP-06/12 model. |
+
+### Research goal disposition
+
+- Current scope: R01–R09, R11–R20, R27–R28 have corresponding modeled goals/guarantees. R08 descriptions and R09 curation require upstream reconciliation; this is goal coverage, not exhaustive requirement coverage.
+- R21: minimum recovery through saved checkpoints and explicit loss boundaries is covered by UC-08–10; exact recovery of unsaved state is deferred. R23: material evidence/context and limitations covered by UC-03/04/06–11/14; full derivation history and region-level attribution are not mandated. These are deliberately bounded, not full research-goal implementations.
+- R10/R22: persistent criteria and reusable procedures remain owner-confirmed deferrals. R24–R26: prioritized subsequent integrated scope; no generic annotation or recognition function added to CAP-12. Preserve the accepted research report as historical gap-analysis evidence; this review updates its downstream disposition rather than rewriting the research.
+
+### Catalog and cross-cutting integrity
+
+The 15 goal descriptions have unique IDs, one primary actor role each, distinguishable outcomes and explicit validity/exception boundaries. Retrieval of a known or metadata-identified object (UC-03/09), corpus discovery by criteria (UC-13), characterization of selected data (UC-14), reference curation (UC-15), direct input (UC-12), semantic derivation (UC-06) and conversion (UC-11) remain separate outcomes. No additional goal is demonstrated by the current checks. UC-01/10/15 retain lifecycle scenario families at the selected depth. Their extensions do not imply mandatory sequential CRUD actions.
+
+Apply action-specific authority and applicable F-15 accountability across the entire catalog, including acquisition, search, preview, counts, profiling, operations, save, description editing, collection membership and export. A reference, result, collection or actor role confers no authority by itself; never disclose restricted content or metadata through derived findings or unavailable-reference diagnostics. Exact grants, audit event scope and retention remain requirements work. The accepted access-requests, access-decisions and policy-export obligations remain separate; no working-set operation establishes authorized access or bypasses them. Existing runtime/channel obligations are unaffected.
+
+### Required upstream reconciliation — proposed allocation
+
+| Finding | Minimal Functional Model change | Minimal Domain Model change |
+|---|---|---|
+| P1 — UC-13 cross-artifact discovery | New shared F-52 (provisional): Discover Workbench Data. Evaluate authorized corpus scope and metadata/native/semantic criteria; return identifiable matches, evidence and evaluation limits. Reuse F-28/F-31 retrieval and F-32 relations. | No additional managed entity; distinguish matched artifact identity from selected coverage. |
+| P1 — UC-14 characterization | New shared F-53 (provisional): Profile Workbench Data. Characterize selected raw/normalized or working data, with meaningful units and context/fitness limitations; reuse exact relation checks where applicable. | No persistent profile entity or new mathematical semantics. |
+| P1 — UC-15 cross-artifact curation | New shared F-54 (provisional): Organize Workbench Materials. Maintain named reference selections and expose authorized available members and limitations; do not own member contents. | Collection: independently managed identity, name, optional description and references to eligible retained raw/normalized snapshots, snapshot-qualified objects and named sets. No nested collections, implicit union, ownership of member content or lifetime extension. |
+| P1 — R08 descriptive metadata | Extend F-28 and F-31 for authorized names/descriptions of eligible retained source materials and named sets; F-54 owns collection metadata. Discovery/retrieval may consume eligible descriptions. | User-maintained descriptions separate from immutable source/context facts. Named Communication Set description explicitly optional and mutable; eligible source artifact metadata does not change provenance or local object identity. |
+| P1 — UC-04/12 validity and retention, UC-05–10 working-value guarantees | Clarify automatic-retention success in F-28/F-29, complete value admission as a shared constraint of applicable consumers, and independent working-result availability/loss boundaries in F-31/F-32. | Clarify value admission and availability distinctions; no managed working session, execution history or version chain. |
+
+F-52–54 are proposed shared system-level functions (primary parent is the implicit system root) because each has a distinct result and operates across F-04/F-05 responsibilities. Their support of CAP-06/CAP-12 is many-to-many; do not misplace curation under set algebra, duplicate discovery/profile in both branches, or redefine F-13 contextual connectivity analysis as generic data inspection. No additional capability or artificial Workbench parent is needed at this depth. Existing functions retain identity and ownership of source data, named sets and mathematical operations; add relevant functional relationships and scenario traceability. Authority/accountability remain shared constraints, not new domain entities.
+
+Collection references identify retained entities/objects, including local object identities qualified by snapshot identity. Their availability can change; collection access and member access are distinct. Removing a reference or deleting a collection does not delete members; deleting/expiring a member does not delete its collection or other members. Expose unavailable references within permitted visibility; exact cleanup/retention, eligible metadata targets, grants and naming rules remain requirements questions. No automatic persistence of transient values follows from collection membership.
+
+These allocations are proposals for the next bounded reconciliation, not changes to accepted upstream documents yet. After owner agreement, update the canonical Functional Model and Domain Model in this branch and reconcile the UC traceability and status text. Verify the affected scenarios again, then prepare the Draft PR. Product Roadmap/Goals alignment for the integrated Workbench remains a separate product task.
+
 ## Modeling continuation
 
-1. Confirm actor–goal catalog, particularly distinct restructuring, composition and comparison goals.
+1. Individual actor goals and their detailed use cases — owner-confirmed; integrated catalog verification recorded below.
 2. Sources, acquisition and retrieval — owner-confirmed.
 3. Normalization, source object selection and direct normalized input admission (UC-04/12) — owner-confirmed.
 4. Discovery and exploration (UC-13/14), including task-relative fitness — owner-confirmed.
@@ -354,7 +414,7 @@ F-33 and the accepted conceptual model already support this goal. No new capabil
 6. Coverage transformation/comparison, separation, expectation checks and mass-processing patterns (UC-05–07, R209-01) — owner-confirmed.
 7. Named set lifecycle and working-value availability (UC-08–10, R20/R21/R23) — owner-confirmed; automatic recovery of unsaved values after unexpected interruption is not a mandatory guarantee.
 8. External representation (UC-11, R27/W8) — owner-confirmed.
-9. Verify S1–S6 and research W1–W10 as applicable, authority/accountability, exceptions and traceability; reconcile demonstrated functional gaps.
+9. Conceptual sufficiency review of S1–S6, W1–W10 and R01–R28 recorded below; reconcile the proposed functional/domain refinements and repeat affected checks before independent review.
 10. Prepare a Draft PR for independent and owner review.
 
 Apply the [follow-up domain review](https://github.com/lehater/napms-2/pull/208#issuecomment-7727822696) and [review addendum](https://github.com/lehater/napms-2/pull/208#issuecomment-7728054981): validate local ACL selection/context and mathematical compatibility versus contextual comparability in S1/S2. Defer attachment/applicability, required-versus-configured policy reconciliation and expanded region-level attribution to their consumers. Preserve explicit normalization outcomes, direct-input validity, independent retention and applicable accountability. Change accepted upstream models only on demonstrated need.
