@@ -163,11 +163,11 @@ UC-13 refinement (R05/R18, W1): a reference Communication Set may be a search cr
 - Extensions: unknown or unavailable original; unsupported or not applicable characteristic; known empty set; partial or ambiguous context; exact result unavailable; actor changes focus. Distinguish an empty result from an unavailable measure. No generic per-region attribution, profiling engine architecture, mandatory history, new persisted profile entity or UI design.
 - Traceability: R06/R07/R23, W2/W3/W6; OS-05; F-28/F-31/F-32 plausible responsibility bases, explicit descriptive characterization and transient input scope to be reviewed before model acceptance. CAP-06.08 and CAP-12.01/.02 as applicable. Domain-based enrichment and contextual policy assessment remain adjacent responsibilities.
 
-## Detailed use cases — organization and reuse of materials (proposed)
+## Detailed use cases — organization and reuse of materials (owner-confirmed)
 
 Research R08–R10 and review finding R209-02. Distinguish a fixed normalized value, a curated selection of references, a reusable query definition, and a repeatable procedure. None implies another. A collection addresses the independently meaningful goal of assembling and re-finding materials for a task without changing their content. This need is relevant to the Workbench's intended multi-artifact use, not merely a scale optimization.
 
-### UC-15 — Organize Workbench Materials (R09; proposed)
+### UC-15 — Organize Workbench Materials (R09; owner-confirmed)
 
 - Goal / primary actor: Workbench User organizes and later reuses a task-relevant selection of materials without copying or combining their contents.
 - Preconditions: applicable authority for collection management and access to selected materials. Trigger: actor wants to keep together useful materials from multiple sources or processing stages.
@@ -176,15 +176,73 @@ Research R08–R10 and review finding R209-02. Distinguish a fixed normalized va
 - Main success scenario: (1) actor specifies a new collection name and optional description, or identifies an existing authorized collection; (2) actor selects one or more accessible retained artifacts/objects or named communication sets; (3) system records the chosen references under applicable authority; (4) actor can inspect and later retrieve the collection and select eligible members as independent operands or search scope.
 - Extensions: remove or add selected references, rename or update description, inspect/list/retrieve collections, delete a collection without deleting members; an eligible object can belong to multiple collections without duplication. Empty collection is a valid organizational result, not an empty Communication Set. Unavailable/deleted/expired members must not be silently substituted; identify availability limitations without exposing protected identities or content. Search within a collection uses applicable UC-13 semantics and does not search implicitly related data beyond the stated scope. Transient values require explicit retention through UC-08 or other applicable lifecycle before they can be referenced for later reuse.
 - Constraints: references do not imply common context, semantic compatibility, permission, lifetime extension, automatic union, or copied content. Local ACL references are qualified by snapshot identity. No hierarchy, nested collection, sharing model, persistent workspace/session or separate favorites feature is selected; favorites can be a special collection if needed. No procedure, saved query or working state is stored by implication. Exact naming, ownership, access, reference availability and retention rules remain requirements/domain elaboration.
-- Traceability: R09, W9, R209-02, OS-05 and owner-stated need to work with multiple task-relevant artifacts. Existing F-28/F-31 retrieval and F-32 consumers provide prerequisites, not ownership of persistent cross-artifact curation. Decide minimal functional responsibility before accepting model changes. If accepted, introduce a conceptual reference-collection entity with independent identity/lifecycle, separate from Named Communication Set; no architecture or new capability is committed.
+- Traceability: R09, W9, R209-02, OS-05 and owner-stated need to work with multiple task-relevant artifacts. Existing F-28/F-31 retrieval and F-32 consumers provide prerequisites, not ownership of persistent cross-artifact curation. Decide minimal functional responsibility before accepting model changes. The owner-confirmed goal requires a conceptual reference-collection entity with independent identity/lifecycle, separate from Named Communication Set; no architecture or new capability is committed.
 
-### Descriptive organization (R08; proposed)
+### Descriptive organization (R08; owner-confirmed)
 
 Support user-provided names/descriptions for eligible retained materials to make them recognizable and re-findable, including saved values (UC-08/10) and source/normalized evidence (UC-03 as applicable). User-maintained descriptions are distinct from captured immutable source context, asserted facts and normalized semantics; descriptive edits must not rewrite provenance or confer authorization. Source lifecycle descriptions remain UC-01. Exact eligible object types and authority to annotate are requirements and responsibility questions. No general arbitrary annotation engine or additional goal-level UC is proposed.
 
-### Reusable criteria and procedures (R10/R22; proposed disposition)
+### Reusable criteria and procedures (R10/R22; owner-confirmed disposition)
 
-A retained query/selection criterion would be distinct from both a fixed saved result and a curated reference collection: re-evaluation may produce different results as eligible data changes. Retaining a criterion would require explicit scope/binding, access and lifecycle semantics. Propose deferring persistent saved query definitions until a recurring user task demonstrates benefit beyond UC-13 query refinement and UC-15 reference reuse; this does not preclude adjusting/reapplying criteria during current work. R22 procedure replay remains subsequent development, not implied by query or collection management. No general-purpose workflow automation or history entity is introduced. This is a modeling recommendation, not an accepted delivery exclusion.
+A retained query/selection criterion would be distinct from both a fixed saved result and a curated reference collection: re-evaluation may produce different results as eligible data changes. Retaining a criterion would require explicit scope/binding, access and lifecycle semantics. Defer persistent saved query definitions until a recurring user task demonstrates benefit beyond UC-13 query refinement and UC-15 reference reuse; this does not preclude adjusting/reapplying criteria during current work. R22 procedure replay remains subsequent development, not implied by query or collection management. No general-purpose workflow automation or history entity is introduced. This is an owner-confirmed modeling disposition, not a permanent product exclusion or delivery commitment.
+
+## Detailed use cases — coverage transformation and comparison (proposed)
+
+Research R12–R19, R28, R209-01, W3–W5 and S1–S3/S6. Distinguish coverage-preserving representation changes, intentional derivation of coverage and determination of relations as independent actor goals. All use the accepted F-32 mathematical semantics. No new mathematical engine, arbitrary per-region attributes, procedure entity or managed intermediate lifecycle is implied.
+
+### Shared guarantees and reusable operands
+
+- Eligible operands are valid contextualized communication values: selected source-normalized ACL/observed data, named sets, direct valid input or previous working results. Collection membership (UC-15) selects references, not an implicit union. Selection of an artifact, selection of an entire normalized object and derivation of a semantic subset are distinct. Non-communication normalized content is not a set operand by mere selection.
+- Establish applicable action authority and an unambiguous common semantic interpretation for operations requiring it. Distinguish mathematical compatibility from contextual comparability for real-world assertions. Reject incompatible/indeterminate semantics rather than coerce them or turn unavailable, invalid or failed inputs into empty sets. A known empty valid set is a legitimate operand and result.
+- The intended operation and roles of operands determine coverage; original values and retained evidence are not mutated. Successful normalized result values are independently usable for subsequent derivation, restructuring, comparison, inspection, explicit saving and conversion. Do not require saving after every operation. Do not silently overwrite or consume an earlier available operand/result merely because it was reused. Exact working-value lifetime, interruption behavior and explicit retention guarantees will be reconciled with UC-08–10/R21.
+- Preserve material context and evidence limitations under F-32 and Domain Model. Derived or mixed coverage does not automatically inherit a uniform configured, observed, authorized or proposed assertion. A result can retain only justified attribution; where a portion's origin cannot be established, expose the limitation rather than infer a fact. No general region-level lineage, operation-history catalogue or authorization of traffic follows.
+- Reject unauthorized processing/disclosure. A failed operation does not present a fabricated valid result or affect unrelated valid values. Explain relevant failure/limitation within permitted visibility. Distinguish unavailable data from an empty result or negative relation. Apply relevant F-15 accountability without introducing a general operation history entity.
+
+### UC-05 — Restructure Communication Set
+
+- Goal / primary actor: Workbench User obtains a more useful description of a selected valid communication set while retaining exact coverage.
+- Preconditions: accessible valid operand, applicable authority and a defined representation-preserving transformation. Trigger: actor needs to eliminate redundancy, consolidate or decompose a representation.
+- Success guarantee: result is a normalized communication value with exactly the original coverage in the applicable semantic universe and preserved material context; actor can use it independently without mutating the input.
+- Minimal guarantee: original remains unchanged; no non-equivalent or incomplete result is represented as a successful restructuring.
+- Main success scenario: (1) actor selects a set; (2) actor identifies desired restructuring intent; (3) system produces an equivalent description; (4) system provides the result and relevant limitations for inspection/use.
+- Extensions: duplicate/redundant region elimination, compatible region consolidation or disjoint region decomposition; an already suitable or empty value may be unchanged in coverage and description; inability to ensure equivalence produces explicit failure. Independent batch restructuring of selected sets yields independently usable results and per-input outcomes.
+- Constraints: semantic equality rather than row equality or count; no approximation, mandatory global minimum region count or mandatory particular canonical decomposition. Decomposition of a description remains one Communication Set; producing independently selected semantic subsets is UC-06.
+- Traceability: CAP-12.02, F-32, Domain Model extensional semantics and context; S1, R16, W5, R209-01.
+
+### UC-06 — Derive Communication Set
+
+- Goal / primary actor: Workbench User constructs desired normalized communication coverage from one or more eligible operands, directly specified communications and/or a semantic selection criterion.
+- Preconditions: valid accessible operand(s) as applicable, supported operation with explicit operand roles/criteria and compatible semantics, applicable authority. Trigger: actor needs new coverage or independently reusable fragments rather than a representation-only change.
+- Success guarantee: result value(s) express exactly the intended operation under the applicable universe; each requested successful fragment is independently available with material context/limitations. Inputs and unrelated results are unchanged.
+- Minimal guarantee: no silently narrowed, broadened, fabricated or implicitly combined result; invalid/missing required operand prevents a claimed complete result of the dependent operation.
+- Main success scenario: (1) actor identifies operand(s) or specifies valid additional/excluded coverage; (2) actor defines derivation intent and relevant roles/criterion; (3) system establishes applicable semantics and evaluates the operation; (4) system provides normalized result(s) and material context; (5) actor can reuse, inspect, save, compare, further transform or convert selected results.
+- Operation families: union or intersection of selected compatible operands; directed difference with an explicit base and exclusion operand(s) (base minus their union when that intent is selected); two-operand symmetric difference; semantic subset selection; manual addition/exclusion through union/difference with valid directly specified coverage. Direct set creation remains UC-12. For more than two operands, do not interpret an ambiguous request for "differences" as either parity symmetric difference or all non-common coverage without explicit intent.
+- Separation extension (R14): select a criterion-defined subset B of A and derive the remainder C = A minus B. When requested as a complete split, B and C are disjoint and their union equals A. Both outputs are independently reusable; empty parts remain valid. Multiple groups of outputs are not assumed disjoint or exhaustive unless that contract is requested. No implicit priority, overlay or arbitrary region attribute processing.
+- Other extensions: no matching coverage yields a valid empty subset; no change in coverage is a valid result when mathematically warranted; adjust criteria or select alternative operands and derive again; independent batch derivation applies the same defined intent to each eligible input, with separate outcomes. Explicitly distinguish selecting entire matching objects from deriving exact matching portions. Incompatible, unavailable or invalid input/criterion is an explicit failure of the dependent result.
+- Traceability: CAP-12.02, F-32; UC-12 shared direct input validity; S2/S3/S6, R12–15/R19, W1/W4/W5, R209-01.
+
+### UC-07 — Compare Communication Sets
+
+- Goal / primary actor: Workbench User determines mathematical relations and relevant common/differing coverage between selected sets, optionally checking explicit coverage expectations.
+- Preconditions: accessible valid operands, unambiguous relation/operand roles, common semantic interpretation, applicable authority. Trigger: actor needs to understand equivalence, containment, overlap, differences or conformance to a stated coverage condition.
+- Success guarantee: correct relation findings, independently reusable requested coverage portions and material interpretation limits; no implicit change of operands. Mathematical findings are distinguished from contextual claims.
+- Minimal guarantee: do not report false equality/non-overlap, empty differences or a conformance verdict when required semantics cannot be evaluated; do not mutate inputs or unrelated results.
+- Main success scenario: (1) actor selects sets and comparison intent; (2) system establishes mathematical compatibility and exposes material context/comparability limitations; (3) system determines relevant equality, inclusion (direction explicit), overlap/disjointness and, as requested, common coverage and directed differences; (4) actor receives findings and can independently select derived coverage portions for reuse.
+- Two-set decomposition: common A intersection B, A minus B, B minus A are pairwise disjoint and together equal A union B. Each may be empty. Symmetric difference is the union of the two directed differences. These are mathematical findings, not claims of missing or excessive authorized policy. Reuse UC-06 semantic operations; no second comparison algebra.
+- Expectation extension (R28): actor specifies explicit coverage conditions (e.g. candidate includes required reference coverage and is disjoint from excluded reference coverage); system reports satisfied/not satisfied or not evaluable with reason, and can provide relevant violating coverage for reuse. Coverage conformance alone is not a policy, reachability or general data-quality verdict.
+- Other extensions: equal coverage with different source context; compatible observed vs configured coverage can be compared mathematically while real-world conclusions remain limited; incompatible semantic universe, unavailable data or indeterminate criterion prevents the requested finding. One-reference-to-many comparison yields separately attributable comparison findings and requested fragments for each eligible pair; pairwise comparison of selected pairs is a composition of the same scenario, not an assumed all-pairs requirement.
+- Traceability: CAP-12.02, F-32, Domain Model context/compatibility; S1/S2, R17/R18/R23/R28, W3/W5, PR #208 local-identity/context and comparability checks. Context-qualified enforcement/authorization reconciliation remains F-43 and adjacent CAP-05/08/09 where applicable.
+
+### Multiple-input and multiple-output processing patterns (R209-01)
+
+| Pattern | Example | Outcome and failure boundary |
+|---|---|---|
+| Many to one | Union selected compatible ACLs | One aggregate result requires all operands specified for that result; missing/failed operand is not silently omitted. Actor may explicitly change the input selection and request a different operation. |
+| One to many | Compare a reference with each selected candidate | Independently attributable findings/selected fragments per comparison; a failed pair does not invalidate unrelated successful comparisons. |
+| Independent batch | Restructure or derive from each selected ACL | One or more outcomes per independent invocation, associated with its input and requested intent; no automatic union or cross-input atomicity. |
+| One to multiple results | Split an ACL by a criterion into matched and remaining coverage | Independently reusable portions with the stated completeness/disjointness contract. Do not claim a complete split when the contract cannot be established. |
+
+A batch may combine supported operations, including previous successful normalization paths, but does not imply a stored recipe, scheduling, transactional grouping, automatic all-pairs comparison, automatic conflict resolution or a new mathematical operator. Exact supported invocation forms and scale/limits belong to requirements. Material failure conditions are attributable to the affected input or dependent operation; preserve independently successful outcomes.
 
 ## Modeling continuation
 
@@ -192,10 +250,11 @@ A retained query/selection criterion would be distinct from both a fixed saved r
 2. Sources, acquisition and retrieval — owner-confirmed.
 3. Normalization, source object selection and direct normalized input admission — proposed for owner review.
 4. Discovery and exploration (UC-13/14), including task-relative fitness — owner-confirmed.
-5. Minimal organization/curation (UC-15/R08) and disposition of reusable criteria (R10) — proposed for owner review; resolve functional/domain responsibility if accepted.
-6. Elaborate set operations, independent fragment outputs, mass processing patterns (R209-01) and named set lifecycle; clarify working-value availability (R21) and context (R23).
-7. Elaborate external representation.
-8. Verify S1–S6 and research W1–W10 as applicable, authority/accountability, exceptions and traceability; reconcile demonstrated functional gaps.
-9. Prepare a Draft PR for independent and owner review.
+5. Minimal organization/curation (UC-15/R08) and disposition of reusable criteria (R10) — owner-confirmed; reconcile functional/domain responsibility and the conceptual reference-collection entity before final model acceptance.
+6. Coverage transformation/comparison, separation, expectation checks and mass-processing patterns (UC-05–07, R209-01) — proposed for owner review.
+7. Elaborate named set lifecycle and working-value availability (UC-08–10, R21/R23).
+8. Elaborate external representation.
+9. Verify S1–S6 and research W1–W10 as applicable, authority/accountability, exceptions and traceability; reconcile demonstrated functional gaps.
+10. Prepare a Draft PR for independent and owner review.
 
 Apply the [follow-up domain review](https://github.com/lehater/napms-2/pull/208#issuecomment-7727822696) and [review addendum](https://github.com/lehater/napms-2/pull/208#issuecomment-7728054981): validate local ACL selection/context and mathematical compatibility versus contextual comparability in S1/S2. Defer attachment/applicability, required-versus-configured policy reconciliation and expanded region-level attribution to their consumers. Preserve explicit normalization outcomes, direct-input validity, independent retention and applicable accountability. Change accepted upstream models only on demonstrated need.
