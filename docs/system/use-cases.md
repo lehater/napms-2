@@ -37,7 +37,7 @@ A person may play several roles. Existing System Context actors remain unchanged
 | UC-09 | Access Saved Communication Sets | Workbench User | F-31 |
 | UC-10 | Manage Saved Communication Sets | Workbench User | F-31 |
 | UC-11 | Export Normalized Data | Workbench User | F-33 |
-| UC-12 | Create Communication Set | Workbench User | F-31/F-32 input admission; direct normalized input |
+| UC-12 | Create Communication Set | Workbench User | F-32; shared direct-input admission contract with F-31/F-33 |
 | UC-13 | Discover Data by Content | Workbench User | F-52; uses F-28/F-31/F-32 |
 | UC-14 | Explore and Profile Data | Workbench User | F-53; uses F-28/F-31/F-32 as applicable |
 | UC-15 | Organize Workbench Materials | Workbench User | F-54; uses F-28/F-31 |
@@ -93,14 +93,15 @@ These use cases are independently usable. Applicable authority and F-15 accounta
 
 ### UC-03 — Access Source Snapshots
 
-- Goal / primary actor: Workbench User finds, inspects and obtains authorized previously retained raw or normalized snapshots for use.
-- Preconditions: applicable authority. Trigger: need for existing evidence, repeat processing or historical inspection.
-- Success guarantee: selected available snapshot and its material provenance/context are accessible without mutation; information about availability and limitations is truthful.
-- Minimal guarantee: inaccessible or unavailable data is not substituted with a valid empty snapshot or unrelated data, and protected content is not disclosed.
+- Goal / primary actor: Workbench User finds, inspects and obtains authorized previously retained raw or normalized snapshots for use, or maintains user descriptions of eligible retained source materials to support later retrieval.
+- Preconditions: applicable action-specific authority. Trigger: need for existing evidence, repeat processing, historical inspection or descriptive organization of an eligible retained material.
+- Success guarantee: retrieval exposes the selected available snapshot and its material provenance/context without mutation; information about availability and limitations is truthful. An explicit authorized descriptive edit changes only the requested eligible user-maintained metadata, available for subsequent retrieval/discovery, not the subject's identity, content or captured provenance/context.
+- Minimal guarantee: inaccessible or unavailable data is not substituted with a valid empty snapshot or unrelated data, and protected content is not disclosed. Rejected descriptive edits leave existing metadata, identity, content and captured provenance/context unchanged.
 - Main success scenario: (1) actor supplies search or identification criteria; (2) system provides matching authorized snapshot descriptions and relevant context; (3) actor identifies a desired snapshot; (4) system provides the available snapshot for inspection or subsequent use.
 - Extensions: no matching authorized data; requested snapshot unavailable; original raw content no longer available but normalized snapshot retained (provide normalized result and disclose reduced verifiability); access denied as applicable without exposing protected content. Direct reuse of already identified/available snapshots need not repeat search.
+- Descriptive-edit extension (R08): (1) actor identifies an eligible retained raw/normalized snapshot or snapshot-qualified local object; (2) actor supplies an explicit name or description change as applicable; (3) system verifies subject availability, eligibility, action authority and validity of the requested metadata; (4) system establishes the descriptive edit and exposes the updated metadata for authorized subsequent retrieval/discovery. Reject unavailable, ineligible, unauthorized or invalid edits without changing existing metadata, identity, content or captured provenance/context. No save of a new Communication Set or collection membership is required. Retrieval alone does not edit anything. Exact eligible targets, metadata constraints and grants remain requirements decisions; applicable F-15 accountability is retained.
 - Constraints: independent retention, immutable snapshot identity/content, historical provenance. Selection of individual ACL objects inside a normalized snapshot is elaborated separately as operand selection; retrieving a snapshot does not imply union of its ACLs or automatic normalization. Exact supported search criteria and retention periods remain requirements work.
-- Traceability: CAP-06.08, F-28, Raw/Normalized Data Snapshot and Source Context, S4 and relevant reuse paths in S1/S2, OS-01/05.
+- Traceability: CAP-06.08, F-28, Raw/Normalized Data Snapshot, Source Context and user-maintained descriptive metadata in Domain Model, R08, F-52 as a consumer of eligible updated descriptions, S4 and relevant reuse paths in S1/S2, OS-01/05.
 
 ## Detailed use cases — normalization and working input (owner-confirmed)
 
@@ -128,7 +129,7 @@ The actor can inspect accessible normalized snapshot objects, including individu
 - Main success scenario: (1) actor specifies normalized communication coverage and available context; (2) system establishes the semantic interpretation, checks membership constraints and applicable authority; (3) system provides the valid contextualized working value.
 - Extensions: actor supplies empty coverage with a defined semantic universe; redundant/overlapping descriptions are permitted where semantically valid; invalid or indeterminate coverage is rejected with a relevant explanation and may be corrected and resubmitted; source-native submissions instead use UC-02/04 as applicable. Unknown optional provenance is distinct from unknown membership conditions. Direct input does not establish a configured, observed or authorized fact by assertion alone.
 - Owner-confirmed decision: admit only the complete valid submitted value; do not silently discard invalid fragments or widen/narrow coverage. An actor can correct the supplied content or explicitly submit a different valid subset. Admission is also a shared constraint of any consumer accepting direct input (UC-06/08/11 etc.); no mandatory separate invocation of UC-12 or persistence is imposed. No additional managed entity or top-level function is introduced.
-- Traceability: CAP-12.01/.02 as applicable, F-31/F-32 and F-33 direct input path, Communication Set, Contextualized Communication Set, semantic universe and typed membership constraints, S6, OS-05.
+- Traceability: CAP-12.01/.02 as applicable, F-32 independent direct-value construction and shared admission contract for F-31/F-33, Communication Set, Contextualized Communication Set, semantic universe and typed membership constraints, S6, OS-05.
 
 ### Normalization and direct-input adequacy checks (owner-confirmed)
 
