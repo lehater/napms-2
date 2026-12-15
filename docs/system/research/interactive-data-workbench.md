@@ -124,7 +124,7 @@ Legend: **F** fully represented as a goal, even if not yet detailed; **P** parti
 | R27 | F | UC-11/F-33 explicit faithful conversion | No silent partial export |
 | R28 | P | UC-04/12 validate semantic admissibility; UC-07 provides relations, but no explicit user expectation check | Use composition/comparison for user-specified coverage constraints; defer general rule engine |
 
-Count: F 14, P 8, N 2, L 4, X 0 (28 relevant goals, no claim of complete product coverage). General relational schema design, unrestricted row joins, imputation of unknown communication membership, predictive modeling, generic BI reporting and automatic device updates are excluded rather than counted as gaps. R06 and R07 are distinct outcomes (describe vs decide fitness) but may be combined in one actor-goal scenario if no independent user task emerges. R18 is not a separate similarity-search capability. R09 and R10 concern different artifacts: reference collection vs query definition; a saved set is neither.
+Count: F 15, P 7, N 2, L 4, X 0 (28 relevant goals, no claim of complete product coverage). General relational schema design, unrestricted row joins, imputation of unknown communication membership, predictive modeling, generic BI reporting and automatic device updates are excluded rather than counted as gaps. R06 and R07 are distinct outcomes (describe vs decide fitness) but may be combined in one actor-goal scenario if no independent user task emerges. R18 is not a separate similarity-search capability. R09 and R10 concern different artifacts: reference collection vs query definition; a saved set is neither.
 
 ## 6. Practical semantics and counterexamples
 
