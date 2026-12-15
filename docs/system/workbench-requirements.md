@@ -36,8 +36,8 @@ Record immediate basis references to applicable F, UC, and named domain invarian
 | SR-04 | Working values and saved-set lifecycle | ACCEPTED TARGET |
 | SR-05 | Discovery, profiling, descriptions and Collection | ACCEPTED TARGET |
 | SR-06 | External representation | ACCEPTED TARGET |
-| SR-07 | Scoped authority and accountability | Next; constraints apply throughout |
-| SR-08 | Quality and operating conditions | Planned |
+| SR-07 | Scoped authority and accountability | ACCEPTED TARGET |
+| SR-08 | Quality and operating conditions | Next |
 | SR-09 | Integrated adequacy and traceability review | Planned |
 | SR-10 | Independent review, owner acceptance and integration | Planned |
 
@@ -328,3 +328,44 @@ Existing accepted policy-export obligations and F-42 remain separate and unchang
 ### Block verification and traceability
 
 SR-CW-083–092 cover UC-11, support S1/S2/S3/S6, W8, R27 and OS-05, and reuse exact semantic and non-destructive operation guarantees. Specific context delivery, format contracts and operational limits remain subsequent requirements/design decisions. No upstream model, implementation or accepted OpenSpec specification is changed.
+
+## SR-07 — Scoped authority and accountability
+
+**Status:** ACCEPTED TARGET — owner accepted SR-CW-093–105 and the minimum mandatory accountability event scope below.
+
+Scope: CAP-11 System Activity Audit, CAP-13 User Authority Management, F-15 and F-24–26, applicable UC-01–15. These are cross-cutting obligations of the independent Workbench, not complete models of CAP-11 or CAP-13. Action authority concerns what an actor may do with system data; traffic authorization concerns represented network communications. Neither mathematical processing nor authorization to use the Workbench establishes traffic authorization. Earlier capability references in the Functional Model are interpreted against the accepted current Capability Map.
+
+### Scoped authority
+
+| ID | Requirement | Basis | Verification criteria |
+|---|---|---|---|
+| SR-CW-093 | The system SHALL establish the identity of the actor performing a protected action using trusted identity evidence rather than arbitrary caller assertions. | F-26; CAP-13; UC-01–15 | Attempt to assert another actor's identity without trusted evidence; the protected action is not attributed to or authorized as that actor. |
+| SR-CW-094 | The system SHALL determine admissibility of a protected action using the actor's effective authority at the applicable evaluation time, the requested action and its relevant data scope. | F-24/25; CAP-13; UC-01–15 | Evaluate a protected action within and outside the applicable granted scope; expired or revoked grants do not establish current authority. Authority to process a set containing unauthorized network communications does not itself authorize the traffic. |
+| SR-CW-095 | Authority for distinct action kinds SHALL be independently determinable; permission to read data SHALL NOT automatically confer permission to modify, delete or export it. | F-25; CAP-13; UC-03/08–11/15 | A read-authorized actor without edit, delete or export authority can retrieve eligible data but cannot perform those other protected actions. |
+| SR-CW-096 | The system SHALL reject protected actions for which necessary authority is absent. | F-25; UC-01–15 | Attempt an action without the requisite authority; no unauthorized disclosure or state change occurs. Rejection does not invalidate unrelated authorized results. |
+| SR-CW-097 | The system SHALL enforce applicable visibility constraints when providing content, metadata, discovery and profiling results, diagnostics and collection information. | F-25/52–54; UC-03/09/13–15; SR-CW-064/082 | Search, profile or inspect a collection spanning restricted material; responses, summaries, counts, diagnostic details and reference visibility do not disclose protected information. Authorized results and permissible evaluation limitations remain distinguishable. |
+| SR-CW-098 | Access to a collection, saved set or derived result SHALL NOT automatically confer access to related original materials. | F-25/28/31/54; UC-09/15; SR-CW-080 | Access an authorized saved value or collection referencing a restricted original; the actor does not thereby obtain permission to retrieve the original or its protected metadata. |
+| SR-CW-099 | The system SHALL enforce equivalent action-authority rules independently of the interaction channel. | F-25/26; External Domain Client ES-06; System Context | Submit equivalent protected requests with the same trusted actor, effective grants, action and scope through supported channels; the authority outcome is equivalent. No channel bypasses domain admission or visibility constraints. |
+
+Protected action groups include source lifecycle; acquisition and submission; retrieval, discovery and inspection; normalization, set creation, transformation, comparison and profiling; saving; descriptive editing and deletion; collection lifecycle and membership; export; audit retrieval; and authority assignment, modification and revocation. This is a scope of application, not a permission taxonomy or role model. Detailed grants, administration and subject/scope rules belong to CAP-13. Workbench actors need applicable action authority, not prior traffic authorization.
+
+### Accountability
+
+| ID | Requirement | Basis | Verification criteria |
+|---|---|---|---|
+| SR-CW-100 | The system SHALL record attributable evidence of material actor actions and their outcomes. | CAP-11; F-15; UC-01–15 | Perform a material action from the mandatory event scope below, including a rejected protected action; obtain an attributable record of the action and established outcome rather than fabricated success. |
+| SR-CW-101 | A record of a material action SHALL identify the actor, time, action kind, affected object or data scope, outcome and applicable authority basis. | F-15/25/26; CAP-11 | Inspect a permitted record of acquisition, normalization, deletion or export; determine the actor, time, affected subject, outcome and authority basis. Preserve historical identity when an object is no longer available. Where identity cannot be resolved, record that limitation rather than inventing an actor. |
+| SR-CW-102 | Subsequent changes to authority, descriptions or object availability SHALL NOT rewrite historical facts about earlier actions. | F-15/24/25; CAP-11; Domain Model context invariants | After changing or revoking a grant, renaming or deleting an affected object, retrieve its still-retained accountability record with the original historical facts and authority basis intact. |
+| SR-CW-103 | The system SHALL support authorized retrieval and filtering of material action records. | CAP-11; F-15 | Retrieve permitted records by applicable actor, time, action kind, subject/scope or outcome; enforce visibility of the records and their referenced details. |
+| SR-CW-104 | The system SHALL protect accountability evidence against unauthorized alteration, deletion and disclosure. | CAP-11/13; F-15/25 | Unauthorized attempts to alter, delete or disclose audit evidence are rejected. Applicable authorized retention actions do not rewrite historical facts of surviving records. |
+| SR-CW-105 | Accountability records SHALL NOT substitute for domain data, source provenance or the history of network communication authorization. | F-15; Domain Model; SR-CW-007 | An audit record of export or transformation does not establish traffic authorization, reconstruct the complete source evidence or replace the captured context of a saved set. |
+
+### Mandatory event scope
+
+Record material actions and established outcomes for source creation, modification and removal; acquisition; normalization; named-set saving and deletion; descriptive metadata changes; collection creation, modification (including membership) and deletion; export; authority assignment, modification and revocation; and rejection for insufficient authority. Authority administration events are a shared CAP-13/CAP-11 obligation rather than a new Workbench-specific administration subsystem.
+
+Ordinary inspection, discovery requests and intermediate mathematical operations are recorded according to applicable audit policy; a complete work-history catalogue, retention of all intermediate values and logging full query or exported payloads are not mandatory. Record sufficient facts for accountable investigation while avoiding unnecessary disclosure of protected data. Exact event retention and operating failure conditions are to be resolved with SR-08 and the relevant shared-capability modeling. No specific authentication technology, RBAC/ABAC choice, log format, storage mechanism or external IAM/SIEM integration is selected.
+
+### Block verification and traceability
+
+SR-CW-093–105 constrain UC-01–15 and SR-01–06 through applicable action admission, visibility and accountability. They preserve independent authority and traffic-authorization semantics, including the accepted policy-export obligations. Detailed CAP-11 and CAP-13 modeling remains separate; no upstream model, implementation or accepted OpenSpec specification is changed.
