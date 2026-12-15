@@ -37,8 +37,8 @@ Record immediate basis references to applicable F, UC, and named domain invarian
 | SR-05 | Discovery, profiling, descriptions and Collection | ACCEPTED TARGET |
 | SR-06 | External representation | ACCEPTED TARGET |
 | SR-07 | Scoped authority and accountability | ACCEPTED TARGET |
-| SR-08 | Quality and operating conditions | Next |
-| SR-09 | Integrated adequacy and traceability review | Planned |
+| SR-08 | Quality and operating conditions | ACCEPTED TARGET |
+| SR-09 | Integrated adequacy and traceability review | Next |
 | SR-10 | Independent review, owner acceptance and integration | Planned |
 
 Resolve open decisions at the dependent block: supported semantic and format/type combinations; acquisition initiation; mass-operation guarantees and bounds; naming, availability, retention and deletion; search and profiling scope; representation support; action authority and material audit events; realistic measurement conditions and quality targets. Do not select release support or quantitative thresholds by default. W9 requires later empirical validation.
@@ -369,3 +369,76 @@ Ordinary inspection, discovery requests and intermediate mathematical operations
 ### Block verification and traceability
 
 SR-CW-093–105 constrain UC-01–15 and SR-01–06 through applicable action admission, visibility and accountability. They preserve independent authority and traffic-authorization semantics, including the accepted policy-export obligations. Detailed CAP-11 and CAP-13 modeling remains separate; no upstream model, implementation or accepted OpenSpec specification is changed.
+
+## SR-08 — Quality requirements and operating conditions
+
+**Status:** ACCEPTED TARGET — owner accepted SR-CW-106–120 and the approach to determining the operating profile without arbitrary numeric targets. Acceptance concerns the qualitative obligations and the identified open parameters, not unspecified quantitative acceptance thresholds.
+
+Scope: cross-cutting quality and operating conditions for the independent Workbench. Existing semantic correctness, integrity, independent failure boundaries, recovery, confidentiality, accountability and interoperability guarantees in SR-01–07 remain applicable; this block elaborates operating conditions and behavior at their limits.
+
+### Performance and resource boundaries
+
+| ID | Requirement | Basis | Verification criteria |
+|---|---|---|---|
+| SR-CW-106 | The system SHALL perform supported operations within the established operating characteristics and supported data volumes. | PG-04/10; OS-05; W9; UC-02–15 | Measure representative operations against the subsequently agreed operating profile, workload and environment. Quantitative acceptance remains pending until values and measurement conditions are established. |
+| SR-CW-107 | Material bounds on supported data volume, operand count, result count and working-value availability duration SHALL be explicitly defined. | UC-05–10; R209-01; W9 | Inspect the applicable operating profile and exercise representative boundary cases. Distinguish supported operation conditions from unsupported or exceeded bounds; do not imply unbounded capacity. |
+| SR-CW-108 | On reaching a resource limit, the system SHALL NOT present incomplete or incorrect semantic results as successful. | SR-CW-006/018/042/087; F-32; UC-04–07/11 | Exceed a relevant resource bound during interpretation, transformation, discovery or export. Report the affected limitation/outcome; preserve exact successful independent results and distinguish incomplete search evaluation from a complete negative result. |
+| SR-CW-109 | Long-running operations SHALL have distinguishable in-progress, successful and unsuccessful states. | PG-04; UC-02/04–07/11/13; material operation outcomes | During a representative long-running operation, distinguish pending execution from established success or failure. No specific progress percentage, scheduling or execution architecture is prescribed. |
+
+### Reliability and integrity
+
+| ID | Requirement | Basis | Verification criteria |
+|---|---|---|---|
+| SR-CW-110 | Failure of an individual operation or exhaustion of its available resources SHALL NOT compromise integrity of previously successfully retained data. | SR-CW-013/020/021/049; UC-04/08; W6 | Induce operation failure or resource exhaustion; previously retained values and their captured context remain intact. Distinguish the failed operation from independently retained successes. |
+| SR-CW-111 | Concurrent admissible actions SHALL NOT cause undetected lost changes, data corruption or false confirmation of successful outcomes. | UC-03/08/10/15; SR-CW-051/054/074/077 | Exercise concurrent changes to the same eligible metadata or collection and concurrent independent saves; outcomes do not silently lose accepted changes, corrupt content or claim unestablished success. No particular concurrency mechanism is required. |
+| SR-CW-112 | If mandatory accountability for a protected action cannot be established, the system SHALL NOT present that action as ordinarily and fully successfully completed. | F-15; SR-CW-100/101; UC-01–15 | Simulate inability to establish a mandatory accountability record; distinguish the resulting outcome from a fully successful accountable action. Any established material effect and uncertainty are not concealed. Detailed admission, recovery and reconciliation behavior belongs to shared CAP-11/13 modeling. |
+
+### Security
+
+| ID | Requirement | Basis | Verification criteria |
+|---|---|---|---|
+| SR-CW-113 | The system SHALL protect source data, normalized values, authority information and accountability evidence from unauthorized disclosure and modification. | CAP-11/13; SR-CW-093–099/104 | Attempt unauthorized access and modification through applicable channels; protected content and integrity are preserved. Reuse scoped authority requirements rather than defining a separate Workbench grant model. |
+| SR-CW-114 | Authentication information and source-access secrets SHALL NOT be disclosed through ordinary source descriptions, diagnostics, discovery results, accountability records or export. | F-26/51; CAP-13; UC-01/02/11/13 | Exercise source access and failure reporting using protected credentials; ordinary descriptions, outputs and diagnostic records do not reveal those credentials. Authorized original raw-evidence retrieval remains subject to applicable sensitive-content controls; no silent rewriting of original data is implied. |
+| SR-CW-115 | Processing submitted source content SHALL NOT confer authority on that content to initiate unintended system actions. | UC-02/04; SR-CW-093–096 | Submit content containing instructions or constructs outside its supported data interpretation. Processing does not treat the content as a trusted actor or execute unauthorized actions; applicable raw retention and interpretation failure guarantees remain intact. |
+
+### Retention conditions
+
+| ID | Requirement | Basis | Verification criteria |
+|---|---|---|---|
+| SR-CW-116 | The system SHALL support application of independent retention policies to raw snapshots, normalized snapshots and accountability records. | SR-CW-022/102/104; F-28/15 | Apply differing retention conditions to each category; their respective expiry/deletion behavior follows applicable policy without assuming identical lifetimes. |
+| SR-CW-117 | Application of retention policy SHALL NOT compromise semantic integrity of other independently retained data. | SR-CW-010/022/050/056/082; Domain Model | Expire original evidence while related normalized or named values remain retained; their coverage and captured historical context do not change, and material evidence limitations are exposed. |
+| SR-CW-118 | Material conditions under which working and retained values cease to be available SHALL be defined and available to the actor in the applicable scope. | SR-CW-044–046/050/055; UC-08–10 | Inspect applicable availability conditions before relying on future retrieval. Foreseeable user-initiated loss follows SR-CW-045; unknown recovery outcomes are not represented as guaranteed availability. |
+
+### Usability and task effectiveness
+
+| ID | Requirement | Basis | Verification criteria |
+|---|---|---|---|
+| SR-CW-119 | The system SHALL support successive steps of covered scenarios without requiring re-entry of already available data eligible for reuse. | PG-04/10; OS-05; S1–S6; W4–W6/W9; SR-CW-024/043/079 | Complete representative multi-step tasks using selected available input and intermediate values, including retained references after interruption, without mandatory re-entry or saving after each step. |
+| SR-CW-120 | The system SHALL provide sufficient information to distinguish inputs, operation results, retention status, material failures and interpretation limitations. | UC-01–15; SR-CW-008/042/044/063/070/092 | In representative successful, failed and partially evaluated scenarios, identify the affected input, result and its status/limitations without confusing absence, empty coverage, unavailability and failure. Validate task understanding with representative users under the later operating profile. |
+
+### Operating profile — open parameters
+
+The following characteristics require evidence-based definition before quantitative verification or an implementation acceptance claim. No numeric value is approved by this block.
+
+| Characteristic | Measure | State |
+|---|---|---|
+| Raw snapshot size | Bytes | TBD |
+| ACL count in one snapshot | Objects | TBD |
+| Native ACL size | Rules | TBD |
+| Normalized set representation size | Regions | TBD |
+| Simultaneously processed operand and result count | Sets | TBD |
+| Retained corpus size | Snapshots, objects, bytes | TBD |
+| Normalization duration | Time under defined workload | TBD |
+| Mathematical operation duration | Time under defined workload | TBD |
+| Discovery duration | Time under defined corpus and criteria | TBD |
+| Concurrent users | Active users under defined workload | TBD |
+| Retention and working-value availability conditions | Time and applicable conditions | TBD |
+| Recovery of retained data after failures | RPO/RTO under defined failure assumptions | TBD |
+
+Use representative input distributions, including overlap, correlation and output expansion complexity, not merely rule count. Define the measurement environment, supported workload and required outcome before setting thresholds. Mandatory logical integrity and confirmed-retention guarantees are not weakened by unresolved disaster-recovery targets.
+
+### Task validation and scope
+
+Evaluate S1–S6 and W1–W9 using task completion and result correctness, end-to-end task time, avoidable re-entry/manual intermediate work, reuse of accumulated materials, and retention/recovery outcomes. W9 requires empirical evidence at realistic corpus scale; S5 is conditional on multiple supported normalization types. No claim of measured usability, performance or recovery is made. No high-availability architecture, clustering, distributed transaction design, mandatory persistent work session or new quality framework is selected.
+
+SR-CW-106–120 cover the remaining qualitative quality and operating-condition obligations while explicitly retaining unresolved quantitative parameters. SR-09 must distinguish target requirements sufficiency for further modeling from readiness for delivery acceptance and identify material unresolved dependencies. No accepted OpenSpec specification or upstream model is changed.
