@@ -130,6 +130,23 @@ The actor can inspect accessible normalized snapshot objects, including individu
 - Proposed owner decision: admit only the complete valid submitted value; do not silently discard invalid fragments or widen/narrow coverage. An actor can correct the supplied content or explicitly submit a different valid subset. Admission is also a shared constraint of any consumer accepting direct input (UC-06/08/11 etc.); no mandatory separate invocation of UC-12 or persistence is imposed. No additional managed entity or top-level function is introduced.
 - Traceability: CAP-12.01/.02 as applicable, F-31/F-32 and F-33 direct input path, Communication Set, Contextualized Communication Set, semantic universe and typed membership constraints, S6, OS-05.
 
+### Normalization and direct-input adequacy checks (proposed for owner review)
+
+These checks clarify the existing UC-04/UC-12 guarantees rather than introduce new capabilities or semantic rules.
+
+| Case | Expected outcome |
+|---|---|
+| Raw configuration contains several ACLs; one ACL has an unresolved membership-affecting condition | No successful normalized ACL snapshot for that execution/type. Independently successful normalization of routing or other types, prior snapshots and raw evidence remain unaffected. |
+| A source contains an identifiable ACL whose effective permitted coverage is empty | Successful normalization retains the identified ACL with a valid empty Communication Set and its context. |
+| Interpretation establishes that the selected source contains no relevant ACL data | Explicit absence outcome, not a fabricated empty ACL or successful ACL snapshot. |
+| Repeat normalization of unchanged raw data succeeds | A distinct immutable normalized snapshot is retained; previous successful results remain unchanged even if the new content is equal. |
+| Interpretation is complete but automatic retention cannot be established | No claimed successful UC-04 outcome or fictitious retained identity; distinguish retention failure from semantic interpretation failure. Preserve raw evidence, prior results and independent successes. |
+| Directly supplied normalized coverage is complete and valid, but source provenance is unknown | Admit the value with its known context and explicit limitations; do not fabricate source evidence or authorization. |
+| Directly supplied value includes invalid or semantically indeterminate fragments | Reject admission of that complete submitted value with relevant diagnostics. The actor may correct it or explicitly request admission of a different valid value; no silent omission or substitution. |
+| Directly supplied value is a known empty set in a determinate semantic universe | Admit a valid working value, without fabricating a source snapshot or requiring named saving. |
+
+Atomicity is relative to the selected source snapshot and normalization type (UC-04), or the individual complete supplied value (UC-12), not all independent work in a batch. Direct input is a shared validity condition for consuming operations, not a mandatory separate interaction. UC-04 success includes automatic retention under F-28; the interpretation result and the availability of the retained entity are distinct facts. Neither use case requires a managed execution-history entity.
+
 ## Detailed use case — discovery (owner-confirmed)
 
 ### UC-13 — Discover Data by Content
