@@ -39,7 +39,8 @@ A person may play several roles. Existing System Context actors remain unchanged
 | UC-11 | Export Normalized Data | Workbench User | F-33 |
 | UC-12 | Create Communication Set | Workbench User | F-31/F-32 input admission; direct normalized input |
 | UC-13 | Discover Data by Content | Workbench User | F-28/F-31/F-32 (candidate; coverage gap to review) |
-| UC-14 | Explore and Profile Data | Workbench User | F-28/F-31/F-32 (candidate; coverage gap to review) |
+| UC-14 | Explore and Profile Data | Workbench User | F-28/F-31/F-32 (coverage gap to review) |
+| UC-15 | Organize Workbench Materials | Workbench User | Cross-artifact curation responsibility to resolve (R09) |
 
 Lifecycle goal groupings and identities are provisional; distinct goals may be split when elaborating. Operand selection and direct normalized input are candidate reusable interaction paths, not mandatory acquisition or persistence steps. No mandatory end-to-end sequence is implied.
 
@@ -129,7 +130,7 @@ The actor can inspect accessible normalized snapshot objects, including individu
 - Proposed owner decision: admit only the complete valid submitted value; do not silently discard invalid fragments or widen/narrow coverage. An actor can correct the supplied content or explicitly submit a different valid subset. Admission is also a shared constraint of any consumer accepting direct input (UC-06/08/11 etc.); no mandatory separate invocation of UC-12 or persistence is imposed. No additional managed entity or top-level function is introduced.
 - Traceability: CAP-12.01/.02 as applicable, F-31/F-32 and F-33 direct input path, Communication Set, Contextualized Communication Set, semantic universe and typed membership constraints, S6, OS-05.
 
-## Candidate discovery use case — owner-raised need, proposed scope
+## Detailed use case — discovery (owner-confirmed)
 
 ### UC-13 — Discover Data by Content
 
@@ -142,15 +143,15 @@ The actor can inspect accessible normalized snapshot objects, including individu
 - Extensions: unknown or unsupported format, unavailable original, incompatible semantic universe, no matches, incomplete search coverage, unauthorized candidates, repeat/refine query. For semantic matches, reuse UC-06 to derive an explicitly requested fragment; whole-object selection and semantic fragment extraction are distinct. Preview means inspect relevant content and context, not a prescribed UI. No persistent search history, search index architecture, mandatory cross-type query grammar or new managed entity is selected.
 - Scope: retained raw artifacts, normalized snapshots and their locally identified objects, and named Communication Sets as applicable. Domain-based filtering is an adjacent future CAP-07/08 scenario. Search across retained evidence is not a conclusion about current network state or policy authorization.
 - Preliminary traceability: F-28/F-31 retrieval and F-32 semantic relations; CAP-06.08, CAP-12.01/.02; OS-05, PG-04/10. Current models do not explicitly define corpus-wide content discovery or source-native content search. Review functional coverage and minimally elaborate responsibilities if needed before acceptance; do not presume the existing models fully specify this behavior or create a new capability without demonstrated need.
-- Status: owner-raised need recorded; separate UC-13 and detailed search scope proposed for owner review. Not a delivery commitment.
+- Status: owner-confirmed, including reference-set search and evaluation limitations elaborated below. Not a delivery commitment.
 
-## Research adoption and discovery/exploration refinement (proposed details)
+## Research adoption and discovery/exploration refinement (owner-confirmed)
 
-Owner accepted [PR #209](https://github.com/lehater/napms-2/pull/209) research at [d9a0ec4f](https://github.com/lehater/napms-2/commit/d9a0ec4ff6caf19a3fd383ca72c6016c3fae1cec); [consumer review](https://github.com/lehater/napms-2/pull/209#issuecomment-7730267980) ACCEPT with R209-01–03 nonblocking; [owner acceptance record](https://github.com/lehater/napms-2/pull/209#issuecomment-7730384691). Research is evidence, not normative requirements. Retain R01–R28 as analysis cross-reference and W1–W10 as candidate sufficiency scenarios alongside S1–S6. The current modeling baseline remains c6948e8d for accepted functional/domain semantics; integrating a research-only document does not amend them.
+Owner accepted [PR #209](https://github.com/lehater/napms-2/pull/209) research at [d9a0ec4f](https://github.com/lehater/napms-2/commit/d9a0ec4ff6caf19a3fd383ca72c6016c3fae1cec), integrated by [squash merge 6cc0bba](https://github.com/lehater/napms-2/commit/6cc0bba2024b09617ecd8c4051fe25db439d2edc); [consumer review](https://github.com/lehater/napms-2/pull/209#issuecomment-7730267980) ACCEPT with R209-01–03 nonblocking; [owner acceptance record](https://github.com/lehater/napms-2/pull/209#issuecomment-7730384691). Research is evidence, not normative requirements. Retain R01–R28 as analysis cross-reference and W1–W10 as candidate sufficiency scenarios alongside S1–S6. The current modeling baseline remains c6948e8d for accepted functional/domain semantics; integrating a research-only document does not amend them.
 
 UC-13 refinement (R05/R18, W1): a reference Communication Set may be a search criterion; identify equivalent, containing, contained or overlapping eligible sets using applicable exact coverage relations. Direction of containment and scope of evaluation are explicit. Similar profile summaries do not establish equality. Return independently identifiable objects and match context; inspect/select whole objects or deliberately derive matching fragments through UC-06. Distinguish unevaluated/unavailable/incompatible data from negative matches. Access restrictions apply to previews, summaries and counts as well as payloads. Retain source-native text search separately from semantic coverage search.
 
-### UC-14 — Explore and Profile Data (R06/R07/R23; proposed)
+### UC-14 — Explore and Profile Data (R06/R07/R23; owner-confirmed)
 
 - Goal / primary actor: Workbench User understands the composition, characteristics and limitations of selected unfamiliar data, independently of a preformulated search predicate or intended transformation.
 - Preconditions: accessible artifact, normalized object, named set or valid transient working value; applicable read/processing authority. Trigger: need to understand available data or assess its usefulness.
@@ -162,13 +163,36 @@ UC-13 refinement (R05/R18, W1): a reference Communication Set may be a search cr
 - Extensions: unknown or unavailable original; unsupported or not applicable characteristic; known empty set; partial or ambiguous context; exact result unavailable; actor changes focus. Distinguish an empty result from an unavailable measure. No generic per-region attribution, profiling engine architecture, mandatory history, new persisted profile entity or UI design.
 - Traceability: R06/R07/R23, W2/W3/W6; OS-05; F-28/F-31/F-32 plausible responsibility bases, explicit descriptive characterization and transient input scope to be reviewed before model acceptance. CAP-06.08 and CAP-12.01/.02 as applicable. Domain-based enrichment and contextual policy assessment remain adjacent responsibilities.
 
+## Detailed use cases — organization and reuse of materials (proposed)
+
+Research R08–R10 and review finding R209-02. Distinguish a fixed normalized value, a curated selection of references, a reusable query definition, and a repeatable procedure. None implies another. A collection addresses the independently meaningful goal of assembling and re-finding materials for a task without changing their content. This need is relevant to the Workbench's intended multi-artifact use, not merely a scale optimization.
+
+### UC-15 — Organize Workbench Materials (R09; proposed)
+
+- Goal / primary actor: Workbench User organizes and later reuses a task-relevant selection of materials without copying or combining their contents.
+- Preconditions: applicable authority for collection management and access to selected materials. Trigger: actor wants to keep together useful materials from multiple sources or processing stages.
+- Success guarantee: an independently identifiable named reference collection can be retrieved, inspected and used to identify its available members for subsequent work; membership and descriptive changes do not modify referenced values.
+- Minimal guarantee: rejected actions do not alter protected objects, existing evidence or unrelated collections; membership does not grant read or processing authority or disclose restricted metadata.
+- Main success scenario: (1) actor specifies a new collection name and optional description, or identifies an existing authorized collection; (2) actor selects one or more accessible retained artifacts/objects or named communication sets; (3) system records the chosen references under applicable authority; (4) actor can inspect and later retrieve the collection and select eligible members as independent operands or search scope.
+- Extensions: remove or add selected references, rename or update description, inspect/list/retrieve collections, delete a collection without deleting members; an eligible object can belong to multiple collections without duplication. Empty collection is a valid organizational result, not an empty Communication Set. Unavailable/deleted/expired members must not be silently substituted; identify availability limitations without exposing protected identities or content. Search within a collection uses applicable UC-13 semantics and does not search implicitly related data beyond the stated scope. Transient values require explicit retention through UC-08 or other applicable lifecycle before they can be referenced for later reuse.
+- Constraints: references do not imply common context, semantic compatibility, permission, lifetime extension, automatic union, or copied content. Local ACL references are qualified by snapshot identity. No hierarchy, nested collection, sharing model, persistent workspace/session or separate favorites feature is selected; favorites can be a special collection if needed. No procedure, saved query or working state is stored by implication. Exact naming, ownership, access, reference availability and retention rules remain requirements/domain elaboration.
+- Traceability: R09, W9, R209-02, OS-05 and owner-stated need to work with multiple task-relevant artifacts. Existing F-28/F-31 retrieval and F-32 consumers provide prerequisites, not ownership of persistent cross-artifact curation. Decide minimal functional responsibility before accepting model changes. If accepted, introduce a conceptual reference-collection entity with independent identity/lifecycle, separate from Named Communication Set; no architecture or new capability is committed.
+
+### Descriptive organization (R08; proposed)
+
+Support user-provided names/descriptions for eligible retained materials to make them recognizable and re-findable, including saved values (UC-08/10) and source/normalized evidence (UC-03 as applicable). User-maintained descriptions are distinct from captured immutable source context, asserted facts and normalized semantics; descriptive edits must not rewrite provenance or confer authorization. Source lifecycle descriptions remain UC-01. Exact eligible object types and authority to annotate are requirements and responsibility questions. No general arbitrary annotation engine or additional goal-level UC is proposed.
+
+### Reusable criteria and procedures (R10/R22; proposed disposition)
+
+A retained query/selection criterion would be distinct from both a fixed saved result and a curated reference collection: re-evaluation may produce different results as eligible data changes. Retaining a criterion would require explicit scope/binding, access and lifecycle semantics. Propose deferring persistent saved query definitions until a recurring user task demonstrates benefit beyond UC-13 query refinement and UC-15 reference reuse; this does not preclude adjusting/reapplying criteria during current work. R22 procedure replay remains subsequent development, not implied by query or collection management. No general-purpose workflow automation or history entity is introduced. This is a modeling recommendation, not an accepted delivery exclusion.
+
 ## Modeling continuation
 
 1. Confirm actor–goal catalog, particularly distinct restructuring, composition and comparison goals.
 2. Sources, acquisition and retrieval — owner-confirmed.
 3. Normalization, source object selection and direct normalized input admission — proposed for owner review.
-4. Discovery and exploration (UC-13/14), including task-relative fitness — proposed for owner review.
-5. Resolve minimal organization/curation and reusable criteria (R08–R10); review required model responsibilities.
+4. Discovery and exploration (UC-13/14), including task-relative fitness — owner-confirmed.
+5. Minimal organization/curation (UC-15/R08) and disposition of reusable criteria (R10) — proposed for owner review; resolve functional/domain responsibility if accepted.
 6. Elaborate set operations, independent fragment outputs, mass processing patterns (R209-01) and named set lifecycle; clarify working-value availability (R21) and context (R23).
 7. Elaborate external representation.
 8. Verify S1–S6 and research W1–W10 as applicable, authority/accountability, exceptions and traceability; reconcile demonstrated functional gaps.
