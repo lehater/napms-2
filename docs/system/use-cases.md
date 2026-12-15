@@ -244,6 +244,60 @@ Research R12–R19, R28, R209-01, W3–W5 and S1–S3/S6. Distinguish coverage-p
 
 A batch may combine supported operations, including previous successful normalization paths, but does not imply a stored recipe, scheduling, transactional grouping, automatic all-pairs comparison, automatic conflict resolution or a new mathematical operator. Exact supported invocation forms and scale/limits belong to requirements. Material failure conditions are attributable to the affected input or dependent operation; preserve independently successful outcomes.
 
+## Detailed use cases — saved communication set lifecycle (proposed)
+
+Research R20/R21/R23, W4–W6; F-31 and F-32; CAP-12.01/.02; OS-05; Named Communication Set and Contextualized Communication Set in the Domain Model. Distinguish an independently retained named snapshot from a valid working value, a source-normalized snapshot and a collection of references. Saving is an explicit retention decision, not a prerequisite for transformation, inspection or conversion.
+
+### Shared guarantees — working values, retention and interruption
+
+- During ongoing work, multiple valid inputs, independent results and alternative results remain individually selectable and reusable without mandatory saving. Using a value, producing another result, or failing a subsequent operation does not consume, replace or silently discard an earlier available value. Each independently usable output can be selected for saving; a group of results is not implicitly combined.
+- Distinguish working-only values from successfully saved named entities and independently retained source snapshots. Make the current retention status and material loss boundary understandable before the actor relies on future availability. Do not promise retention based on mere inspection, use in a transformation, or selection into a collection.
+- Before a supported user-initiated action that would discard available unsaved results, expose the impending loss and allow the actor to retain selected valid values, cancel the action or knowingly discard them. No warning is required when the action cannot cause such loss. An unsuccessful save does not count as retention and must not itself discard an otherwise available working value.
+- A successful explicit save establishes independent availability across ordinary interruptions and later use, subject to applicable authority and explicit lifecycle/retention conditions. After unexpected interruption, the minimum recovery guarantee is retrieval of successfully saved values and other still-available retained evidence/collections. Unsaved working-only values may be lost; do not silently substitute reconstructed, stale or empty values. If an attempted save has an uncertain outcome, allow the actor to determine whether a retained entity exists before relying on it or retrying.
+- Resuming from selected saved values and retained references permits new independent operations without recovering the exact previous interaction state, unsaved results, selection criteria or procedure. No mandatory persistent session, automatic intermediate saving, undo/redo, operation graph, recovery mechanism or exact working-value timeout is introduced. Exact lifetime bounds, resource limits and failure-recovery requirements remain to be specified; foreseeable loss during ongoing work must not be hidden.
+
+### UC-08 — Save Communication Set
+
+- Goal / primary actor: Workbench User explicitly retains a selected valid contextualized communication value for later independent retrieval and reuse.
+- Preconditions: accessible valid selected value and applicable read/save authority. Trigger: actor identifies a useful intermediate or final value to keep.
+- Success guarantee: a new independently retrievable Named Communication Set with stable identity, human-readable name, creation time, immutable coverage, determinate semantic interpretation and material captured context; optional user description. It remains meaningful and usable without its originating snapshots.
+- Minimal guarantee: failure does not establish a fictitious successful save, replace another saved entity, alter the selected value or discard otherwise available working results. No incomplete or invalid set is published as saved.
+- Main success scenario: (1) actor selects the exact value to retain, whether direct valid input, a source-normalized communication object, a previously saved value or a working result; (2) actor provides a name and optional description; (3) system validates applicable authority, value and naming conditions; (4) system establishes a distinct named entity with the selected contextualized value and its material provenance; (5) system reports successful retention and provides its identity and applicable context.
+- Extensions: a valid empty set can be saved with its determinate semantic universe; independently save several explicitly selected values with their respective names/descriptions and separate outcomes; failed or uncertain retention is explicit and successful independent saves remain available. A previously saved value may be saved again under a new identity; equal coverage and equal names do not identify the same entity. Name validation/uniqueness rules are deferred, and a collision must never silently overwrite an existing entity. Direct input is subject to UC-12 admission.
+- Constraints: no in-place replacement or managed version chain; saving a subset requires an already valid derived value (UC-06). Preserve assertion meaning, known material source identities, time/scope and evidence limitations without inventing regional attribution. Preserve essential captured context independently of live evidence references. User name and description are descriptive metadata, not source evidence or authorization. No physical copying or full derivation history is required.
+- Traceability: CAP-12.01, F-31, F-32 result reuse, Named Communication Set, Communication Set Context; S6, OS-05, R20/R23, W4/W5/W6.
+
+### UC-09 — Access Saved Communication Sets
+
+- Goal / primary actor: Workbench User re-finds, inspects and obtains a selected named set for further work.
+- Preconditions: applicable visibility/read authority. Trigger: need to reuse a previous result, including after interrupted work.
+- Success guarantee: authorized saved entities are identifiable and the selected available immutable value is accessible with its current descriptive metadata, captured material context and known evidence-availability limitations, without transformation or reacquisition.
+- Minimal guarantee: no disclosure of protected metadata/content; missing, removed or inaccessible values are not substituted with another identically named entity or an empty set. Retrieval does not mutate saved coverage or source evidence.
+- Main success scenario: (1) actor identifies a saved entity directly or supplies applicable identification/descriptive criteria; (2) system provides authorized matching entities with sufficient identifying information to distinguish them; (3) actor selects one or more exact identities; (4) system provides the selected available values and context, including known limitations of inspecting originals; (5) actor can independently inspect, transform, compare, save another result or convert them under applicable authority.
+- Extensions: no match, unavailable/deleted entity, insufficient authority, ambiguity of name or description, original snapshot expired or inaccessible, and independently selected multiple entities with separately attributable retrieval outcomes. Original unavailability may reduce verifiability but does not invalidate retained set semantics or change the historical context. Distinguish a known limitation from a claim that original evidence is accessible. Collection members may provide references for selection (UC-15); content discovery and profiling remain UC-13/14.
+- Constraints: names are not identity or equality; access to a saved value does not grant access to restricted originals or collections, and context disclosure remains subject to applicable authority. No requirement to recover previous query criteria, transient values or an entire work session.
+- Traceability: CAP-12.01, F-31 and F-32 consumers; Named Communication Set, independent retention; S6, OS-05, R20/R21/R23, W6.
+
+### UC-10 — Manage Saved Communication Sets
+
+- Goal / primary actor: Workbench User maintains the descriptive identity and independent availability of saved sets.
+- Preconditions: applicable authority for the selected entity and lifecycle action. Trigger: actor needs to make a set recognizable or remove a no-longer-needed retained result.
+- Success guarantee: requested authorized name/description change or explicit deletion is effective for the identified entity; unrelated values, retained evidence and collections are not mutated by implication.
+- Minimal guarantee: rejected actions do not alter retained entities, provenance or unrelated materials; do not report deletion or metadata changes as successful unless established.
+- Main success scenario (descriptive edit): (1) actor selects the saved entity by identity; (2) actor specifies a new name and/or description; (3) system validates authority and applicable descriptive constraints; (4) system updates only the selected descriptive metadata and reports the outcome.
+- Deletion extension: actor identifies the saved entity and explicitly requests deletion with material loss consequences made clear; system checks applicable authority/constraints, ends independent availability of that entity and reports the outcome. Where applicable and authorized, disclose known affected collection references without revealing protected relationships. A mere removal of a collection reference is not deletion of its target. Subsequent collection use must expose unavailable membership as in UC-15, without implicit substitution or misleading completeness; exact reference cleanup/retention policy is deferred. Do not delete the collection or its other members, originating evidence, other named sets or independently available derived values. A working reference that relies on the deleted entity need not keep its payload available.
+- Other extensions: rejected name/description, denied authority, already unavailable entity, explicitly selected independent batch metadata edits/deletions with per-entity outcomes and preservation of unrelated successes. A request to change coverage or captured context instead derives a new valid value and saves a new entity via UC-06/08 or UC-12/08. No implicit content replacement, restore/trash obligation or cascading dependency deletion.
+- Constraints: stable identity and creation time, immutable contextualized value until deletion; descriptive edits never rewrite provenance or confer traffic authorization. Applicable F-15 accountability is distinct from a mandatory operation-history or versioning entity. Physical erasure, name uniqueness and exact lifecycle restrictions are requirements matters.
+- Traceability: CAP-12.01, F-31; Named Communication Set, UC-15 Collection reference semantics (proposed upstream domain refinement); R08/R09/R20/R23, W6, OS-05.
+
+### Candidate adequacy checks and follow-up
+
+- Save only one of several independent split/comparison outputs; continue using the unsaved outputs during ongoing work. A new operation or failed save must not overwrite those values (W4/W5).
+- Save a source-derived ACL with material context, later expire the raw and normalized originals, retrieve the named value and use it in a new operation. Known evidence unavailability is visible; coverage and captured context remain unchanged (W6).
+- Rename a saved set and edit its description; collection references still resolve by stable identity. Explicit deletion ends retrieval of that entity; a collection exposes the unavailable member and other saved/derived values remain independently usable.
+- Before intentionally leaving work that would lose working-only values, the actor can save selected values or knowingly discard them. After an unexpected interruption, resume from successfully retained checkpoints; recovery of the complete former work state is not promised (R21).
+- F-31 and the Named Communication Set definition cover the core lifecycle. Reconcile user-maintained descriptions separately from immutable provenance and Collection references in the upstream functional/domain refinement already identified by UC-15/R08. Clarify shared F-31/F-32 working-value availability and loss guarantees at the functional/requirements boundary without making persistent sessions a capability or entity. No change to accepted OpenSpec obligations is proposed.
+
 ## Modeling continuation
 
 1. Confirm actor–goal catalog, particularly distinct restructuring, composition and comparison goals.
@@ -252,7 +306,7 @@ A batch may combine supported operations, including previous successful normaliz
 4. Discovery and exploration (UC-13/14), including task-relative fitness — owner-confirmed.
 5. Minimal organization/curation (UC-15/R08) and disposition of reusable criteria (R10) — owner-confirmed; reconcile functional/domain responsibility and the conceptual reference-collection entity before final model acceptance.
 6. Coverage transformation/comparison, separation, expectation checks and mass-processing patterns (UC-05–07, R209-01) — owner-confirmed.
-7. Elaborate named set lifecycle and working-value availability (UC-08–10, R21/R23).
+7. Named set lifecycle and working-value availability (UC-08–10, R20/R21/R23) — proposed for owner review.
 8. Elaborate external representation.
 9. Verify S1–S6 and research W1–W10 as applicable, authority/accountability, exceptions and traceability; reconcile demonstrated functional gaps.
 10. Prepare a Draft PR for independent and owner review.
