@@ -61,7 +61,7 @@ Implication for delivery planning: distinguish a useful independent mathematical
 
 The Workbench is a cross-capability product experience, not a proposal to merge capability responsibilities. Reconcile this owner direction with the canonical Product Roadmap and Goals as appropriate in subsequent product work. The accepted main baseline, exact delivery selection, current use-case scope and architectural commitments are not changed by this note.
 
-## Detailed use cases — sources, acquisition and retrieval (proposed)
+## Detailed use cases — sources, acquisition and retrieval (owner-confirmed)
 
 These use cases are independently usable. Applicable authority and F-15 accountability govern material actions and outcomes. Failure does not fabricate successful data or mutate unrelated retained facts. Exact grant model, event retention, acquisition mechanisms and physical storage are requirements/design matters.
 
@@ -85,7 +85,7 @@ These use cases are independently usable. Applicable authority and F-15 accounta
 - Main success scenario: (1) actor selects a reusable source or supplies data directly; (2) system obtains original content and available acquisition/source evidence; (3) system identifies independent logical snapshots; (4) system retains successfully acquired raw content unchanged under applicable conditions; (5) system provides snapshot references, context and outcomes.
 - Extensions: unknown or unsupported format does not block raw retention; independent snapshot failures are reported without discarding other successes; multiple jointly meaningful artifacts can constitute one snapshot; repeated successful acquisition creates a distinct snapshot even for identical content; unavailable source or acquisition failure is explicit; unauthorized actions are rejected.
 - Constraints: preserve acquisition-time provenance and distinguish original source, immediate provider, submitting actor, acquisition time and represented time where known; never silently combine independently registered sources into one raw snapshot. Normalization is independent (UC-04).
-- Open owner question: may a manual submission be explicitly associated with an existing registered source when justified, without implying it was acquired through that source's configured acquisition means? Proposed yes, subject to authority and truthful provenance. No source registration or mandatory attribution for ad hoc submission. Association semantics must remain consistent with Domain Model.
+- Owner-confirmed: a manual submission may explicitly reference an existing registered source when justified, subject to authority and truthful provenance, without implying use of its configured acquisition means. Distinguish the submitted association from the actual acquisition mechanism and evidence. No registration or mandatory attribution for ad hoc submission.
 - Traceability: CAP-06.08, F-27/28, Raw Data Snapshot, Source Context and source/snapshot invariants; S1–S5 when acquiring originals, OS-01/05.
 
 ### UC-03 — Access Source Snapshots
@@ -99,11 +99,39 @@ These use cases are independently usable. Applicable authority and F-15 accounta
 - Constraints: independent retention, immutable snapshot identity/content, historical provenance. Selection of individual ACL objects inside a normalized snapshot is elaborated separately as operand selection; retrieving a snapshot does not imply union of its ACLs or automatic normalization. Exact supported search criteria and retention periods remain requirements work.
 - Traceability: CAP-06.08, F-28, Raw/Normalized Data Snapshot and Source Context, S4 and relevant reuse paths in S1/S2, OS-01/05.
 
+## Detailed use cases — normalization and working input (proposed)
+
+### UC-04 — Normalize Source Data
+
+- Goal / primary actor: Workbench User obtains a faithful normalized interpretation of a selected source snapshot for a chosen semantic data type.
+- Preconditions: available raw snapshot and applicable authority. Trigger: initial or repeated interpretation of raw evidence.
+- Success guarantee: a successful complete result (including known empty semantics) is retained as a new immutable normalized snapshot with its interpretation basis, origin, context and limitations.
+- Minimal guarantee: original content and prior successful results are unchanged; no usable partial or fabricated empty snapshot is published for a failed or absent result.
+- Main success scenario: (1) actor identifies a raw snapshot; (2) system recognizes the format or obtains an explicit indication and establishes applicable interpretation choices; (3) actor identifies a supported normalization type; (4) system interprets all relevant data of that type, including necessary references, preserving separate object identities and context; (5) system automatically retains the complete successful result; (6) actor receives its identity, content/access and relevant context.
+- Extensions: explicit format indication does not bypass validation; unresolved format/unsupported combination prevents successful normalization; distinguish complete nonempty, complete empty, established absence and interpretation failure; identify affected snapshot/type and relevant cause on failure; original unavailable prevents repeat normalization from that original; a repeat success creates a new logical snapshot; denied authority prevents protected processing or disclosure. A request to process multiple snapshots/types can compose independent instances of UC-04; no cross-instance atomicity or particular batch interface is implied.
+- Constraints: semantic atomicity per raw snapshot and type per execution, including all relevant ACLs and referenced definitions; no implicit union of ACL objects; positive effective permitted coverage for ACLs; source coverage and interpretation completeness are distinct. See F-29/F-30 and Domain Model.
+- Traceability: CAP-06.09, CAP-06.08 retention, F-28–30, Raw/Normalized Data Snapshot, Normalization Outcome, Source Context; S1–S5, OS-01/05.
+
+### Reusable operand selection (UC-03 and applicable consumers)
+
+The actor can inspect accessible normalized snapshot objects, including individual ACLs, using local object identity qualified by snapshot identity and material source/context information. Same-name ACLs in distinct snapshots are not automatically the same object. The actor can select one or several independently identified operands across snapshots. Selection does not union coverage, change source contents, or require named saving. A known empty ACL is selectable; absent or failed normalization is not a valid operand. Non-communication normalized types do not become Communication Sets merely by selection. UC-03 covers independent inspection/access; UC-05–08 and UC-11 reuse selection as needed without a mandatory separate interaction. This addresses the PR #208 S1/S2 local identity and context check; exact query criteria and presentation belong to requirements.
+
+### UC-12 — Create Communication Set
+
+- Goal / primary actor: Workbench User directly specifies a valid normalized communication value for immediate use.
+- Preconditions: applicable authority; the actor can specify coverage and its material semantic interpretation. Trigger: need to construct a set without relying on source-native evidence or an existing operand.
+- Success guarantee: the complete supplied value is admitted as a valid Contextualized Communication Set, available for further operations, explicit saving or conversion; an empty set is valid when its interpretation is determinate.
+- Minimal guarantee: invalid, incomplete or unsupported membership semantics do not become a usable set or silently turn into wildcard/empty coverage; existing sets remain unchanged.
+- Main success scenario: (1) actor specifies normalized communication coverage and available context; (2) system establishes the semantic interpretation, checks membership constraints and applicable authority; (3) system provides the valid contextualized working value.
+- Extensions: actor supplies empty coverage with a defined semantic universe; redundant/overlapping descriptions are permitted where semantically valid; invalid or indeterminate coverage is rejected with a relevant explanation and may be corrected and resubmitted; source-native submissions instead use UC-02/04 as applicable. Unknown optional provenance is distinct from unknown membership conditions. Direct input does not establish a configured, observed or authorized fact by assertion alone.
+- Proposed owner decision: admit only the complete valid submitted value; do not silently discard invalid fragments or widen/narrow coverage. An actor can correct the supplied content or explicitly submit a different valid subset. Admission is also a shared constraint of any consumer accepting direct input (UC-06/08/11 etc.); no mandatory separate invocation of UC-12 or persistence is imposed. No additional managed entity or top-level function is introduced.
+- Traceability: CAP-12.01/.02 as applicable, F-31/F-32 and F-33 direct input path, Communication Set, Contextualized Communication Set, semantic universe and typed membership constraints, S6, OS-05.
+
 ## Modeling continuation
 
 1. Confirm actor–goal catalog, particularly distinct restructuring, composition and comparison goals.
-2. Elaborate sources, acquisition and retrieval.
-3. Elaborate normalization, source object selection and direct normalized input admission.
+2. Sources, acquisition and retrieval — owner-confirmed.
+3. Normalization, source object selection and direct normalized input admission — proposed for owner review.
 4. Elaborate set operations and named set lifecycle.
 5. Elaborate external representation.
 6. Verify S1–S6, applicable authority/accountability, exceptions and traceability.
