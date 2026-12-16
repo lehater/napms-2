@@ -2,7 +2,7 @@
 
 **Status:** PROPOSED — candidate goals for owner review; no delivery priority, quantitative target or implementation commitment is approved by this document.
 
-The capability references below are aligned with the owner-confirmed 2026-12-14 target scope. Goals and candidate measures retain their proposed status; alignment does not set delivery priority or quantitative targets.
+The capability references below are aligned with the owner-confirmed target scope. Goals and candidate measures retain their PROPOSED status. The owner has separately accepted the integrated Domain-assisted Workbench as the next product-design direction; this does not accept every goal, measure or delivery priority in this document. See the [Product Roadmap](roadmap.md).
 
 ## Purpose
 
@@ -70,6 +70,12 @@ Semantics-preserving transformations must retain represented coverage and releva
 **Candidate success evidence:** comparable preparation and investigation tasks require less manual effort; suitable set operations preserve expected coverage and provenance, and resulting sets can be reused or exported with explicit limitations.
 
 **Contributing capabilities:** CAP-06, CAP-12; CAP-07, CAP-08 and CAP-09 where applicable. PG-09 concerns what users can understand; PG-10 concerns the effectiveness of information manipulation and reuse. See [OS-05](operational-scenarios.md#os-05--work-with-compose-and-enrich-communication-sets-independently-of-purpose).
+
+### Domain-assisted Workbench alignment (PG-10; owner-confirmed direction)
+
+The prioritized bounded product outcome extends the independently modeled set workbench with available domain recognition and selection, without making domain knowledge a prerequisite for mathematical operations. Candidate actor outcomes, to be tested before detailed UC/F/DM elaboration, are: inspect known and unknown associations of selected communication coverage; distinguish complete, partial, multiple/conflicting and unresolved matches; select an exact domain-relevant subset with explicit handling of unmatched/ambiguous portions; propose or contribute missing knowledge within applicable authority; and reuse the resulting set through existing operations.
+
+The accepted **direction** is not acceptance of these candidate actor goals as detailed use cases, a universal knowledge-contribution mechanism, full catalogue population or a requirement to perform PG-09's comprehensive authorization/criticality explanation. Recognition and association evidence do not authorize communications or change coverage implicitly. Relevant CAP-07 and CAP-01/02 responsibilities contribute to PG-10; CAP-05/08/09 are included only where a concrete selected goal requires them. Effectiveness and knowledge-feedback benefits remain unmeasured hypotheses.
 
 ## PG-11 — Resource-centric connectivity awareness and management
 
