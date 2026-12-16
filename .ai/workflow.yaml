@@ -42,6 +42,12 @@ github:
       source: project_field
       name: Workstream
     field_verification: Confirm actual Project 6 field names, options, item membership, and Issue Type/Reasoning/Effort availability before use; historical PR configuration is not a live read-back.
+  selection:
+    product_modeling: Follow the accepted Product Roadmap and applicable Engineering Profile for an explicitly scoped product/modeling continuation; do not automatically substitute a backlog Issue or require creating one.
+    issue_work: For selection of Issue-based work without an Issue number, start at Project 6 and verify the live view, scope and native relationships.
+    preparation: Filter Product Structure by is:open status:Preparing; inspect native blockers in the requested workstream or parent. Use decompose for the open prerequisite that must be resolved first.
+    execution: Start in Ready Queue; use execute-task to check R1–R7 before assignment.
+    priority: Choose among candidates in scope using recorded priorities and refinement.prioritization. If scope or priority is unclear, report candidates and blockers for owner choice; distinguish modeling continuation from executable Issue selection.
   views:
     hierarchy:
       name: Product Structure
@@ -117,7 +123,7 @@ refinement:
       same_outcome: Resume the existing task/attempt when its context remains useful; preserve the same attempt identity, even when a handoff starts another session.
       bounded_refinement: Treat one explicitly bounded refinement batch as one task; do not require a separate session for every child Issue.
       new_attempt: A new attempt is distinct from a session; when optional tracing is enabled, follow its procedure to create a new runId. A session ID is not a runId.
-    coordinator_handoff: Before assignment, record the outcome, source of truth, required capabilities, selected runtime, suitable model/reasoning mode, and session boundary in the existing Issue/PR handoff. Use Reasoning/Effort to characterize task demand, not as fixed model settings; choose the least costly capable model/mode and use deterministic operations without an LLM where practical.
+    coordinator_handoff: Before any assignment or handoff (including approved work outside Issue admission), record the outcome, source of truth, required capabilities, selected runtime, suitable model/reasoning mode, and session boundary in the existing Issue/PR handoff. Use Reasoning/Effort to characterize task demand, not as fixed model settings; choose the least costly capable model/mode and use deterministic operations without an LLM where practical.
     routing:
       github_only: Use a connected GitHub-capable chat/runtime when its verified operations cover the task; return a bounded handoff if a required operation is unavailable.
       local_code_or_tests: Use a local development runtime with the required checkout, dependencies, and verification tools.
@@ -177,18 +183,18 @@ lifecycle:
 execution:
   assignment: manual
   workspace:
-    isolation: "Use native Git worktree or Codex-managed worktree when supported; no custom worktree manager, mandatory path, or universal preflight."
-    dependencies: "Reuse existing Python/Node dependencies when manifests match; use native symlinks or VS Code worktree configuration if needed. Isolate installations when dependencies differ."
-    source: "Makefile points PYTHONPATH at the active checkout src, and NAPMS_PYTHON at the selected interpreter for browser tests."
-    cleanup: "Use native git worktree remove only after acceptance and inspection of untracked and ignored artifacts; never force-remove agent-owned work."
+    isolation: "Native isolation; see .ai/local-execution.md#workspace."
+    dependencies: "Compatible reuse and installation safety: .ai/local-execution.md#workspace."
+    source: "Active-checkout interpreter/source selection: Makefile and .ai/local-execution.md#workspace."
+    cleanup: "Accepted/integrated work only, preserve unique data; see .ai/local-execution.md#workspace."
   observability:
     backend: "Use existing Codex/Langfuse tracing when configured; no new collector or mandatory gate."
     owner: "The Coordinator or human launcher prepares task identity for any task-scoped Codex session (including refinement), not the Worker Skill after startup."
-    setup: "Follow .ai/codex-task-tracing.md in the actual checkout/worktree before Codex launch, or when an Issue is first assigned inside a live session, before the next Stop Hook."
-    identity: "One runId (UUID) per execution attempt; reuse across turns/resumed sessions, rotate for a new attempt."
-    correlation: "Project-local Langfuse metadata includes repository, primary issueId, runId, and initial sourceSha; Codex supplies sessionId and traceId."
-    evidence: "Record runId and initial sourceSha plus known session/trace references in existing Issue/PR handoff; GitHub/CI/Review remain outcome authority."
-    isolation: "Keep per-worktree .codex/langfuse.json untracked; do not commit credentials or reuse stale task metadata."
+    setup: "Use .ai/codex-task-tracing.md when enabled; its launch/Stop Hook timing applies to all task-scoped Codex work."
+    identity: "Attempt identity and reuse: .ai/codex-task-tracing.md."
+    correlation: "Metadata and end-to-end attribution: .ai/codex-task-tracing.md."
+    evidence: "Record applicable known references per .ai/codex-task-tracing.md in the existing Issue/PR handoff; GitHub/CI/Review remain outcome authority."
+    isolation: "Task-local metadata safety: .ai/codex-task-tracing.md."
   require_all:
     R1: The issue is open and its Project Status is Ready.
     R2: The issue contains a sufficient execution contract.
