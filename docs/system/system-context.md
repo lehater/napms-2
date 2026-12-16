@@ -14,7 +14,7 @@ NAPMS-2 is the software system for managing justified network connectivity in an
 | Technical evidence | Acquire or receive, preserve, normalize, interpret and assess source-qualified information | Produce configuration, traffic observations and external test evidence |
 | Analysis and accountability | Explain known dependencies, assess comparable policy coverage and retain relevant attributable history | Supply knowledge and evidence, assess operational risk and take authorized action |
 
-The organization and operational infrastructure are the wider environment. Managed resources, deployed components and actual communications are subjects of knowledge, not necessarily direct participants. The physical enforcement and actual behavior of the network remain external ; NAPMS-2 does not execute concrete device changes in the current target. General asset, business process, IAM, network monitoring and integration management, independent path/reachability computation and active reachability testing remain outside scope as defined in the [Vision](../product/vision.md).
+The organization and operational infrastructure are the wider environment. Managed resources, deployed components and actual communications are subjects of knowledge, not necessarily direct participants. The physical enforcement and actual behavior of the network remain external; NAPMS-2 does not execute concrete device changes in the current target. General asset, business process, IAM, network monitoring and integration management, independent path/reachability computation and active reachability testing remain outside scope as defined in the [Vision](../product/vision.md).
 
 ## External Participants and Interactions
 
