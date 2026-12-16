@@ -1,6 +1,6 @@
 # Domain Model — contract v0.1
 
-Status: PROPOSED — updated against Engineering Profile v0.2 and accepted Workbench modeling; effective only after owner acceptance and integration.
+Status: ACCEPTED — owner confirmed the reviewed content and agreed clarification on 2026-12-16, with a same-session review exception for [PR #196](https://github.com/lehater/napms-2/pull/196); effective upon integration.
 
 ## Responsibility
 
@@ -12,7 +12,7 @@ The Functional Model owns system work and results; this model owns domain meanin
 
 ## Required content
 
-Identify the modeled scope, purpose, source baseline and intended next consumer. Use the existing canonical domain document with the following information (sections or equivalent readable representations):
+Identify the modeled scope, purpose, source baseline and intended next consumer. Include the following information in the existing canonical domain document at the depth applicable to the bounded modeling outcome (sections or equivalent readable representations). Reuse accepted definitions and describe only the relevant delta; explicitly disposition material gaps or deferrals. Do not require empty sections or repeated inventories of unaffected concepts:
 
 | Information | Minimum content |
 |---|---|
