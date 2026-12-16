@@ -88,7 +88,7 @@ The following identifies material information exchanged (producer → consumer) 
 | Authorized external participants | Directly supplied valid normalized communication sets, with relevant context and known limitations | F-31–32, F-33 where semantically applicable |
 | F-27, F-29, F-33 | Attributable operation outcomes and diagnostic findings | Authorized users; accountability functions where applicable |
 | F-31–32 | Selected or derived semantic communication sets, including exact disjoint partition results and region-to-operand provenance | F-33, F-10, F-43, F-06, F-48; further set work |
-| F-06 | Candidate match regions, source identities and complete attribute bundles | F-32 for exact joint partitioning; Workbench User for inspection and selection |
+| F-06 | Candidate match regions, candidate catalogue identities and current attribute values resolved for display | F-32 for exact joint partitioning; Workbench User for inspection and selection |
 | F-34 | Reviewable questions and attributable contributions, including justification and unresolved context | Authorized responsible participants, F-35, F-36, F-39 |
 | F-35 | Authorized accepted knowledge changes and dispositions | F-01 (incorporation), F-06 (repeat recognition), external stewards |
 | F-36 | Admitted request and immutable subject | F-37, F-40, F-15 |
