@@ -46,7 +46,7 @@ Lifecycle goal groupings and identities UC-01–15 are confirmed at this modelin
 
 ## Actor–goal catalog — Domain-assisted Workbench
 
-UC-16–17 retain the actor-goal outcomes identified for the owner-confirmed integrated product direction and are elaborated in the detailed scenarios below. UC-18/19 are proposed actor goals only. The detailed models do not amend UC-01–15, create a new capability or select an implementation.
+UC-16–17 retain the actor-goal outcomes identified for the owner-confirmed integrated product direction and are elaborated in the detailed scenarios below. UC-18/19 are elaborated as detailed target use cases proposed in this change. They do not amend UC-01–15, create a new capability or select an implementation.
 
 | ID | Actor goal | Principal actor / context | Desired observable outcome | Basis |
 |---|---|---|---|---|
@@ -404,7 +404,7 @@ The two PR #208 follow-up checks (local ACL identity/context and mathematical vs
 
 ### Catalog and cross-cutting integrity
 
-The 17 detailed goals UC-01–17 have unique IDs, one primary actor role each, distinguishable outcomes and explicit validity/exception boundaries; UC-18/19 remain proposed distinct goals. Retrieval of a known or metadata-identified object (UC-03/09), corpus discovery by criteria (UC-13), characterization of selected data (UC-14), reference curation (UC-15), direct input (UC-12), semantic derivation (UC-06), domain association inspection (UC-16) and domain-context selection (UC-17) remain separate outcomes. UC-01/10/15 retain lifecycle scenario families at the selected depth; their extensions do not imply mandatory sequential CRUD actions.
+The 19 detailed goals UC-01–19 have unique IDs, one primary actor role per invocation, distinguishable outcomes and explicit validity/exception boundaries. UC-18/19 remain proposed target models pending acceptance. Retrieval of a known or metadata-identified object (UC-03/09), corpus discovery by criteria (UC-13), characterization of selected data (UC-14), reference curation (UC-15), direct input (UC-12), semantic derivation (UC-06), domain association inspection (UC-16) and domain-context selection (UC-17) remain separate outcomes. UC-01/10/15 retain lifecycle scenario families at the selected depth; their extensions do not imply mandatory sequential CRUD actions.
 
 Apply action-specific authority and applicable F-15 accountability across the entire catalog, including acquisition, search, preview, counts, profiling, operations, save, description editing, collection membership and export. A reference, result, collection or actor role confers no authority by itself; never disclose restricted content or metadata through derived findings or unavailable-reference diagnostics. Exact grants, audit event scope and retention remain requirements work. The accepted access-requests, access-decisions and policy-export obligations remain separate; no working-set operation establishes authorized access or bypasses them. Existing runtime/channel obligations are unaffected.
 
@@ -489,9 +489,63 @@ The following elaborates the owner-confirmed integrated Workbench direction. UC-
 - **Constraints:** UC-17 is domain-context selection, not a second set algebra. Reuse UC-06/F-32 for exact derivation and preservation of the selected regions. A domain association is a working interpretation represented by zero or one stable catalogue reference per region, not a catalogue fact, authorization, reachability result or proof of ownership. Attribute values are resolved from the current catalogue state; historical values are not retained. If the referenced record is deleted or inaccessible, the unresolved reference remains visible and is not silently substituted. Unmatched and ambiguous coverage remains visible until the actor makes an explicit choice. Saving and export remain separate outcomes (UC-08/11); selection does not mutate or overwrite the source artifact.
 - **Traceability:** PG-10; OS-05; CAP-07.01 and CAP-12.02; F-06 and F-32; UC-06/08/11/16; R24–R26 and W10.
 
+
+### UC-18 — Contribute Domain Knowledge
+
+- **Goal / primary actor:** A Resource/Deployment Steward (EA-01), Communication Profile Steward (EA-02), or Business/Technical Need Owner (EA-03), according to the subject, submits attributable connectivity-relevant knowledge or a correction so it can be considered for authorized incorporation. One actor is primary for each contribution; different contributions may have different primary actors.
+- **Preconditions:** The actor can access the information and subject context needed for the contribution under applicable visibility and action authority. The contribution concerns a subject within the actor's responsibility or knowledge. **Trigger:** the actor identifies missing or incorrect domain information, or chooses to respond to a reviewable knowledge question already made available to them.
+- **Success guarantee:** The system makes the contribution available as an attributable, reviewable proposal through the applicable enrichment responsibility. The contribution remains distinguishable from accepted catalogue knowledge, a working-artifact association, an observation, and access justification. Concurrent contributions and unresolved differences remain attributable and visible to authorized participants.
+- **Minimal guarantee:** Submission alone does not modify authoritative catalogue facts, confirm an inferred association, authorize communication, change a Communication Set or establish access. The system does not silently merge conflicting contributions, overwrite another participant's contribution, or treat missing responses as agreement.
+- **Main success scenario:**
+  1. The actor identifies the domain subject and the information to contribute or correct. The subject may concern resource/address/placement facts (EA-01), application/service communication descriptions (EA-02), or applicable business/technical purpose, necessity and criticality context (EA-03).
+  2. The actor supplies the proposed information and the context needed to understand what it concerns. The actor provides available supporting explanation or evidence where relevant; this use case does not prescribe a universal evidence format or sufficiency threshold.
+  3. The system checks that the actor may submit this contribution and may access the referenced subject and context. A role label alone does not confer authority.
+  4. The system records the contribution with its submitting actor and available subject/context attribution, preserving its proposed status and any supplied supporting material.
+  5. The system makes the contribution available to the applicable enrichment review responsibility (F-34/F-35), without assuming a particular assignment, routing, notification or escalation mechanism.
+  6. The system confirms submission and exposes the contribution's reviewable state and any known unresolved context to actors authorized to see it.
+  7. The actor may submit another independent contribution; the system retains each contribution's attribution rather than collapsing concurrent submissions into one assertion.
+- **Extensions and alternatives:**
+  - The actor is responding to a reviewable question: the contribution retains the question/context reference where available; the response does not itself resolve the question or establish an accepted fact.
+  - The contribution corrects existing catalogue information: the proposed correction remains separate from the current accepted value until an authorized disposition is made.
+  - The actor supplies purpose or necessity context: retain its distinction from a catalogue correction and from an access request or authorization decision.
+  - The contribution is incomplete or its supporting basis is uncertain: preserve the supplied information and expose the limitation; do not fabricate missing values or mark the contribution accepted.
+  - Another participant has submitted a different or conflicting contribution: retain both attributable contributions and expose the unresolved difference to authorized review; do not choose a winner or silently combine them.
+  - The actor lacks authority or visibility for the subject/action: do not disclose restricted subject details or accept the contribution; return an appropriately scoped denial.
+  - The referenced subject is unavailable, deleted or no longer accessible: do not silently substitute another subject. Preserve only the information the actor is authorized to see and expose the limitation.
+  - Submission fails: do not report success or create a partial authoritative catalogue change; retain no contribution unless the system can confirm its complete attributable submission.
+- **Constraints:** UC-18 submits proposals; it does not own catalogue maintenance or authorized disposition. F-34 governs preparation and reviewable proposals; F-35 governs authorized disposition; F-01 maintains accepted connectivity knowledge. Applicable authority and visibility are action- and subject-specific. Resource facts, application communication descriptions and business/technical purpose context retain their respective meanings and ownership; they are not merged into a generic annotation. Contribution, recognition, accepted knowledge and access authorization remain distinct. OS-03 assignment, escalation, collaboration granularity, evidence sufficiency, shared-service responsibility and conflict-resolution details remain open; this use case does not select a universal approval workflow or mandatory bilateral review.
+- **Traceability:** PG-10; OS-03/05; CAP-01/02/03/07/08; F-01, F-19, F-34 and F-35; UC-16; applicable catalogue authority.
+
+### UC-19 — Review and Decide Domain Knowledge Contribution
+
+- **Goal / primary actor:** An Authorized Decision Maker (EA-05), when granted the applicable catalogue disposition authority, reviews an attributable domain-knowledge contribution and records an authorized acceptance, rejection or request for revision.
+- **Preconditions:** A reviewable contribution is available to the actor; the actor can access its subject, supporting context and relevant current catalogue information; and the actor holds the specific authority required for the proposed disposition. **Trigger:** the actor elects to decide a reviewable contribution or a contribution is presented through an applicable authorized review process.
+- **Success guarantee:** An attributable disposition is recorded. If accepted, the accepted knowledge change is incorporated through F-35 and F-01 under the applicable catalogue authority and becomes available to subsequent consumers, including explicit future recognition. If rejected or returned for revision, no proposed value is silently incorporated as accepted knowledge.
+- **Minimal guarantee:** Review does not establish access authorization, change network policy, alter Communication Set membership or convert recognition findings into catalogue facts without an authorized disposition. The system does not infer decision authority from the actor's role alone, silently resolve conflicting contributions, or erase their attribution.
+- **Main success scenario:**
+  1. The actor selects a reviewable contribution and its subject/context.
+  2. The system verifies the actor's specific authority to dispose of this contribution and access the information needed for review.
+  3. The system presents the proposed information, its submitter and available attribution, supporting context, relevant current catalogue state and known concurrent contributions or unresolved differences, subject to the actor's visibility.
+  4. The actor assesses the contribution against the applicable catalogue responsibility and available evidence. The system does not impose a universal evidence threshold or substitute a confidence score for the authorized decision.
+  5. The actor records one disposition: accept, reject, or request revision, with the applicable rationale and conditions where supplied or required by the governing authority.
+  6. The system records the decision, decision maker, disposition and available rationale as attributable review history.
+  7. For acceptance, F-35 coordinates incorporation of the accepted change through F-01. The system reports the resulting accepted change or an explicit incorporation failure/condition; a recorded acceptance is not misreported as successful incorporation if that operation fails.
+  8. For rejection or requested revision, the proposed contribution remains distinguishable from accepted catalogue knowledge and the system exposes the disposition to authorized participants.
+- **Extensions and alternatives:**
+  - The actor lacks the required disposition authority: do not permit the decision or disclose restricted information; the contribution remains reviewable by an appropriately authorized actor.
+  - The contribution lacks sufficient context for the actor's decision: the actor may request revision or leave the matter unresolved where the applicable authority permits; the system must not invent a decision.
+  - Contributions conflict: present the attributable alternatives and relevant context. The actor may decide only within the authority and criteria applicable to the subject; unresolved conflicts remain explicit. No general conflict-resolution policy is inferred here.
+  - The catalogue subject changed after contribution: present the current accepted state and the submitted proposal distinctly. Do not overwrite newer accepted information using a stale proposal without an explicit authorized decision against the current context.
+  - The contribution's subject is deleted, inaccessible or no longer within the actor's authority: do not substitute another subject or apply a disposition beyond the actor's current authority; preserve the attributable review outcome or unresolved condition as permitted.
+  - Acceptance is recorded but incorporation fails or is incomplete: report the distinct decision and incorporation outcomes; do not claim that accepted knowledge is available to subsequent recognition until F-01 confirms incorporation.
+  - The actor requests revision: preserve the original contribution and disposition history; any later submission is attributable as a subsequent contribution rather than an unrecorded mutation of the original.
+  - The actor rejects the contribution: retain the attributable rejection and rationale under applicable retention and visibility rules; do not treat rejection as proof that the underlying communication is unauthorized or nonexistent.
+- **Constraints:** UC-19 is limited to domain-knowledge disposition. It does not decide access requests, approve traffic, resolve policy discrepancies or authorize network changes. EA-05 authority is specific to the catalogue subject and disposition; EA-05 is not universally authorized for every catalogue area. F-35 owns disposition and coordinates accepted incorporation through F-01; it does not redefine catalogue maintenance. Accepted facts become available to recognition only after successful incorporation. Rejection, requested revision, unresolved conflict and incorporation failure are distinct outcomes. OS-03 open questions remain open; no universal workflow, mandatory bilateral review, automatic acceptance, automatic recognition rerun or ungrounded conflict-resolution rule is introduced.
+- **Traceability:** PG-10; OS-03/05; CAP-01/02/03/07/08; F-01, F-19, F-34 and F-35; UC-16/18; applicable catalogue authority.
+
 ## Modeling continuation
 
-1. UC-01–15 detailed use cases — owner-confirmed; UC-16/17 domain-assisted recognition and selection are elaborated in the current bounded modeling change; UC-18/19 remain proposed actor goals.
+1. UC-01–15 detailed use cases — owner-confirmed; UC-16/17 domain-assisted recognition and selection are elaborated; UC-18/19 contribution and authorized disposition are detailed as proposed target use cases in the current bounded modeling change.
 2. Sources, acquisition and retrieval — owner-confirmed.
 3. Normalization, source object selection and direct normalized input admission (UC-04/12) — owner-confirmed.
 4. Discovery and exploration (UC-13/14), including task-relative fitness — owner-confirmed.
@@ -501,6 +555,6 @@ The following elaborates the owner-confirmed integrated Workbench direction. UC-
 8. External representation (UC-11, R27/W8) — owner-confirmed.
 9. Conceptual sufficiency review of S1–S6, W1–W10 and R01–R28 recorded above; owner-confirmed functional/domain refinements incorporated; independent review ACCEPT, with UC210-01/02 resolved by targeted coordinator verification.
 10. PR #210 integrated; the bounded [System Requirements](workbench-requirements.md) were subsequently accepted and integrated through PR #211.
-11. Domain-assisted recognition and selection (UC-16/17) — detailed target modeling proposed in this change; UC-18 contribution and UC-19 authorized disposition remain the next distinct modeling outcomes. Follow the [current Product Roadmap](../product/roadmap.md) for continuation.
+11. Domain-assisted recognition and selection (UC-16/17) — detailed target modeling proposed in the preceding change; UC-18 contribution and UC-19 authorized disposition are elaborated as proposed detailed use cases in this change. Follow the [current Product Roadmap](../product/roadmap.md) for continuation.
 
 Apply the [follow-up domain review](https://github.com/lehater/napms-2/pull/208#issuecomment-7727822696) and [review addendum](https://github.com/lehater/napms-2/pull/208#issuecomment-7728054981): validate local ACL selection/context and mathematical compatibility versus contextual comparability in S1/S2. Defer attachment/applicability and required-versus-configured policy reconciliation to their consumers. UC-16/17 now define scoped region-level provenance for domain-assisted partitioning only. Preserve explicit normalization outcomes, direct-input validity, independent retention and applicable accountability. Change accepted upstream models only on demonstrated need.
