@@ -67,14 +67,14 @@ GitHub `Verify` выполняет те же команды в job `application`
 | --- | --- | --- |
 | Local iterations | `python3 scripts/check-fast.py`: Python Ruff core and changed test files, Web build/semantic check, OpenSpec on spec changes, or FULL for unknown/dependency/CI scope | Development feedback only |
 | Draft PR (known cumulative diff) | Python compile + Ruff core; Web build/typecheck only when `web/` changed; OpenSpec and semantic-contract | Required application/web deliberately fail with clear **EXPECTED Draft FAST** summary, so FAST cannot be mistaken for FULL |
-| Ready PR and subsequent synchronize | FULL backend/coverage, Ruff and advisory, Web build, proxy + both Playwright suites, OpenSpec + semantic-contract on pull-request merge candidate | Required checks PASS only after FULL |
+| Ready PR and subsequent synchronize (non-docs-only) | FULL backend/coverage, Ruff and advisory, Web build, proxy + both Playwright suites, OpenSpec + semantic-contract on pull-request merge candidate | Required product checks PASS only after FULL |
 | Unknown/unsafe PR scope | FULL even in Draft | Draft required contexts remain blocked |
 | docs-only PR | Existing strict documentation allowlist; app/web skipped | validate + semantic-contract still run |
 | `push main` and manual dispatch | FULL | Post-integration regression preserved for now |
 
 The classifier uses the **cumulative PR diff** (merge candidate against current base), not just the last commit. Draft `synchronize` stays FAST for known changes; `ready_for_review` triggers FULL on the same HEAD. GitHub may count a skipped required job as successful. Therefore Draft application/web jobs intentionally finish non-green; this is an interim fail-closed compromise until the repository Ruleset is migrated to a single dedicated integration gate. A Draft PR cannot be merged anyway, but checks must still not imply FULL happened.
 
-Current Ruleset `main` (#26658822) has `strict_required_status_checks_policy=false`. Before merge, recheck freshness against current `main`; update the PR branch and rerun FULL if the base changed. The `push main` FULL remains because loose checks do not establish that the actual integrated tree was tested. **Do not remove the post-merge FULL or change required contexts until a separately accepted strict/integration-gate migration.** No tests are removed, no quality gates weakened, and a failed classification takes the FULL path.
+The historical PR #61 rationale was based on `strict_required_status_checks_policy=false`. The live [Ruleset #26658822](https://github.com/lehater/napms-2/rules/26658822) was read on 2026-12-16: active, strict=true, required contexts remain validate, semantic-contract, application and web; squash PR integration is required, and ci-required is additive, not a required context. Before merge, recheck live rules, freshness against current main and final candidate evidence; if the base changes, update the branch and rerun applicable checks. **Keep the existing post-merge FULL, Draft fail-closed behavior and required contexts until a separately accepted change demonstrates equivalent integration guarantees.** Strict freshness alone does not demonstrate that post-merge checks are redundant. No tests or gates are weakened; failed classification takes the FULL path.
 
 ### Local usage
 
@@ -84,4 +84,4 @@ python3 scripts/check-fast.py            # run the selected local checks
 python3 scripts/check-fast.py --full     # optional full local regression for diagnosis
 ```
 
-Local FAST intentionally avoids the full pytest and Playwright suites; the final Ready PR performs both in GitHub. If a test file under `tests/` changed, its specific pytest file is run locally. Renames, deletions, unknown paths, dependency and CI configuration changes, and unavailable diff classification fall back to FULL. Full regression remains available explicitly.
+Local FAST intentionally avoids the full pytest and Playwright suites; the final Ready non-docs-only PR performs both in GitHub. For docs-only PRs the explicit allowlist in scripts/ci_test_selector.py controls the exception; textual Harness changes outside that allowlist may require broader checks. If a test file under `tests/` changed, its specific pytest file is run locally. Renames, deletions, unknown paths, dependency and CI configuration changes, and unavailable diff classification fall back to FULL. Full regression remains available explicitly.

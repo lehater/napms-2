@@ -1,6 +1,6 @@
 # NAPMS-2 — Use Case Model: Communication Set Workbench
 
-**Status:** ACCEPTED TARGET — all 15 detailed use cases, actor grouping and upstream reconciliation allocation are owner-confirmed and integrated through [PR #210](https://github.com/lehater/napms-2/pull/210) after independent ACCEPT and coordinator verification of UC210-01/02. The bounded model is sufficient for System Requirements Modeling. Not a delivery commitment, architecture or amendment of accepted OpenSpec obligations.
+**Status:** ACCEPTED TARGET — all 15 detailed use cases, actor grouping and upstream reconciliation allocation are owner-confirmed and integrated through [PR #210](https://github.com/lehater/napms-2/pull/210) after independent ACCEPT and coordinator verification of UC210-01/02. The bounded model was sufficient for System Requirements Modeling, completed and integrated in [PR #211](https://github.com/lehater/napms-2/pull/211). Not a delivery commitment, architecture or amendment of accepted OpenSpec obligations.
 
 **Source baseline:** [c6948e8d](https://github.com/lehater/napms-2/commit/c6948e8d5e31d08cfa341e4647c94457fcf17319), including accepted [PR #207](https://github.com/lehater/napms-2/pull/207) and [PR #208](https://github.com/lehater/napms-2/pull/208).
 
@@ -416,6 +416,6 @@ These allocations are incorporated as accepted target refinements in the canonic
 7. Named set lifecycle and working-value availability (UC-08–10, R20/R21/R23) — owner-confirmed; automatic recovery of unsaved values after unexpected interruption is not a mandatory guarantee.
 8. External representation (UC-11, R27/W8) — owner-confirmed.
 9. Conceptual sufficiency review of S1–S6, W1–W10 and R01–R28 recorded above; owner-confirmed functional/domain refinements incorporated; independent review ACCEPT, with UC210-01/02 resolved by targeted coordinator verification.
-10. PR #210 integrated; continue with bounded System Requirements Modeling.
+10. PR #210 integrated; the bounded [System Requirements](workbench-requirements.md) were subsequently accepted and integrated through PR #211. Follow the [current Product Roadmap](../product/roadmap.md) for continuation.
 
 Apply the [follow-up domain review](https://github.com/lehater/napms-2/pull/208#issuecomment-7727822696) and [review addendum](https://github.com/lehater/napms-2/pull/208#issuecomment-7728054981): validate local ACL selection/context and mathematical compatibility versus contextual comparability in S1/S2. Defer attachment/applicability, required-versus-configured policy reconciliation and expanded region-level attribution to their consumers. Preserve explicit normalization outcomes, direct-input validity, independent retention and applicable accountability. Change accepted upstream models only on demonstrated need.
