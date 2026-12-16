@@ -1,12 +1,12 @@
-# Product Capability Map — contract v0.3
+# Product Capability Map — contract v0.4
 
-Status: ACCEPTED — owner-confirmed 2026-12-14; effective upon integration.
+Status: PROPOSED REVISION — v0.3 was owner-confirmed 2026-12-14 and integrated in [PR #203](https://github.com/lehater/napms-2/pull/203). The v0.4 clarification becomes effective after owner acceptance and integration.
 
 ## Responsibility
 
 A Product Capability is a stable ability of the software product to enable a meaningful outcome within its responsibility, independently of implementation. The map is the canonical hierarchy of target capabilities in the agreed product scope, not the organizational process, code inventory, requirements catalog or release plan.
 
-Inputs: Product Vision, agreed product scope and relevant known stakeholder needs; goals and scenarios as useful. These may share documents. Consumers: capability assessment, target selection, functional analysis, requirements and review.
+Inputs: Product Vision, agreed product scope and relevant known stakeholder needs; product goals, operational scenarios and candidate actor goals/use cases as useful for discovery and coverage checks. These may share documents. Consumers: capability assessment, target selection, functional analysis, requirements and review.
 
 ## Required content
 
@@ -21,7 +21,7 @@ Scope clarification, Basis (source or rationale), and Notes are optional fields 
 ## Capability boundaries and decomposition
 
 - Capability: what the product can do to enable a distinct, meaningful and assessable outcome. A capability may depend on other capabilities; independent execution or standalone commercial value is not required.
-- Operational scenario or use case: how an actor achieves a goal by using one or more capabilities, potentially in a particular sequence or combination. One capability can support many scenarios; one scenario can use many capabilities. Keep scenarios in their owning artifacts and reference capabilities rather than duplicating them in the map.
+- Operational scenario: intended work in its operating context, potentially involving multiple actors, external responsibilities and several system Use Cases. Use case: a set of possible interactions across the system boundary to pursue an actor goal while protecting relevant stakeholder interests. A capability may support many scenarios/use cases and a scenario/use case may use several capabilities. Early actor-goal and scenario analysis can uncover or test candidate abilities; it does not prescribe a one-to-one mapping or require a complete Use Case Model before capability analysis. Keep scenarios and use cases in their owning artifacts and reference capabilities rather than duplicating them in the map.
 - Function: behavior that realizes or supports a capability. Requirements specify obligations, constraints and quality properties; architecture specifies how the system is organized. Neither a function, requirement nor implementation element is automatically a separate capability.
 - Decompose by semantic responsibility and outcome, not by workflow steps, input sources, output formats, filters, actors or implementation components. Group related abilities at a consistent abstraction level; do not introduce a separate capability for each variant of an existing ability without a distinct outcome or responsibility.
 - For a proposed composite capability, identify the outcome and responsibility not already covered by its contributing capabilities. If the proposal only combines existing abilities to accomplish a particular goal, record it as a scenario instead. If it adds a meaningful ability (for example, managing a persistent coordinated workflow or its accountable state), it may be justified as a capability.

@@ -1,12 +1,12 @@
-# Functional Model — contract v0.1
+# Functional Model — contract v0.2
 
-Status: PROPOSED — effective after owner acceptance and integration.
+Status: PROPOSED REVISION — v0.1 was integrated in [PR #193](https://github.com/lehater/napms-2/pull/193) and used as the accepted contract in [PR #194](https://github.com/lehater/napms-2/pull/194). The v0.2 changes become effective after owner acceptance and integration.
 
 ## Responsibility
 
 Describe the work performed by the target system within its boundary, the results of that work, its functional decomposition and meaningful information dependencies. Functions collectively enable product capabilities and support operational scenarios. The model describes target functional responsibility independently of implementation, architecture or release selection.
 
-Inputs: Product Vision (including needs and scope), Capability Map, System Context, relevant Operational Scenarios, goals and accepted OpenSpec and domain obligations. Consumers: functional and domain analysis, Use Cases, system requirements, architecture and design, verification and validation. These artifacts evolve together.
+Inputs: Product Vision (including needs and scope), Capability Map, System Context, relevant Operational Scenarios, product goals, actor goals and candidate or detailed Use Cases at the available depth, and accepted OpenSpec and domain obligations. Consumers: functional and domain analysis, Use Cases, system requirements, architecture and design, verification and validation. These artifacts evolve together.
 
 ## Required content
 
@@ -32,7 +32,7 @@ Distinguish three relationships: decomposition (Parent and additional decomposit
 
 Describe material information flows by producer, consumer and meaning of the exchanged information, including external participants at the system boundary where relevant. A flow points from producer to consumer; distinguish it from the direction of a uses reference. Represent flows and dependencies through named inputs/outputs, references and concise diagrams or notes where useful. Do not assume a single mandatory pipeline or create a separate flow catalog without a demonstrated consumer.
 
-Every function needs an explainable basis, directly or through parent or dependent functions. Reference relevant Capability Map IDs, System Context roles/exchanges and Operational Scenario IDs as applicable; relate existing obligations where material without duplicating them. Indirect traceability is sufficient where clear. Review coverage in both directions for the modeled scope: capabilities, relevant external exchanges and scenarios must be supported or gaps explicitly identified. Material accepted OpenSpec and domain obligations applicable to the modeled scope must be supported by functions or constraints, or explicitly recorded as gaps, conflicts or deferrals with rationale. Proposed target changes do not replace accepted obligations. No exhaustive cross-product traceability matrix is required.
+Every function needs an explainable basis, directly or through parent or dependent functions. Reference relevant Capability Map IDs, System Context roles/exchanges, Operational Scenario IDs and actor goals/Use Cases as applicable; relate existing obligations where material without duplicating them. Indirect traceability is sufficient where clear. Review coverage in both directions for the modeled scope: capabilities, relevant external exchanges, scenarios and material actor goals/use-case outcomes must be supported or gaps explicitly identified at the available modeling depth. Functions may be shared or justified by internal system work or obligations without a separate user-goal Use Case; do not mechanically derive one function per Use Case. Material accepted OpenSpec and domain obligations applicable to the modeled scope must be supported by functions or constraints, or explicitly recorded as gaps, conflicts or deferrals with rationale. Proposed target changes do not replace accepted obligations. No exhaustive cross-product traceability matrix is required.
 
 ## Quality and acceptance
 
@@ -41,7 +41,7 @@ Every function needs an explainable basis, directly or through parent or depende
 | P0 | Functions are within the system boundary; accepted and proposed intent are distinguished and existing obligations are preserved. Material semantic and authority distinctions remain intact. |
 | P0 | Function identities are unique, references resolve and decomposition is acyclic. |
 | P1 | Each function has distinguishable work, meaningful inputs and outputs, and an explainable basis. Decomposition is coherent, including explicit shared constituent contributions where needed for coverage; shared functions are not duplicated. |
-| P1 | Material information dependencies and external exchanges are understandable; applicable capabilities, operational scenarios and material accepted obligations are supported at the modeled depth or gaps, conflicts or justified deferrals are explicit. |
+| P1 | Material information dependencies and external exchanges are understandable; applicable capabilities, operational scenarios, material actor goals/use-case outcomes and accepted obligations are supported at the modeled depth or gaps, conflicts or justified deferrals are explicit. |
 | P1 | The next bounded analysis or design activity can use the model; material unknowns and conflicting obligations are visible. An unresolved material conflict prevents acceptance for a consumer that depends on its resolution. |
 | P2 | Concise, consistent terminology and readable representation; no unnecessary detail or duplicated catalogs. |
 

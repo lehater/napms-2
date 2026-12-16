@@ -1,7 +1,7 @@
 # NAPMS 2.0 — SDLC Quality & Harness Improvement Roadmap
 
 **Статус:** SDLC-01/02/03 завершены; SDLC-04 — исторические исследования сохранены, A/B-подготовка PR #17 закрыта без запуска. Текущий приоритет — реализация принятых продуктовых срезов и адресные Quality Escapes.
-**Актуализировано:** 2026-11-20.
+**Актуализировано:** 2026-12-16.
 **Источник истины:** GitHub `main` этого репозитория; актуальное состояние задач — GitHub Issues по ссылкам ниже.
 
 ## Назначение и критерий успеха
@@ -36,9 +36,9 @@
 | 1 — готово | [#7 — Quality Gates](https://github.com/lehater/napms-2/issues/7) | Ruff, Pyright, coverage; минимальная оценка security-проверок | PR #12 merged; baseline и quality gates в CI |
 | 2 — готово | [#8 — SDLC Observability](https://github.com/lehater/napms-2/issues/8) | Метрики PR/CI/retries и доступных агентных артефактов | PR #14 merged; Issue закрыт |
 | 3 — готово | [#9 — DeepEval spike](https://github.com/lehater/napms-2/issues/9) | Проверка дополнительной ценности agent evals | PR #15 merged; Issue закрыт; не принят обязательный LLM-judge gate |
-| 4 — пересмотрен | [#10 — Harness Improvement Loop](https://github.com/lehater/napms-2/issues/10) | Анализ подтверждённых Quality Escapes и ограниченные изменения процесса | PR #16/#17 закрыты без внедрения A/B; Issue #10 актуализирован под evidence-first RCA |
+| 4 — пересмотрен | [#10 — Harness Improvement Loop](https://github.com/lehater/napms-2/issues/10) | Анализ подтверждённых Quality Escapes и ограниченные изменения процесса | PR #16/#17 закрыты без внедрения A/B; Issue #10 закрыт как completed |
 
-SDLC-01/02/03 завершены; экспериментальная подготовка SDLC-04 закрыта. Issue #10 остаётся открытым для ограниченных улучшений процесса, не блокируя новые продуктовые срезы.
+SDLC-01/02/03 завершены; экспериментальная подготовка SDLC-04 закрыта. Issue #10 закрыт как completed; дальнейшие адресные улучшения процесса оформляются отдельно по подтверждённой потребности, не блокируя новые продуктовые срезы.
 
 Ссылки на Issues содержат **конкретные требования и критерии завершения**. Этот документ определяет цель, порядок и границы; текущий статус работы смотреть в Issues и PR, а не по истории чатов.
 
@@ -76,6 +76,12 @@ SDLC-01/02/03 завершены; экспериментальная подго�
 4. **Minimal prevention:** добавить конкретный регрессионный тест или уточнить существующие инструкции только при доказанном пробеле; не дублировать механизмы.
 5. **Acceptance:** отдельный ограниченный PR, CI на финальном HEAD, независимое review и решение владельца. Допустим вывод «изменения не требуются».
 
+## Modeling process improvement — Workbench iteration
+
+The [retrospective](research/communication-set-workbench-retrospective.md) and [actor-goal-driven modeling research](research/actor-goal-driven-modeling.md) record the completed independent Communication Set Workbench modeling iteration (PR #203–211, with #205 remaining research), the improvement hypotheses and their evidence limits. PR #212 proposes the corresponding bounded changes to the existing Engineering Profile, artifact contracts and agent instructions; the final reviewed/accepted diff, rather than the research proposals themselves, governs the method.
+
+Trial the accepted changes in the next Domain-assisted Workbench modeling outcome. Selectively reconcile the relevant System Context as part of that outcome; handle remaining stale statuses and research dispositions separately. At the next meaningful slice boundary assess observed repeated approvals without new evidence, causes of material upstream changes, review finding types, repeated review/CI cycles, PR calendar duration and context-loss cases using existing GitHub evidence and available handoffs. Distinguish useful discovery from preventable rework, and calendar time from labor. No target counts, new telemetry, mandatory A/B runs or changes to Harness/CI are introduced; a known Draft gate outcome is not a content defect.
+
 ## Архитектурные границы
 
 - Используем существующий стек: **OpenSpec → Codex CLI → GitHub PR → CI → review → merge**.
@@ -94,4 +100,4 @@ SDLC-01/02/03 завершены; экспериментальная подго�
 4. До делегирования выбрать маршрут из раздела «Маршрутизация задач и стоимость исполнения»; не передавать всё Codex CLI.
 5. Работать в отдельной ветке, подготовить Draft PR с проверенным HEAD, CI, замечаниями и ограничениями. Merge — после ревью, зелёного CI и требуемой приёмки.
 
-**Следующее действие:** реализовать следующий принятый вертикальный срез [ConnectivityNeed (PR #47)](https://github.com/lehater/napms-2/pull/47) после завершения минимального обновления инструкций и настройки правил required CI checks. Собственные A/B не требуются.
+**Historical delivery context (November 2026):** [ConnectivityNeed (PR #47)](https://github.com/lehater/napms-2/pull/47) was the next slice at that checkpoint. Do not use this historical reference as current task admission or delivery priority; follow the current Product Roadmap, owner decisions and GitHub workflow. The next modeling-process trial is described above. No independent A/B runs are required.
