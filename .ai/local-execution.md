@@ -6,7 +6,7 @@ Scope: local checkout changes and command execution, with Codex-specific subsect
 
 Use native Git or Codex branches/worktrees when isolation is needed. Use Codex `--worktree` only when supported by the installed version, or `git worktree add`; retain native locations. Do not require a custom worktree manager, fixed path or universal preflight. Confirm the selected checkout with `git status -sb` and intended base before changing code.
 
-Reuse dependencies only when the Python and Web manifests match, using ordinary OS symlinks or native editor/worktree configuration as appropriate. Do not run `pip install` or `npm ci` through shared dependency links; use isolated installs when dependencies differ. For a compatible shared Python environment, pass `PYTHON=/absolute/path/to/primary/.venv/bin/python` to `make`; Makefile sets `PYTHONPATH` to the active checkout's `src` and `NAPMS_PYTHON` to the selected interpreter for Web E2E.
+Reuse existing Python/Node dependencies only when their respective manifests match, using ordinary OS symlinks or native editor/worktree configuration as appropriate. Do not run `pip install` or `npm ci` through shared dependency links; use isolated installs when dependencies differ. For a compatible shared Python environment, pass `PYTHON=/absolute/path/to/primary/.venv/bin/python` to `make`; Makefile sets `PYTHONPATH` to the active checkout's `src` and `NAPMS_PYTHON` to the selected interpreter for Web E2E.
 
 Follow the [verification policy](../docs/engineering/quality-gates-baseline.md#7-staged-verification-issue-57) for FAST/FULL. Check usable Node dependencies and loopback permissions only when actually running browser E2E. Diagnose timeouts or environmental failures rather than repeatedly running FULL.
 
