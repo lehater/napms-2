@@ -85,3 +85,12 @@ python3 scripts/check-fast.py --full     # optional full local regression for di
 ```
 
 Local FAST intentionally avoids the full pytest and Playwright suites; the final Ready non-docs-only PR performs both in GitHub. For docs-only PRs the explicit allowlist in scripts/ci_test_selector.py controls the exception; textual Harness changes outside that allowlist may require broader checks. If a test file under `tests/` changed, its specific pytest file is run locally. Renames, deletions, unknown paths, dependency and CI configuration changes, and unavailable diff classification fall back to FULL. Full regression remains available explicitly.
+
+## 8. Verification and handoff
+
+Applies to implementation and documentation work, whether or not a prepared Issue is used.
+
+- For local Python/Web iterations, prefer targeted checks and `make check` for FAST feedback. Reserve `make check-full` for integration/diagnosis; follow the existing classifier and final CI policy in §7. For docs-only changes, run `git diff --check` and applicable OpenSpec checks. If local execution is unavailable, state which checks are NOT RUN.
+- Before handing off OpenSpec changes for review, run `openspec validate --all --strict` on the final files when the CLI is available. If unavailable, disclose the missing local check and use the exact PR's `Verify / validate` result. Never claim a check that was not run.
+- For implementation handoff, identify exact PR head SHA, matching CI run and attempt, blocking/advisory outcomes, applicable OpenSpec task status and outstanding limitations. Include a reproducible user smoke scenario when applicable. For REAL UI, apply the separate [conformance contract](../ux/real-ui-conformance.md), including per-screen shared component reuse evidence and actual desktop render review. If a browser is unavailable, report UI review PENDING and request the existing owner review; never claim visual conformance from CI or an unreviewed screenshot.
+- Use the [GitHub CI evidence and waiting procedure](../../.ai/github-operations.md#ci-evidence-and-bounded-waiting) when reading or waiting for checks. Recheck final-head CI after substantive fixes and applicable freshness before merge; keep review, owner acceptance and CI distinct. Record owner acceptance in the PR before squash merge. Do not weaken existing gates.
