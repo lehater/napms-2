@@ -1,6 +1,6 @@
 # NAPMS-2 — System Requirements: Communication Set Workbench
 
-**Status:** PROPOSED — integrated target requirements, including owner-approved SR-09 corrections; independent review and final acceptance pending. Not a delivery commitment, implementation inventory, architecture or amendment of accepted OpenSpec obligations.
+**Status:** ACCEPTED TARGET — independent ACCEPT at a9e7cd89, targeted correction verification at 3abfa7b1, and final owner acceptance. Integration remains subject to required repository checks. Not a delivery commitment, implementation inventory, architecture or amendment of accepted OpenSpec obligations.
 
 **Source baseline:** [9d2fed64](https://github.com/lehater/napms-2/commit/9d2fed641a1e3620a0cd3a53aea266dfeb6c63a4). Functional, domain and use case foundations are integrated through [PR #207](https://github.com/lehater/napms-2/pull/207), [PR #208](https://github.com/lehater/napms-2/pull/208) and [PR #210](https://github.com/lehater/napms-2/pull/210); [PR #209](https://github.com/lehater/napms-2/pull/209) is research evidence. The [PR #210 independent ACCEPT](https://github.com/lehater/napms-2/pull/210#issuecomment-7739995371) and [targeted correction verification](https://github.com/lehater/napms-2/pull/210#issuecomment-7740685659) establish conceptual sufficiency for this bounded analysis.
 
@@ -39,7 +39,7 @@ Record immediate basis references to applicable F, UC, and named domain invarian
 | SR-07 | Scoped authority and accountability | ACCEPTED TARGET |
 | SR-08 | Quality and operating conditions | ACCEPTED TARGET |
 | SR-09 | Integrated adequacy and traceability review | Corrections owner-approved and incorporated |
-| SR-10 | Independent review, owner acceptance and integration | Next — independent review pending |
+| SR-10 | Independent review, owner acceptance and integration | ACCEPTED TARGET — integration subject to required checks |
 
 Resolve open decisions at the dependent block: supported semantic and format/type combinations; acquisition initiation; mass-operation guarantees and bounds; naming, availability, retention and deletion; search and profiling scope; representation support; action authority and material audit events; realistic measurement conditions and quality targets. Do not select release support or quantitative thresholds by default. W9 requires later empirical validation.
 
@@ -559,7 +559,7 @@ The original review read-back confirmed 120 unique IDs and populated basis/crite
 
 ## SR-10 — Independent review disposition
 
-Independent [ACCEPT review](https://github.com/lehater/napms-2/pull/211#issuecomment-7747138064) at `a9e7cd89491cb494a88b27246797e587ea3de90a`: P0/P1/P3 zero, five nonblocking P2 findings. Owner approved targeted corrections. Final owner acceptance and required repository checks remain pending.
+Independent [ACCEPT review](https://github.com/lehater/napms-2/pull/211#issuecomment-7747138064) at `a9e7cd89491cb494a88b27246797e587ea3de90a`: P0/P1/P3 zero, five nonblocking P2 findings. Owner approved targeted corrections. Final owner acceptance and conditional merge authorization received; required repository checks remain pending.
 
 | Finding | Correction |
 |---|---|
