@@ -14,7 +14,7 @@ Preserve mathematical semantics and material contextual distinctions; do not mak
 
 - [Vision](../product/vision.md), [Capability Map](../product/capability-map.md), [Goals](../product/goals.md), [Operational Scenarios](../product/operational-scenarios.md) (especially OS-05, PG-04/10).
 - [System Context](system-context.md), [Functional Model](functional-model.md), [Domain Model](../domain.md), [Use Cases](use-cases.md). The current accepted target scope prevails over superseded general target proposals.
-- [Interactive Data Workbench Research](research/interactive-data-workbench.md), [Communication Set Algebra research at bca80a58](https://github.com/lehater/napms-2/blob/bca80a589712498869b12af439964e818ed8ef83/docs/system/research/communication-set-algebra.md) (open Draft PR #205; non-normative).
+- [Interactive Data Workbench Research](research/interactive-data-workbench.md), [Communication Set Algebra research](research/communication-set-algebra.md) (PR #205; non-normative; [original research checkpoint bca80a58](https://github.com/lehater/napms-2/blob/bca80a589712498869b12af439964e818ed8ef83/docs/system/research/communication-set-algebra.md)).
 - [Accepted OpenSpec specifications](../../openspec/specs/) remain authoritative for their existing obligations. Identify conflicts with target intent explicitly; do not infer target constraints from experimental implementation, or silently amend existing obligations. No prototype backward compatibility or migration requirement.
 
 ## Representation and verification
