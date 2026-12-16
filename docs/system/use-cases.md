@@ -68,7 +68,6 @@ Composition of owner-confirmed use cases: UC-06 derives coverage from one or mor
 
 Integrated scenario direction: take selected normalized sets, inspect full/partial/multiple/conflicting/unresolved associations with resources, application profiles, deployments and directed interactions using CAP-07 and CAP-01/02 knowledge; select an explicitly defined domain-relevant subset; then continue normal Workbench operations, saving or exporting when desired. Comparison with required/configured policy (CAP-05/06 and relevant CAP-08/09 context) is optional only where a separately justified actor goal requires it. UC-16/17 are elaborated as detailed target use cases below. This does not create a new CAP-12 responsibility.
 
-
 Recognition and analysis findings are distinct from membership semantics. Domain-based selection must not silently include unrecognized portions or discard ambiguity. Recognition alone does not authorize communications, change coverage, or create authoritative catalogue facts. UC-16 requires scoped region-level provenance for domain-assisted partitions, but not a generic annotation engine, separately managed enriched-set entity, full transformation-history catalogue or cross-capability architecture. The current slice remains usable without domain recognition.
 
 ## Workbench product priority — owner-confirmed need and direction
@@ -77,7 +76,7 @@ The owner confirms the practical need for a complete, domain-assisted Communicat
 
 Immediate utility for iterative ACL preparation and bulk processing is expected to benefit from the catalogue contents available to the Workbench. Greater catalogue coverage can improve recognition, filtering and construction, which in turn can increase Workbench utility. For this Workbench outcome, catalogue contents are inputs rather than objects of quality assessment: the Workbench does not assess or guarantee their accuracy, completeness, timeliness or correspondence to real-world resources. Distinguish the confirmed need and owner priority from the unmeasured extent of this feedback effect and the usability and efficiency of a particular implementation.
 
-Implication for delivery planning: distinguish a useful independent mathematical increment (CAP-06/12) from the prioritized integrated outcome (including applicable CAP-07 recognition and domain-assisted selection, supported by CAP-01/02 catalogue contents; CAP-05/08/09 where justified by concrete goals). Prioritize the minimum end-to-end domain-assisted workflow before unrelated capabilities; do not require complete catalogue population before first use. Unrecognized or ambiguous coverage remains usable with explicit limitations. Users may reuse recognition findings in ordinary catalogue operations under the catalogue's existing authority; NAPMS-2 does not add a catalogue-maintenance or approval workflow.
+Implication for delivery planning: distinguish a useful independent mathematical increment (CAP-06/12) from the prioritized integrated outcome (including applicable CAP-07 recognition and domain-assisted selection, supported by CAP-01/02 catalogue contents; CAP-05/08/09 where justified by concrete goals). Prioritize the minimum end-to-end domain-assisted workflow before unrelated capabilities; do not require complete catalogue population before first use. Unrecognized or ambiguous coverage remains usable with explicit limitations. Catalogue maintenance and knowledge enrichment remain separate capability responsibilities and are not added to this Workbench scope.
 
 The Workbench is a cross-capability product experience, not a proposal to merge capability responsibilities. Reconcile this owner direction with the canonical Product Roadmap and Goals as appropriate in subsequent product work. The accepted main baseline for UC-01–15, exact delivery selection and architectural commitments are not changed by this note. UC-16/17 are proposed additions for the next bounded modeling outcome.
 
@@ -392,7 +391,7 @@ The two PR #208 follow-up checks (local ACL identity/context and mathematical vs
 | W7 Distinguish invalid, absent, empty, inaccessible and unevaluated data | UC-02/03/04/12/13; independent outcomes throughout | Covered conceptually; preserve distinct interpretation, retention and delivery outcomes. |
 | W8 Faithful external conversion | UC-11 | Covered; failure rather than non-equivalent output; no change authorization. |
 | W9 Reuse task materials at corpus scale | UC-03/09/13/15 | Curation goal covered through F-54 and Collection. Actual adequacy at realistic scale remains to be validated; persistent search criteria deferred. |
-| W10 Integrated domain-assisted work | UC-16/17 and F-06/F-32; reuse UC-05–15 where applicable | Recognition and domain-context selection are elaborated; ordinary catalogue operations may reuse recognition findings as user-reviewed input. Catalogue maintenance and its lifecycle remain outside the Workbench. |
+| W10 Integrated domain-assisted work | UC-16/17 and F-06/F-32; reuse UC-05–15 where applicable | Recognition and domain-context selection are elaborated. Catalogue maintenance and its lifecycle remain outside the Workbench. |
 
 ### Research goal disposition
 
@@ -402,7 +401,7 @@ The two PR #208 follow-up checks (local ACL identity/context and mathematical vs
 
 ### Catalog and cross-cutting integrity
 
-The 17 detailed goals UC-01–17 retain their accepted baseline. Retrieval of a known or metadata-identified object (UC-03/09), corpus discovery by criteria (UC-13), characterization of selected data (UC-14), reference curation (UC-15), direct input (UC-12), semantic derivation (UC-06), domain association inspection (UC-16) and domain-context selection (UC-17) remain separate outcomes. Ordinary catalogue creation or editing may use recognition findings as user-reviewed input and remains outside the Workbench's catalogue-lifecycle responsibility. UC-01/10/15 retain lifecycle scenario families at the selected depth; their extensions do not imply mandatory sequential CRUD actions.
+The 17 detailed goals UC-01–17 retain their accepted baseline. Retrieval of a known or metadata-identified object (UC-03/09), corpus discovery by criteria (UC-13), characterization of selected data (UC-14), reference curation (UC-15), direct input (UC-12), semantic derivation (UC-06), domain association inspection (UC-16) and domain-context selection (UC-17) remain separate outcomes. Catalogue maintenance and knowledge enrichment remain separate capability responsibilities, not additional Workbench use cases. UC-01/10/15 retain lifecycle scenario families at the selected depth; their extensions do not imply mandatory sequential CRUD actions.
 
 Apply action-specific authority and applicable F-15 accountability across the entire catalog, including acquisition, search, preview, counts, profiling, operations, save, description editing, collection membership and export. A reference, result, collection or actor role confers no authority by itself; never disclose restricted content or metadata through derived findings or unavailable-reference diagnostics. Exact grants, audit event scope and retention remain requirements work. The accepted access-requests, access-decisions and policy-export obligations remain separate; no working-set operation establishes authorized access or bypasses them. Existing runtime/channel obligations are unaffected.
 
@@ -489,7 +488,7 @@ The following elaborates the owner-confirmed integrated Workbench direction. UC-
 
 ## Modeling continuation
 
-1. UC-01–15 detailed use cases — owner-confirmed; UC-16/17 domain-assisted recognition and selection are elaborated. Ordinary catalogue operations may reuse recognition findings as user-reviewed input; catalogue maintenance and its lifecycle remain outside the Workbench.
+1. UC-01–15 detailed use cases — owner-confirmed; UC-16/17 domain-assisted recognition and selection are elaborated. Catalogue maintenance and its lifecycle remain outside the Workbench.
 2. Sources, acquisition and retrieval — owner-confirmed.
 3. Normalization, source object selection and direct normalized input admission (UC-04/12) — owner-confirmed.
 4. Discovery and exploration (UC-13/14), including task-relative fitness — owner-confirmed.
@@ -499,6 +498,6 @@ The following elaborates the owner-confirmed integrated Workbench direction. UC-
 8. External representation (UC-11, R27/W8) — owner-confirmed.
 9. Conceptual sufficiency review of S1–S6, W1–W10 and R01–R28 recorded above; owner-confirmed functional/domain refinements incorporated; independent review ACCEPT, with UC210-01/02 resolved by targeted coordinator verification.
 10. PR #210 integrated; the bounded [System Requirements](workbench-requirements.md) were subsequently accepted and integrated through PR #211.
-11. Domain-assisted recognition and selection (UC-16/17) — detailed target modeling proposed in the preceding change. Ordinary catalogue operations may reuse recognition findings as user-reviewed input; catalogue maintenance remains outside the Workbench. Follow the [current Product Roadmap](../product/roadmap.md) for continuation.
+11. Domain-assisted recognition and selection (UC-16/17) — detailed target modeling proposed in the preceding change. Catalogue maintenance remains outside the Workbench. Follow the [current Product Roadmap](../product/roadmap.md) for continuation.
 
 Apply the [follow-up domain review](https://github.com/lehater/napms-2/pull/208#issuecomment-7727822696) and [review addendum](https://github.com/lehater/napms-2/pull/208#issuecomment-7728054981): validate local ACL selection/context and mathematical compatibility versus contextual comparability in S1/S2. Defer attachment/applicability and required-versus-configured policy reconciliation to their consumers. UC-16/17 now define scoped region-level provenance for domain-assisted partitioning only. Preserve explicit normalization outcomes, direct-input validity, independent retention and applicable accountability. Change accepted upstream models only on demonstrated need.
