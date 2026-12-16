@@ -1,6 +1,6 @@
 # NAPMS-2 — Use Case Model: Communication Set Workbench
 
-**Status:** ACCEPTED TARGET — all 15 detailed use cases, actor grouping and upstream reconciliation allocation are owner-confirmed and integrated through [PR #210](https://github.com/lehater/napms-2/pull/210) after independent ACCEPT and coordinator verification of UC210-01/02. The bounded model was sufficient for System Requirements Modeling, completed and integrated in [PR #211](https://github.com/lehater/napms-2/pull/211). Not a delivery commitment, architecture or amendment of accepted OpenSpec obligations.
+**Status:** ACCEPTED TARGET — the 15 detailed use cases, actor grouping and upstream reconciliation allocation are owner-confirmed and integrated through [PR #210](https://github.com/lehater/napms-2/pull/210) after independent ACCEPT and coordinator verification of UC210-01/02. The bounded model was sufficient for System Requirements Modeling, completed and integrated in [PR #211](https://github.com/lehater/napms-2/pull/211). The Domain-assisted Workbench continuation adds the proposed actor goals UC-16–18 below; these are not yet detailed or owner-accepted use cases. Not a delivery commitment, architecture or amendment of accepted OpenSpec obligations.
 
 **Source baseline:** [c6948e8d](https://github.com/lehater/napms-2/commit/c6948e8d5e31d08cfa341e4647c94457fcf17319), including accepted [PR #207](https://github.com/lehater/napms-2/pull/207) and [PR #208](https://github.com/lehater/napms-2/pull/208).
 
@@ -42,7 +42,25 @@ A person may play several roles. Existing System Context actors remain unchanged
 | UC-14 | Explore and Profile Data | Workbench User | F-53; uses F-28/F-31/F-32 as applicable |
 | UC-15 | Organize Workbench Materials | Workbench User | F-54; uses F-28/F-31 |
 
-Lifecycle goal groupings and identities are confirmed at this modeling depth. Operand selection and direct normalized input are reusable interaction paths, not mandatory acquisition or persistence steps. No mandatory end-to-end sequence is implied.
+Lifecycle goal groupings and identities UC-01–15 are confirmed at this modeling depth. Operand selection and direct normalized input are reusable interaction paths, not mandatory acquisition or persistence steps. No mandatory end-to-end sequence is implied.
+
+## Candidate actor goals — Domain-assisted Workbench (PROPOSED)
+
+The following goals are identified early for the owner-confirmed integrated product direction. They extend the existing Use Case Model at actor-goal depth only; they do not amend the accepted detailed UC-01–15, allocate new functions, establish new domain entities or select an implementation. Their detailed scenarios and cross-model allocation will be refined selectively after the goal set is confirmed.
+
+| ID | Candidate goal | Principal actor / context | Desired observable outcome | Basis |
+|---|---|---|---|---|
+| UC-16 | Inspect Domain Associations | Workbench User (EA-06/EA-07) | Understand which known resources, deployments, application profiles and directed interactions are associated with selected communication coverage, including complete, partial, multiple/conflicting and unresolved associations. | PG-10, OS-05, CAP-07 using CAP-01/02 knowledge; candidate W10/R24–R26. |
+| UC-17 | Select Communication Coverage by Domain Context | Workbench User (EA-06/EA-07) | Obtain an explicitly selected communication subset based on available domain associations, while retaining visibility of unmatched or ambiguous coverage and without silently changing mathematical membership. | PG-10, OS-05, CAP-07 with CAP-06/12 operations. |
+| UC-18 | Contribute Domain Knowledge | Relevant Resource/Deployment Steward (EA-01), Communication Profile Steward (EA-02), or Authorized Decision Maker (EA-05), according to the subject and authority | Supply or correct connectivity-relevant domain information, or submit it for the applicable authorized review/incorporation, so that later recognition and Workbench use can benefit from it. | PG-10, OS-03/05, CAP-01/02/07; applicable catalogue authority. |
+
+These are distinct outcomes: inspect what is known; select coverage using that knowledge; contribute or correct knowledge. UC-16 does not imply UC-17, and neither implies UC-18. UC-18 does not imply that an inferred or user-supplied association becomes an authoritative catalogue fact without the applicable authority. Exact actor participation, contribution paths and disposition rules remain for detailed modeling; do not introduce a universal approval workflow merely to complete this catalog.
+
+Owner-confirmed working-artifact decision: associations maintained as part of a Workbench working artifact are stored within that artifact and are copied with it. They are not maintained in a separate global user-association store. This is a persistence/ownership boundary for the working artifact, not a decision that local associations are authoritative catalogue facts or that recognition results change catalogue state.
+
+Owner-confirmed deferral: drafts have no modeled time-to-live, automatic expiry or automatic cleanup at this stage. Their lifecycle and any later manual cleanup (which may consider reference counts) are deferred; no retention policy, reference-count mechanism or cleanup workflow is introduced by this slice.
+
+At this depth, no exact matching algorithm, association data structure, conflict-resolution algorithm, draft lifecycle, sharing model, new capability or new actor role is selected. Recognition remains distinct from authorization and mathematical membership. The Workbench remains usable for independent set operations without domain recognition.
 
 ## Workbench composition and future domain-assisted operations
 
@@ -50,7 +68,7 @@ Owner clarification: the Workbench supports iterative, user-directed assembly of
 
 Composition of owner-confirmed use cases: UC-06 derives coverage from one or more operands, including semantic filtering and manually supplied additions/exclusions. UC-07 makes matching and differing coverage available as reusable set values where requested. UC-12 represents direct creation of valid normalized input (including an empty value with defined interpretation), without mandatory source snapshots or persistence. It is not a new function; complete direct-value admission is shared by the applicable consuming functions. Any valid intermediate set can be reused without saving; transformations do not mutate inputs. The generalized construction scenario composes use cases, not a mandatory workflow or history entity.
 
-Future cross-capability scenario (outside the current CAP-06.07–06.10 / CAP-12.01–12.02 analysis): take selected normalized sets, recognize full/partial/ambiguous/unresolved associations with resources, applications, deployments and interactions using CAP-07 and CAP-01/02 knowledge; optionally compare with selected comparable configured or required authorized coverage (CAP-05/06 and relevant CAP-08/09 context); inspect and filter by supported associations and analysis findings; derive a selected semantic subset and continue normal Workbench operations, saving or exporting when desired. See OS-05 and PG-10. This is a candidate integrated scenario, not an accepted extension of this stage or a new CAP-12 responsibility.
+Integrated scenario direction: take selected normalized sets, inspect full/partial/multiple/conflicting/unresolved associations with resources, application profiles, deployments and directed interactions using CAP-07 and CAP-01/02 knowledge; select an explicitly defined domain-relevant subset; contribute or correct missing knowledge through applicable authorized channels; then continue normal Workbench operations, saving or exporting when desired. Comparison with required/configured policy (CAP-05/06 and relevant CAP-08/09 context) is optional only where a separately justified actor goal requires it. This scenario is now the accepted product-design direction (Product Roadmap), while UC-16–18 remain proposed actor goals pending detailed modeling and acceptance. It does not create a new CAP-12 responsibility.
 
 Recognition and analysis findings are distinct from membership semantics. Domain-based selection must not silently include unrecognized portions or discard ambiguity; exact selection criteria and handling of partial or conflicting associations require later analysis. Recognition alone does not authorize communications, change coverage, or create authoritative catalogue facts. No generic annotation engine, persistent enriched-set entity, mandatory region-level lineage, or cross-capability architecture is selected here. The current slice remains usable without any domain recognition.
 
@@ -62,7 +80,7 @@ Immediate utility for iterative ACL preparation and bulk processing is expected 
 
 Implication for delivery planning: distinguish a useful independent mathematical increment (CAP-06/12) from the prioritized integrated outcome (including applicable CAP-07 recognition and domain-assisted selection, supported by CAP-01/02 knowledge; CAP-05/08/09 where justified by concrete goals). Prioritize the minimum end-to-end domain-assisted workflow before unrelated capabilities; do not require complete catalogue population before first use. Unrecognized or ambiguous coverage remains usable with explicit limitations. Investigate low-friction knowledge contribution and reuse under applicable authority, not automatic acceptance of inferred facts.
 
-The Workbench is a cross-capability product experience, not a proposal to merge capability responsibilities. Reconcile this owner direction with the canonical Product Roadmap and Goals as appropriate in subsequent product work. The accepted main baseline, exact delivery selection, current use-case scope and architectural commitments are not changed by this note.
+The Workbench is a cross-capability product experience, not a proposal to merge capability responsibilities. Reconcile this owner direction with the canonical Product Roadmap and Goals as appropriate in subsequent product work. The accepted main baseline for UC-01–15, exact delivery selection and architectural commitments are not changed by this note. UC-16–18 are proposed additions for the next bounded modeling outcome.
 
 ## Detailed use cases — sources, acquisition and retrieval (owner-confirmed)
 
