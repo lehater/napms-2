@@ -1,6 +1,6 @@
 # NAPMS-2 — Operational Scenarios
 
-**Status:** PROPOSED — owner-derived target scenarios recorded for joint product review in [PR #189](https://github.com/lehater/napms-2/pull/189). They describe intended operational use and value, not verified deployment behavior, accepted system requirements, a release commitment or an IAM/UI design.
+**Status:** PROPOSED — operational scenarios aligned with the owner-confirmed target scope revision of 2026-12-14. Earlier proposals are retained in [PR #189](https://github.com/lehater/napms-2/pull/189). They describe intended operational use and value, not verified deployment behavior, accepted system requirements, a release commitment or an IAM/UI design.
 
 ## Purpose and minimal scenario contract
 
@@ -14,7 +14,7 @@ Each scenario has a stable discussion identifier, title, context/problem, actors
 
 **Actors.** Network and security operators, source administrators, resource and deployment stewards, communication-profile stewards, business/technical need owners and authorized decision makers.
 
-**Operational narrative.** Establish the managed scope and available sources. Acquire or receive configuration, observed traffic and available catalogue or application knowledge, through supported adapters or supplied artifacts. Preserve original evidence and its context; normalize and separately interpret effective configured permissions. Recognize known participants, placements and directed interactions, expose partial/multiple/unresolved associations and identify candidate gaps. Determine responsible participants and distribute review (OS-03); enrich accepted knowledge through authorized decisions. Obtain documented justification and authorization for legitimate access through the normal governance mechanism. Use a hard or soft transition strategy (OS-02); prepare targeted changes, independently reacquire evidence and assess progress toward OS-07. The stages can overlap and proceed in parallel in different scopes.
+**Operational narrative.** Establish the managed scope and available sources. Acquire or receive configuration, observed traffic and available catalogue or application knowledge, through supported adapters or supplied artifacts. Preserve original evidence and its context; normalize configuration into effective permitted coverage while retaining source semantics. Recognize known participants, placements and directed interactions, expose partial/multiple/unresolved associations and identify candidate gaps. Determine responsible participants and distribute review (OS-03); enrich accepted knowledge through authorized decisions. Obtain documented justification and authorization for legitimate access through the normal governance mechanism. Use a hard or gradual external transition strategy (OS-02); export required coverage or semantic differences for external action, independently reacquire evidence and assess progress toward OS-07. The stages can overlap and proceed in parallel in different scopes.
 
 **Expected outcome.** Existing communications become explainable and progressively governed without requiring one security operator to describe the entire network before any value is delivered.
 
@@ -22,78 +22,23 @@ Each scenario has a stable discussion identifier, title, context/problem, actors
 
 **Open questions.** Source coverage and freshness responsibility, prioritization of review, assignment of unresolved ownership and usable first delivery scope.
 
-**Traceability:** PG-01, PG-03, PG-04, PG-09, PG-12; CAP-01, CAP-02, CAP-04, CAP-05, CAP-06, CAP-07, CAP-08, CAP-09, CAP-10.
+**Traceability:** PG-01, PG-03, PG-04, PG-09, PG-12; CAP-01, CAP-02, CAP-03, CAP-04, CAP-05, CAP-06, CAP-07, CAP-08, CAP-09, CAP-12, CAP-13.
 
 ## OS-02 — Transition from legacy or fallback permissions to justified enforcement
 
-**Context and problem.** Two representative owner-described cases: (a) a new firewall inserted into a working network may already have one broad logged fallback permit followed by default deny, because required flows are not yet understood; (b) an existing manually managed firewall may have hundreds, thousands or more permissions, including wide subnets and overlapping rules. The same transition mechanism should apply to eligible scoped permissions, not just an any-to-any rule. Observation may miss annual backup, disaster-recovery or emergency access; waiting for every possible communication is impractical and a premature cutover may interrupt necessary services.
+**Context and problem.** A new or existing firewall may contain broad, overlapping, redundant, obsolete or necessary permits whose justification is not yet known. Rare backup, emergency or recovery traffic may be absent from observations. An empty NAPMS-2 authorization policy does not imply that existing access is safe to remove or should be opened.
 
-**Actors.** Network/security operators, responsible risk and exception decision makers, resource and application stewards, need owners and authorized access decision makers.
+**Actors.** Network/security operators, resource and application stewards, process/need owners, authorized access decision makers and responsible external change operators.
 
-**Expected outcome.** A controlled, accountable migration from initially unknown configured coverage to justified authorization and corresponding enforcement. Preserve legitimate operations during transition to the extent supported by evidence and authorized risk decisions. Enable specialists to choose the duration, scope and exit decision rather than imposing a fixed training period. A valid transition exception is not authorization of every flow it covers.
+**Operational narrative.** Acquire the existing configuration and retain raw and normalized semantic coverage with its source context. Create and annotate migration working sets separately from source states. Investigate and recognize communications as needed, complete relevant knowledge and establish justified access through approved requests. Generate required policy for the selected device and compare comparable sets. For example, identify missing required coverage (required minus configured), excess coverage (configured minus required) and remaining migration coverage using ordinary set operations. Review uncertainty and dependencies before selecting changes. Export required coverage or normalized semantic differences for external preparation and controlled execution. Independently reacquire fresh configuration evidence and compare again.
 
-**Traceability:** PG-03, PG-06, PG-07, PG-09, PG-10, PG-12; CAP-04, CAP-05, CAP-06.04, CAP-06.05, CAP-07, CAP-08, CAP-09, CAP-10.01, CAP-10.02, CAP-10.03, CAP-10.04, CAP-10.05.
+**Alternatives and constraints.** A planned external cutover or gradual external replacement may be chosen by responsible specialists. Retain intermediate sets, annotations, intended purpose and provenance; no separate transitional authorization or exception lifecycle is created. Migration sets do not authorize any traffic. Absence of observations, shadowing or fewer ACL lines does not prove that removing coverage is safe. Preserve independently authorized coverage and avoid inferring definite reachability or conformity where evidence is incomplete. Concrete device configuration patches, direct/delegated execution, rollback and risk acceptance are external activities in current target scope. Export does not authorize execution.
 
-### Onboarding strategy candidates
+**Expected outcome.** Evidence-qualified progress toward justified access and semantic conformity, with visible unresolved coverage, attributable approvals and no automatic authorization or removal.
 
-Two transition strategies serve PG-12. They are candidate scenarios within the proposed Vision scope revision, not approved implementation requirements.
+**Open questions.** Scope and quality of evidence, operational review responsibilities, progress criteria and external change arrangements. Earlier detailed transitional-exception proposals are preserved in [PR #189](https://github.com/lehater/napms-2/pull/189) and the [preceding scenario revision](https://github.com/lehater/napms-2/blob/8b3bd3c852466bc5462fbbb0dfc935b3c0ebbc66/docs/product/operational-scenarios.md); they are historical proposals, not current obligations.
 
-- **Hard transition:** collect and interpret evidence, obtain domain knowledge and authorize necessary communications before a planned change to strict enforcement in a selected scope. Observation duration alone cannot establish completeness. Use profiles, owner declarations, known schedules, contingency needs and existing policy evidence as applicable; plan and authorize cutover, rollback and operational safeguards.
-- **Soft transition:** preserve explicitly agreed, scoped temporary configured permissions while gradually replacing them with justified authorized coverage and deliberately excluding reviewed unnecessary or unacceptable coverage. Neither an empty NAPMS authorization policy nor enabling NAPMS implies changing existing enforcement or opening any-to-any access. Preserve existing effective permitted coverage and safeguards unless an independently authorized change is intended.
-
-#### Soft transition: common mechanism and two representative starting conditions
-
-The mechanism applies both to a newly installed enforcement device in an existing network with unknown communications (an explicitly risk-accepted broad logged fallback permit may already exist), and to onboarding an existing device with hundreds, thousands or potentially many more historically configured permissions of different widths and semantics. A single any-to-any permit is only a simplified special case; it is not a default deployment recommendation. No assumed device limits, performance target or observation period are established here.
-
-Acquire and interpret the existing configuration. Identify eligible historical permit rules or their semantic coverage as candidates for a transition exception, potentially in bulk within an explicitly approved scope. Record the attributable source, enforcement context, direction, approved subject or coverage, purpose, responsible authority, validity or review/exit conditions and status. Bulk designation must not indiscriminately authorize unknown traffic or convert deny rules, mandatory restrictions, unsupported rules or unrelated controls into transitional permissions. A change to the covered rule or context must be checked against the approved exception rather than silently inheriting it.
-
-Collect source-qualified evidence of communications relying on remaining transitional permissions, where supported by the device and available evidence. Associate evidence with the applicable rule or coverage where attribution is defensible; distinguish observation from inference and disclose gaps. Recognize, enrich and distribute review to knowledgeable parties. Obtain justified domain authorizations through the existing governance mechanism. Generate required policy and prepare controlled changes that preserve still-needed transitional coverage while introducing the authorized coverage. Independently reacquire and reassess the resulting configuration.
-
-In an illustrative ordered first-match ACL with only permits and a final default deny, authorized permits can precede the transitional permits so that progressively fewer communications rely on the latter. Partially replaced transitional rules may remain physically unchanged; rewriting or splitting them is optional and requires demonstrated benefit and semantic safety. Do not prescribe global rule reordering: actual applicability, existing explicit denies, ordering, statefulness, translation, logging and other relevant device-specific conditions must be respected. Never broaden effective access or suppress an existing mandatory restriction merely to implement the transition mechanism.
-
-#### Semantic replacement and reconciliation
-
-For each approved transitional permit, establish its reference effective permitted coverage T_i in the relevant scope, direction, time and semantic universe, retaining its original semantics and provenance. Let A denote comparable effective authorized coverage and D denote coverage explicitly excluded from the transition through controlled decisions. The residual is conceptually R_i = T_i minus (A union D). T_i must not be redefined as only the currently reachable part of an already shadowed rule: otherwise shadowing could be mistaken for successful authorization. Maintain a suitable reference and reassess changes, overlap and evidence comparability. D must not suppress independently justified effective access; conflicts require disposition. This is a conceptual comparison model, not an implementation algorithm.
-
-| Replacement assessment | Candidate treatment |
-|---|---|
-| Not replaced | Preserve the valid transitional exception and continue review. |
-| Partially replaced | Preserve remaining coverage; optionally prepare a semantically safe narrowing. |
-| Fully replaced by authorized coverage | Propose retirement/removal of the obsolete transitional rule or exception after verifying the resulting configuration preserves required coverage and relevant controls. |
-| Fully resolved by authorization and explicitly agreed exclusions | Propose retirement after verifying the authorized and excluded portions and the intended change. |
-| Incomparable or uncertain | Expose the uncertainty; do not infer safe removal. Review exception validity and escalate if unresolved. |
-
-An earlier transitional rule may shadow a later transitional rule; this does not establish replacement by authorized policy. Lack of hits, a lower hit count or fewer ACL lines is not proof of semantic replacement or a safe exit. Evaluate overlapping rules without double-counting coverage, including effects on other rules and controls. Withdrawal or expiry of a domain authorization must not silently restore permission via a transition exception; preserve other independently authorized coverage and handle the withdrawal explicitly.
-
-Reconciliation retains two distinct assessments: conformity to required domain-authorized policy (including excess configured coverage), and whether departures are covered by valid approved transition exceptions. An exception is a reason for preserving specified technical coverage during an authorized transition, not domain authorization of every covered communication. The change-preparation consumer must distinguish uncovered discrepancies, protected transitional coverage and obsolete exceptions eligible for controlled removal. A valid exception is not a blanket ignore flag; changes to its scope or validity must be visible. Full replacement supports a removal proposal, not autonomous execution. Actual changes require applicable authority and independent read-back.
-
-#### Completion and safety
-
-The transition is complete in a declared scope when the residual transitional coverage has been eliminated, obsolete transition exceptions and their corresponding technical permits have been retired or removed, and independently acquired comparable evidence supports conformity to required policy. Obtain the authorized exit decision, including assessment of necessary services and residual uncertainty. Deliberate exclusion of remaining coverage is a risk-bearing decision, not evidence that the underlying communications were unnecessary.
-
-Rare scheduled, disaster-recovery or emergency communications may be absent from observations. Zero hits cannot prove no remaining legitimate need or justify removal. Incorporate declared needs, owner review, risk acceptance and controlled change/rollback. The duration is determined by the responsible specialists; it is not a product-prescribed training period. Progress measures should distinguish known authorized coverage, unresolved transitional coverage, deliberate exclusions, incomparable coverage and technical retirement without implying guaranteed uninterrupted service or reachability.
-
-#### CAP-10.05 — Transitional Policy Management (PROPOSED revision)
-
-**Purpose:** enable accountable preservation, progressive replacement and retirement of explicitly accepted transitional permissions while bringing a defined enforcement scope under justified network access governance.
-
-**Responsibility:** manage the identity, approved scope, justification of the exception itself, authority, validity, lifecycle and traceability of transitional permissions; expose their replacement and retirement status using existing semantic comparison and change-governance capabilities. Support governed bulk designation for existing configurations and an exit decision with independently verified retirement. The exception lifecycle is separate from the lifecycle of authorized domain communications.
-
-**Inputs:** interpreted configured permission coverage, applicable enforcement context, approved exception decisions and constraints, required authorized coverage, source-qualified observation and reconciliation evidence.
-
-**Outputs:** attributable transitional exception records and lifecycle state, approved preservation constraints for change preparation, unresolved or replaced coverage and candidates for narrowing/retirement, evidence-qualified onboarding progress and exit status.
-
-**Contributing capabilities:** CAP-06.04 (configured policy interpretation), CAP-06.05 (communication set operations), CAP-07 (domain recognition and enrichment), CAP-04 (authority and access governance), CAP-05 (desired authorized policy), CAP-08 (analysis), CAP-09 (enforcement applicability), CAP-10 (policy reconciliation and controlled changes). These remain responsible for their existing concerns; the candidate does not duplicate their operations or introduce a second authorization policy.
-
-**Placement:** CAP-10.05 under CAP-10 in the accompanying proposed map revision. The map is the canonical capability definition; this section explains its PG-12 rationale and candidate usage. A broader generic policy-exception mechanism is deferred until demonstrated additional demand.
-
-#### Cross-contract alignment
-
-Owner agreed on 2026-12-02 to prepare the scope extension and CAP-10.05 placement; final joint review and acceptance remain pending. The accompanying [Vision](vision.md) and [Capability Map](capability-map.md) changes address the gap identified at accepted baseline `0779c8cf513c39655fc21c13de76c7e0def61650`. NAPMS owns the lifecycle of scoped transitional exceptions; direct device execution is not required for initial useful delivery. CAP-10.01 assesses replacement and excess relative to required policy separately from exception disposition; CAP-10.03 consumes valid preservation constraints. Ordinary domain authorization obligations remain unchanged.
-
-**P0 acceptance conditions:** preserve the resolved-subject and sufficient-justification invariant for ordinary domain authorizations; keep exception approval distinct from traffic authorization and change execution authority; compare comparable effective coverage and retain evidence of restrictions, order and scope; do not infer replacement from shadowing or missing observations; preserve independently authorized coverage and prevent withdrawal/expiry from falling through to a permissive exception.
-
-**P1 follow-up questions:** appropriate authority and separation of duties for exception decisions, identity/versioning and bulk scope, review/expiry and safe treatment of stale exceptions, evidence requirements for retirement, and feasible rule attribution and representation on selected devices. These belong to subsequent domain, functional and requirements analysis, not a predetermined architecture. No OpenSpec change, automatic permissive startup, automatic authorization, autonomous opening/removal, physical rule-fragmentation requirement, observation period, device behavior or delivery priority is approved here.
+**Traceability:** PG-03, PG-06, PG-07, PG-09, PG-10, PG-12; CAP-04, CAP-05, CAP-06, CAP-07, CAP-08, CAP-09, CAP-12, CAP-13.
 
 ## OS-03 — Distribute recognition and justification to knowledgeable participants
 
@@ -109,7 +54,7 @@ Owner agreed on 2026-12-02 to prepare the scope extension and CAP-10.05 placemen
 
 **Open questions.** Assignment and escalation, collaboration granularity and sufficiency of evidence, conflict resolution, responsibility for shared services and exact decision authority.
 
-**Traceability:** PG-01, PG-02, PG-03, PG-09, PG-11, PG-12; CAP-01.03, CAP-02, CAP-03, CAP-04, CAP-07, CAP-08, CAP-11.
+**Traceability:** PG-01, PG-02, PG-03, PG-09, PG-11, PG-12; CAP-01, CAP-02, CAP-03, CAP-04, CAP-07, CAP-08, CAP-11, CAP-13.
 
 ## OS-04 — Manage connectivity for resources in one's authorized scope
 
@@ -125,7 +70,7 @@ Owner agreed on 2026-12-02 to prepare the scope extension and CAP-10.05 placemen
 
 **Open questions.** Exact source/destination request authority, field/action scope, responsibility vs grants, catalogue change workflow and useful minimum presentation.
 
-**Traceability:** PG-01, PG-02, PG-03, PG-11; CAP-01, CAP-02, CAP-03, CAP-04.01, CAP-04.02, CAP-04.03, CAP-05, CAP-07, CAP-08.01, CAP-10.
+**Traceability:** PG-01, PG-02, PG-03, PG-11; CAP-01, CAP-02, CAP-03, CAP-04, CAP-05, CAP-07, CAP-08, CAP-12, CAP-13.
 
 ## OS-05 — Work with, compose and enrich communication sets independently of purpose
 
@@ -133,15 +78,15 @@ Owner agreed on 2026-12-02 to prepare the scope extension and CAP-10.05 placemen
 
 **Actors.** Network/security analysts and operators, communication-profile stewards and authorized consumers of connectivity information.
 
-**Operational narrative.** Obtain source-qualified data and derive suitable semantic communication sets. Choose one or more sets, select subsets, combine, intersect, subtract, decompose, consolidate or eliminate overlap. Inspect an unfamiliar set, recognize available resources, application profiles, roles, interactions and business context, and attach attributable known associations without overwriting unresolved or distinct assertions. Compare the resulting set with relevant effective configured coverage to establish where and to what extent it is represented within known applicability. Independently reuse or export a suitable set; for example, compose a candidate policy from observed flows, selected existing fragments, profiles and manual additions. Deliberate coverage changes remain identifiable; optimizations preserve represented coverage and material distinctions. If the result is to become domain-authorized access, submit it through the ordinary governed process, and separately prepare authorized technical changes when appropriate.
+**Operational narrative.** Obtain source-qualified data and derive suitable semantic communication sets. Choose one or more sets, select subsets, combine, intersect, subtract, decompose, consolidate or eliminate overlap. Inspect an unfamiliar set, recognize available resources, application profiles, roles, interactions and business context, and attach attributable known associations without overwriting unresolved or distinct assertions. Compare the resulting set with relevant effective configured coverage to establish where and to what extent it is represented within known applicability. Explicitly save and reuse a named normalized snapshot if desired, or use a transient result without saving. Provide normalized sets for further processing or separate external-format conversion; for example, compose a candidate policy from observed flows, selected existing fragments, profiles and manual additions. Deliberate coverage changes remain identifiable; optimizations preserve represented coverage and material distinctions. If the result is to become domain-authorized access, submit it through the ordinary governed process, and export required coverage or semantic differences for separately authorized external changes when appropriate.
 
 **Expected outcome.** A conceptual communication-set workbench reduces manual effort in analysis, semantic transformation, enrichment and preparation of reusable communication descriptions or policy candidates.
 
-**Alternatives and constraints.** Manipulation, enrichment and comparison are independent operations; no mandatory recognition step precedes every transformation or export. Ordered ACL permit/deny rules and other conditions require suitable interpretation before set algebra. Preserve source evidence, provenance, semantics and distinct assertion types; observations and configured permissions are not authorization. Export does not authorize execution. No physical ACL minimization, single screen or optimization algorithm is mandated.
+**Alternatives and constraints.** Manipulation, enrichment and comparison are independent operations; no mandatory recognition step precedes every transformation or export. ACL normalization accounts for ordered permit/deny rules, default action and supported conditions before set algebra. Preserve source evidence, provenance, semantics and distinct assertion types; observations and configured permissions are not authorization. Export does not authorize execution. No automatic saving, managed version chain, physical ACL minimization, single screen or optimization algorithm is mandated. Transformation lineage is an optional initial enhancement; semantic scope and source-evidence limitations remain material.
 
 **Open questions.** Supported semantic dimensions, representation limits, enrichment/provenance model, operation safety and attribution when fragments overlap.
 
-**Traceability:** PG-04, PG-05, PG-09, PG-10; CAP-06.02, CAP-06.03, CAP-06.04, CAP-06.05, CAP-06.06, CAP-07, CAP-08, CAP-09, CAP-10.
+**Traceability:** PG-04, PG-05, PG-09, PG-10; CAP-06, CAP-07, CAP-08, CAP-09, CAP-12, CAP-13.
 
 ## OS-06 — Explain a communication and assess consequences of its removal
 
@@ -157,7 +102,7 @@ Owner agreed on 2026-12-02 to prepare the scope extension and CAP-10.05 placemen
 
 **Open questions.** Criticality attribution/aggregation, evidence sufficient for impact assessment and treatment of shared dependencies.
 
-**Traceability:** PG-03, PG-05, PG-06, PG-08, PG-09; CAP-01, CAP-02, CAP-03, CAP-04, CAP-05, CAP-06, CAP-07, CAP-08.01, CAP-08.02, CAP-09, CAP-10, CAP-11.
+**Traceability:** PG-03, PG-05, PG-06, PG-08, PG-09; CAP-01, CAP-02, CAP-03, CAP-04, CAP-05, CAP-06, CAP-07, CAP-08, CAP-09, CAP-11, CAP-12, CAP-13.
 
 ## OS-07 — Continuously maintain justified access and policy conformity
 
@@ -165,7 +110,7 @@ Owner agreed on 2026-12-02 to prepare the scope extension and CAP-10.05 placemen
 
 **Actors.** Resource/application/need stewards, access requesters, authorized decision makers, network policy operators and security analysts.
 
-**Operational narrative.** Maintain connectivity-relevant resource and application knowledge, requirements for communications and responsibility. A new or changed need originates from business, infrastructure or other technical purpose; prepare a request, establish resolved participants and sufficient documented justification and obtain an authorized decision. Maintain effective authorizations independently of actual configuration, generate required policy and determine applicable enforcement locations from known evidence. Compare with fresh comparable configured coverage, identify matching, missing, excess or incomparable cases and separately retain valid transitional exceptions during ongoing onboarding. Investigate discrepancies, authorize disposition and prepare targeted changes; apply through permitted direct or external execution and independently reassess using fresh evidence. When needs change, expire or end, assess all continuing valid bases, decide on modification or withdrawal and preserve coverage still needed independently. Maintain history of decisions, evidence and outcomes; repeat as the infrastructure changes.
+**Operational narrative.** Maintain connectivity-relevant resource and application knowledge, requirements for communications and responsibility. A new or changed need originates from business, infrastructure or other technical purpose; prepare a request, establish resolved participants and sufficient documented justification and obtain an authorized decision. Maintain effective authorizations independently of actual configuration, generate required policy and determine applicable enforcement locations from known evidence. Compare with fresh comparable configured coverage, identify matching, missing, excess or incomparable cases and retain migration working sets separately. Investigate discrepancies, use approved requests for changes to authorization, and export required coverage or normalized differences for external configuration changes; independently reassess with fresh evidence. When needs or their constituents lose relevance, assess all continuing bases and obtain a new approved request for modification or withdrawal; do not silently revoke authorization. Previously approved validity periods may expire according to their terms. Preserve independently justified coverage. Maintain history of decisions, evidence and outcomes; repeat as the infrastructure changes.
 
 **Expected outcome.** Continually approach and maintain the North Star in declared managed scopes: justified authorized access, known purpose/criticality where applicable and verified policy conformity, with visible uncertainty and accountable decisions.
 
@@ -173,11 +118,11 @@ Owner agreed on 2026-12-02 to prepare the scope extension and CAP-10.05 placemen
 
 **Open questions.** Source freshness and review cadence, appropriate delivery scope, policy applicability and operational acceptance criteria.
 
-**Traceability:** North Star, PG-01–PG-12 as applicable, particularly PG-03, PG-06, PG-07, PG-08, PG-09; CAP-01–CAP-11 as applicable, particularly CAP-04, CAP-05, CAP-08, CAP-09, CAP-10, CAP-11.
+**Traceability:** North Star, PG-01–PG-12 as applicable, particularly PG-03, PG-06, PG-07, PG-08, PG-09; CAP-01–CAP-09 and CAP-11–CAP-13 as applicable, particularly CAP-04, CAP-05, CAP-08, CAP-09, CAP-11, CAP-12.
 
 ## Basis and follow-up
 
-- Owner's product discussions on 2026-12-02: network ideal, technical and business justification, communication-set manipulation, resource-scoped views, distributed recognition and hard/soft onboarding; recorded as proposed target narratives in [PR #189](https://github.com/lehater/napms-2/pull/189).
+- Owner's product discussions on 2026-12-02: network ideal, technical and business justification, communication-set manipulation, resource-scoped views, distributed recognition and hard/soft onboarding; recorded as proposed target narratives in [PR #189](https://github.com/lehater/napms-2/pull/189). The owner-confirmed 2026-12-14 revision supersedes conflicting proposals on normalization, request governance, migration and device configuration responsibility.
 - [Product Vision](vision.md), [Product Goals](goals.md) and [Capability Map](capability-map.md): scope, outcomes and abilities remain the canonical respective artifacts.
 - [Historical user journeys](../research/user-journeys.md): supplementary research only. Do not treat historical identifiers or NAPMS-1 implementation as accepted NAPMS-2 obligations.
 

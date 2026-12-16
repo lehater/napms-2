@@ -10,7 +10,30 @@
 
 **Исторически принятая граница MVP:** локальный React → FastAPI → SQLite, серверная авторизация, авторизованный просмотр и экспорт JSON/CSV со статусом READY/INCOMPLETE и единым моментом оценки. **За границей этого MVP:** production IAM, deployment в production, автоматическая настройка firewall, network reconciliation и операционный мониторинг; включение этих направлений требует отдельного решения.
 
-**Ближайшее направление (2026-12-01):** практически полезный работающий продукт; достаточный backend и HTTP API могут составлять ближайший проверяемый срез без обязательного полноценного frontend. Серверная авторизация, сохранение предметных инвариантов и реальная сквозная проверка обязательны. Это не переоценка исторической поставки и не выбор конкретного нового среза: ближайшие цели и объём определяются после актуализации Capability Map и оценки покрытия.
+**Ближайшее направление (2026-12-01):** практически полезный работающий продукт; достаточный backend и HTTP API могут составлять ближайший проверяемый срез без обязательного полноценного frontend. Серверная авторизация, сохранение предметных инвариантов и реальная сквозная проверка обязательны. Это не переоценка исторической поставки и не выбор конкретного нового среза: ближайшие цели и объём поставки определяются отдельно; приоритеты дальнейшего продуктового проектирования зафиксированы ниже (2026-12-14) и не требуют оценки покрытия реализации.
+
+## Product design priorities — 2026-12-14
+
+**Status:** ACCEPTED — owner decision on the sequence of further product design, not an implementation plan, delivery commitment or release scope. Based on the [accepted Capability Map](capability-map.md), [Product Goals](goals.md) and [operational scenarios](operational-scenarios.md). This decision does not require an AS-IS implementation assessment. Prior delivery history below remains historical; any later implementation planning will be a separate decision.
+
+**Selection rationale:** prioritize independently useful user outcomes, limited dependency on other capabilities, reuse across later scenarios and ability to validate the product result. Favor a coherent bounded slice over complete elaboration of each catalogue or capability in identifier order. Product value and relative effort are qualitative hypotheses, not measured market demand or effort estimates.
+
+| Priority | Design focus | Intended product result |
+|---|---|---|
+| 1 — current | CAP-12 Communication Set Management; CAP-06 Connectivity Data Management as its enabling counterpart | Communication Set Workbench: obtain, normalize, transform, compare and export semantic communication sets without requiring resource, application or process recognition. Supports PG-10, PG-04 and OS-05. |
+| 2 — next direction | CAP-09 Enforcement Applicability, CAP-05 Required Policy Generation, using CAP-06 and CAP-12 | Device-scoped policy and semantic reconciliation with configured coverage; distinguish uncertainty, missing and excess coverage. Supports PG-07 and OS-07. |
+| 3 — subsequent direction | CAP-07 Connectivity Recognition and Enrichment, CAP-08 Connectivity Analysis | Explain purpose, authorization, criticality and consequences; investigate and report on connectivity using relevant catalogue and governance knowledge. Supports PG-09, PG-05 and OS-06. |
+| As needed | CAP-01, CAP-02, CAP-03, CAP-04, CAP-13, CAP-11 | Develop the relevant parts of catalogue, authorization, scoped authority and accountability responsibilities when required by the selected product result. |
+
+**Current design focus:** start with CAP-12 and identify the necessary CAP-06 scope in parallel. Selectively decompose according to the [Capability Map contract](../engineering/contracts/capability-map.md); establish user outcomes, responsibility boundaries, input/output semantics and representative operational scenarios before functional or domain elaboration. Initial examples: optimize one ACL while preserving coverage; combine multiple ACLs by semantic union; derive a communication set from observed traffic without implying authorization. These are starting cases for analysis, not a finalized MVP or exhaustive requirements.
+
+**Initial CAP-12 design decisions:** explicitly saved named normalized snapshots, retrieval and reuse, and independent semantic transformations. Managed version history and automatic intermediate saving are outside the initial scope. Comments, links to input snapshots and transformation history are optional enhancements, not prerequisites; source-evidence context and semantic limitations remain distinct from optional transformation lineage. External-format conversion belongs to CAP-06.10, outside CAP-12. Technical hypotheses and experiments are recorded separately in [research PR #205](https://github.com/lehater/napms-2/pull/205); no dependency or architecture selection is implied.
+
+**CAP-06 design boundaries:** reusable source registration, repeated or one-off acquisition and retention, data-type-specific normalization, and external representation are distinct responsibilities. Enforcement device identity remains with CAP-09.01. Communication sets are only one of the normalized data types; routing and interface evidence support later applicability analysis. The initial Communication Set Workbench needs only the applicable subset of these target capabilities. Automated scheduled collection is not assumed for the initial increment; exact delivery scope remains for subsequent planning.
+
+**Boundaries:** preserve source evidence and provenance; keep configured permits, observed traffic, proposals and authorizations distinct; normalization and set operations must expose unsupported or incomparable semantics. Recognition is not a prerequisite for technical set manipulation. No concrete device configuration patches or execution. Scoped authority and attributable history are cross-cutting constraints where applicable, not optional safety requirements deferred by this priority order.
+
+The next directions are guiding priorities, subject to revision when design analysis reveals a dependency or a stronger product outcome. Do not assign dates, implementation tasks, release scope or delivery estimates from this section. No change to Capability Map hierarchy, accepted system requirements or existing implementation is implied.
 
 ## Этапы и результаты
 

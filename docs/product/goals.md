@@ -2,6 +2,8 @@
 
 **Status:** PROPOSED — candidate goals for owner review; no delivery priority, quantitative target or implementation commitment is approved by this document.
 
+The capability references below are aligned with the owner-confirmed 2026-12-14 target scope. Goals and candidate measures retain their proposed status; alignment does not set delivery priority or quantitative targets.
+
 ## Purpose
 
 Define the desired user and organizational outcomes that guide target-state selection, gap analysis, the Product Roadmap and validation of delivered value.
@@ -55,7 +57,7 @@ Qualitative validation: an authorized analyst can investigate a selected permitt
 
 ### Capability contribution
 
-Core: CAP-03 (Business Connectivity), CAP-08 (Connectivity Analysis), CAP-07 (Domain Recognition and Enrichment). Supporting: CAP-01 and CAP-02 (identities, interaction and deployment knowledge), CAP-04 and CAP-05 (governance and desired policy), CAP-06 (technical evidence and effective configured coverage), CAP-09 and CAP-10 (applicability and policy reconciliation), CAP-11 (accountability and reporting). These are contribution relationships, not a commitment to implement all associated capabilities in one increment. See [OS-06](operational-scenarios.md#os-06--explain-a-communication-and-assess-consequences-of-its-removal).
+Core: CAP-03 (Connectivity Needs and Justification), CAP-08 (Connectivity Analysis), CAP-07 (Connectivity Recognition and Enrichment). Supporting: CAP-01 and CAP-02 (identities, interaction and deployment knowledge), CAP-04 and CAP-05 (governance and desired policy), CAP-06 (technical evidence and effective configured coverage), CAP-09 and CAP-12 (applicability and semantic comparison), CAP-11 and CAP-13 (activity audit and authority). These are contribution relationships, not a commitment to implement all associated capabilities in one increment. See [OS-06](operational-scenarios.md#os-06--explain-a-communication-and-assess-consequences-of-its-removal).
 
 ## PG-10 — Connectivity information manipulation and reuse
 
@@ -67,7 +69,7 @@ Semantics-preserving transformations must retain represented coverage and releva
 
 **Candidate success evidence:** comparable preparation and investigation tasks require less manual effort; suitable set operations preserve expected coverage and provenance, and resulting sets can be reused or exported with explicit limitations.
 
-**Contributing capabilities:** CAP-06, especially CAP-06.02, CAP-06.04, CAP-06.05 and CAP-06.06; CAP-07, CAP-08 and CAP-10 where applicable. PG-09 concerns what users can understand; PG-10 concerns the effectiveness of information manipulation and reuse. See [OS-05](operational-scenarios.md#os-05--work-with-compose-and-enrich-communication-sets-independently-of-purpose).
+**Contributing capabilities:** CAP-06, CAP-12; CAP-07, CAP-08 and CAP-09 where applicable. PG-09 concerns what users can understand; PG-10 concerns the effectiveness of information manipulation and reuse. See [OS-05](operational-scenarios.md#os-05--work-with-compose-and-enrich-communication-sets-independently-of-purpose).
 
 ## PG-11 — Resource-centric connectivity awareness and management
 
@@ -79,7 +81,7 @@ Responsibility, visibility and action authority are independent. The same resour
 
 **Candidate success evidence:** an authorized resource steward can retrieve a coherent view and carry out permitted updates and requests without central manual assistance; representative access-control cases prevent unauthorized reading, changes or approvals.
 
-**Contributing capabilities:** CAP-01, CAP-02, CAP-03, CAP-04, CAP-05, CAP-07, CAP-08 and CAP-10. See [OS-04](operational-scenarios.md#os-04--manage-connectivity-for-resources-in-ones-authorized-scope).
+**Contributing capabilities:** CAP-01, CAP-02, CAP-03, CAP-04, CAP-05, CAP-07, CAP-08, CAP-12 and CAP-13. See [OS-04](operational-scenarios.md#os-04--manage-connectivity-for-resources-in-ones-authorized-scope).
 
 ## PG-12 — Distributed connectivity governance and safe onboarding
 
@@ -89,11 +91,11 @@ When NAPMS-2 starts with an empty domain authorization policy, existing configur
 
 **Candidate success evidence:** increased attributable ownership and purpose coverage, lower central manual effort per reviewed communication, reduced unresolved configured coverage and fewer disruption incidents attributable to onboarding changes. Measure within declared scope, with evidence of uncertainty and without rewarding unsafe bulk approval or closure.
 
-**Contributing capabilities:** CAP-01, CAP-02, CAP-03, CAP-04, CAP-05, CAP-06, CAP-07, CAP-08, CAP-09, CAP-10 and CAP-11 as applicable.
+**Contributing capabilities:** CAP-01–CAP-09 and CAP-11–CAP-13 as applicable.
 
 ### Operational scenarios
 
-PG-12 is elaborated in [OS-01 — Onboard an existing infrastructure](operational-scenarios.md#os-01--onboard-an-existing-infrastructure-with-unknown-connectivity), [OS-02 — Transition from legacy or fallback permissions](operational-scenarios.md#os-02--transition-from-legacy-or-fallback-permissions-to-justified-enforcement) and [OS-03 — Distributed recognition and justification](operational-scenarios.md#os-03--distribute-recognition-and-justification-to-knowledgeable-participants). Both planned hard cutover and gradual soft replacement are candidates; the latter uses CAP-10.05 as proposed in the accompanying Vision and Capability Map revision. Keep transition exceptions distinct from domain authorization. Detailed operational narratives, examples, comparison model, constraints and open questions are maintained in OS-02 rather than duplicated here. No implementation or delivery priority is selected.
+PG-12 is elaborated in [OS-01 — Onboard an existing infrastructure](operational-scenarios.md#os-01--onboard-an-existing-infrastructure-with-unknown-connectivity), [OS-02 — Transition from legacy or fallback permissions](operational-scenarios.md#os-02--transition-from-legacy-or-fallback-permissions-to-justified-enforcement) and [OS-03 — Distributed recognition and justification](operational-scenarios.md#os-03--distribute-recognition-and-justification-to-knowledgeable-participants). Both planned hard cutover and gradual replacement are external operational scenarios. Retain migration source and derived sets with context; authorization changes use approved requests only. OS-02 describes the current scope; independent exception lifecycle and concrete device changes are not current target capabilities. No implementation or delivery priority is selected.
 
 ## Other candidate goals
 
@@ -103,12 +105,12 @@ The following are initial hypotheses derived from the accepted Vision and Capabi
 |---|---|---|---|
 | PG-01 | Improve reliability and currency of resource and application communication knowledge. | Known catalogue gaps, conflicts and stale information decrease in a defined scope. | CAP-01, CAP-02, CAP-07 |
 | PG-02 | Reduce effort and elapsed time to establish justified network access. | Comparable request journeys require less manual effort and time without weakening authorization or justification. | CAP-03, CAP-04, CAP-05 |
-| PG-03 | Ensure justified network access throughout the authorization lifecycle; reduce the risk of retaining access whose basis is unknown, insufficient or no longer valid. | Every granted authorization has a resolved subject, sufficient documented business, infrastructure or other technical justification and an authorized decision. Access requiring review is identifiable; authorized withdrawals are reflected in required policy and configured-policy conformity can be reassessed separately. | CAP-03, CAP-04, CAP-05, CAP-10 |
+| PG-03 | Ensure justified network access throughout the authorization lifecycle; reduce the risk of retaining access whose basis is unknown, insufficient or no longer valid. | Every granted authorization has a resolved subject, sufficient documented business, infrastructure or other technical justification and an authorized decision. Access requiring review is identifiable; loss of relevance is visible for review without automatic revocation; approved withdrawals are reflected in required policy, and configured-policy conformity can be reassessed separately. | CAP-03, CAP-04, CAP-05, CAP-08, CAP-12 |
 | PG-04 | Reduce effort to obtain and process connectivity-relevant technical information. | Comparable evidence intake, normalization and recognition work requires less manual handling while retaining provenance and limitations. | CAP-06, CAP-07 |
 | PG-05 | Reduce effort and time to investigate known network communications and access questions. | Analysts obtain an evidence-qualified explanation more efficiently; no claim of independent reachability determination. | CAP-06, CAP-07, CAP-08 |
-| PG-06 | Reduce the risk of disrupting dependent business or technical services during infrastructure and network policy changes. | Affected dependencies and uncertainties are identified before a change; subsequent outcomes are assessed where evidence permits. | CAP-01, CAP-03, CAP-08, CAP-09, CAP-10 |
-| PG-07 | Reduce confirmed discrepancies between required and configured network policy in managed scope. | Comparable missing or excess semantic permission coverage is reduced; incomparable cases remain distinct. | CAP-05, CAP-06, CAP-09, CAP-10 |
-| PG-08 | Improve transparency and accountability of access management decisions and actions. | Authorized users can retrieve attributable decision, change and justification history within available evidence. | CAP-04, CAP-05, CAP-08, CAP-11 |
+| PG-06 | Reduce the risk of disrupting dependent business or technical services during infrastructure and network policy changes. | Affected dependencies and uncertainties are identified before a change; subsequent outcomes are assessed where evidence permits. | CAP-01, CAP-03, CAP-08, CAP-09, CAP-12 |
+| PG-07 | Reduce confirmed discrepancies between required and configured network policy in managed scope. | Comparable missing or excess semantic permission coverage is reduced; incomparable cases remain distinct. | CAP-05, CAP-06, CAP-09, CAP-12 |
+| PG-08 | Improve transparency and accountability of access management decisions and actions. | Authorized users can retrieve attributable decision, change and justification history within available evidence. | CAP-04, CAP-05, CAP-08, CAP-11, CAP-13 |
 
 PG-03 expresses an existing fundamental authorization invariant: no new domain authorization without sufficient documented justification and an authorized decision; the ideal target is every effective authorization having a continuing valid basis. This is distinct from observed or configured unknown access. Business context is required when applicable, not an artificial prerequisite for every infrastructure or technical need. The exact justification taxonomy and continued-validity evaluation belong to later analysis; duration is a separate dimension.
 
@@ -127,4 +129,4 @@ Do not require detailed goals or metrics for every capability before delivering 
 - Accepted [Product Vision and Capability Map, PR #185](https://github.com/lehater/napms-2/pull/185).
 - [Hierarchical capability identifiers, PR #187](https://github.com/lehater/napms-2/pull/187).
 - [Engineering Profile, PR #183](https://github.com/lehater/napms-2/pull/183).
-- Owner discussion of goal candidates, communication explainability and manipulation, resource-scoped responsibility and authority, justified access, the long-term ideal, and distributed onboarding. The hard/soft transition scenarios are candidate delivery scenarios; the transitional exception scope revision is proposed jointly for review, with detailed authority and operational behavior unresolved. Detailed formulations and measures remain proposals for review, not final owner acceptance.
+- Owner discussion of goal candidates, communication explainability and manipulation, resource-scoped responsibility and authority, justified access, the long-term ideal, and distributed onboarding. The hard/soft transition scenarios remain candidates for operational use. The owner-confirmed 2026-12-14 capability revision supersedes the earlier transitional-exception proposal and defers concrete configuration change and execution. Detailed formulations and measures remain proposals for review, not final owner acceptance.
