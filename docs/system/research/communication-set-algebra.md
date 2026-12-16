@@ -2,7 +2,7 @@
 
 **Status:** RESEARCH / PROPOSED — independent technical investigation, not an architecture decision, specification, capability decomposition, delivery commitment or dependency selection.
 **Date:** 2026-12-14.
-**Project baseline:** [7077698c](https://github.com/lehater/napms-2/commit/7077698cc6a584c06ef8ac88b0397fa0f0e03603), main. External evidence inspected on 2026-12-14 unless otherwise noted.
+**Project baseline:** [7077698c](https://github.com/lehater/napms-2/commit/7077698cc6a584c06ef8ac88b0397fa0f0e03603), main. External evidence inspected on 2026-12-14 unless otherwise noted. Sections 1–10 preserve their original research context; section 11 reconciles the findings with later accepted target models. Relative project links may now point to newer revisions.
 
 ## 1. Scope and findings
 
@@ -317,3 +317,18 @@ Owner clarification (2026-12-15): NAPMS-2 is being designed as a new application
 The target normalized model uses explicit inclusive ranges for applicable numeric port fields (0–65535). Source-native named services, object groups, wildcard tokens and similar syntax are interpreted and resolved by the corresponding normalization adapter. A full-range selection in an interface is presentation convenience, not a domain value. Source-native unrestricted selectors must retain their actual semantics, including narrower ranges when that is what the source defines. Unsupported membership-affecting constraints require explicit normalization failure; no loss of coverage is permitted. The general universe/interpretation compatibility requirement remains, independently of any prototype compatibility.
 
 Immutability of published revisions, exact AccessSubject references and the independence of access decisions remain domain invariants for the new application; they do not imply a migration requirement for the prototype. No change to code or accepted OpenSpec is made by this research.
+
+## 11. Disposition against the accepted target baseline (2026-12-16)
+
+Coordinator reconciliation against [main 69de03c4](https://github.com/lehater/napms-2/commit/69de03c494aa2d6d324aea837a3ad1c538aaa9d1), following #206, #208, #210 and #211. This is a research disposition, not independent review or a new product decision. The [Domain Model](../../domain.md), [Use Cases](../use-cases.md) and [Workbench Requirements](../workbench-requirements.md) govern accepted target semantics; existing OpenSpec obligations remain unchanged.
+
+| Research topic | Disposition |
+|---|---|
+| Exact set algebra, typed universes, joint correlations, empty values | Accepted target semantics: SR-CW-001–008 and SR-CW-023–042. No specific engine or representation selected. |
+| Protocol-specific semantics | Current target requires IPv4, TCP/UDP with applicable inclusive port ranges 0–65535 and unambiguous protocol-only selectors; IPv6 deferred, ICMP type/code and other conditions candidates. Unsupported membership-affecting constraints must not be dropped. See SR-01 and SR09-01. |
+| Address/traffic factorization and InteractionRevision | Conceptual separation and immutable nonempty Traffic Set for a published revision adopted in #208. No Cartesian expansion of independent projections; no physical factorization mandated. Section 10.6 supersedes prototype migration and compatibility suggestions. |
+| Attribute overlays, precedence, annotation IDs and per-region lineage | Research candidates only; not required by the accepted independent Workbench. Material set context and evidence limitations remain required (SR-CW-007); arbitrary attribute processing and conflict-resolution engines are excluded from the current target. |
+| Canonicalization, disjointness and minimization | Requested equivalent disjoint representation is required (SR-CW-034); no globally minimal rectangle count, mandatory canonical internal form or mandatory semantic fingerprint follows. Lazy fingerprinting remains a research candidate with exact equality fallback. |
+| Algorithms, libraries and experimental matrix | Preserve as candidates for a later bounded technical investigation using accepted target requirements and practical operating profiles. No benchmarks, dependency selection or implementation plan are claimed. |
+
+The original source research and its limitations are preserved. No new external verification or runtime experiment was performed for this reconciliation. Independent review and owner acceptance of the research record remain pending.
