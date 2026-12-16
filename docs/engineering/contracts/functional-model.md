@@ -1,6 +1,6 @@
 # Functional Model — contract v0.2
 
-Status: PROPOSED REVISION — v0.1 was integrated in [PR #193](https://github.com/lehater/napms-2/pull/193) and used as the accepted contract in [PR #194](https://github.com/lehater/napms-2/pull/194). The v0.2 changes become effective after owner acceptance and integration.
+Status: ACCEPTED — owner-confirmed on 2026-12-16 for the next-slice method trial; effective upon integration of [PR #212](https://github.com/lehater/napms-2/pull/212). v0.1 was integrated in [PR #193](https://github.com/lehater/napms-2/pull/193) and used as the accepted contract in [PR #194](https://github.com/lehater/napms-2/pull/194).
 
 ## Responsibility
 

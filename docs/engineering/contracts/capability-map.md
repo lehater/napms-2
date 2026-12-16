@@ -1,6 +1,6 @@
 # Product Capability Map — contract v0.4
 
-Status: PROPOSED REVISION — v0.3 was owner-confirmed 2026-12-14 and integrated in [PR #203](https://github.com/lehater/napms-2/pull/203). The v0.4 clarification becomes effective after owner acceptance and integration.
+Status: ACCEPTED — owner-confirmed on 2026-12-16 for the next-slice method trial; effective upon integration of [PR #212](https://github.com/lehater/napms-2/pull/212). v0.3 was owner-confirmed 2026-12-14 and integrated in [PR #203](https://github.com/lehater/napms-2/pull/203).
 
 ## Responsibility
 
