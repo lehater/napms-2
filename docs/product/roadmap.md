@@ -1,6 +1,6 @@
 # NAPMS 2.0 — Product Roadmap
 
-**Назначение:** последовательность проверяемых продуктовых результатов, независимая от постоянной [Capability Map](capability-map.md) и технического [SDLC Roadmap](../engineering/sdlc-improvement-roadmap.md). **Актуализировано:** 2026-11-14. **Сроки и даты релизов:** не назначены.
+**Назначение:** последовательность проверяемых продуктовых результатов, независимая от постоянной [Capability Map](capability-map.md) и технического [SDLC Roadmap](../engineering/sdlc-improvement-roadmap.md). **Актуализировано:** 2026-12-16. **Сроки и даты релизов:** не назначены.
 
 ## Product Vision
 
@@ -20,12 +20,14 @@
 
 | Priority | Design focus | Intended product result |
 |---|---|---|
-| 1 — current | CAP-12 Communication Set Management; CAP-06 Connectivity Data Management as its enabling counterpart | Communication Set Workbench: obtain, normalize, transform, compare and export semantic communication sets without requiring resource, application or process recognition. Supports PG-10, PG-04 and OS-05. |
+| 1 — bounded target modeling completed | CAP-12 Communication Set Management; CAP-06 Connectivity Data Management as its enabling counterpart | Communication Set Workbench: obtain, normalize, transform, compare and export semantic communication sets without requiring resource, application or process recognition. Supports PG-10, PG-04 and OS-05. |
 | 2 — next direction | CAP-09 Enforcement Applicability, CAP-05 Required Policy Generation, using CAP-06 and CAP-12 | Device-scoped policy and semantic reconciliation with configured coverage; distinguish uncertainty, missing and excess coverage. Supports PG-07 and OS-07. |
 | 3 — subsequent direction | CAP-07 Connectivity Recognition and Enrichment, CAP-08 Connectivity Analysis | Explain purpose, authorization, criticality and consequences; investigate and report on connectivity using relevant catalogue and governance knowledge. Supports PG-09, PG-05 and OS-06. |
 | As needed | CAP-01, CAP-02, CAP-03, CAP-04, CAP-13, CAP-11 | Develop the relevant parts of catalogue, authorization, scoped authority and accountability responsibilities when required by the selected product result. |
 
-**Current design focus:** start with CAP-12 and identify the necessary CAP-06 scope in parallel. Selectively decompose according to the [Capability Map contract](../engineering/contracts/capability-map.md); establish user outcomes, responsibility boundaries, input/output semantics and representative operational scenarios before functional or domain elaboration. Initial examples: optimize one ACL while preserving coverage; combine multiple ACLs by semantic union; derive a communication set from observed traffic without implying authorization. These are starting cases for analysis, not a finalized MVP or exhaustive requirements.
+**Current design state (2026-12-16):** the independent Communication Set Workbench has an accepted bounded target [Functional Model](../system/functional-model.md), [Domain Model](../domain.md), [Use Case Model](../system/use-cases.md) and [System Requirements](../system/workbench-requirements.md), integrated through PRs [#207](https://github.com/lehater/napms-2/pull/207), [#208](https://github.com/lehater/napms-2/pull/208), [#210](https://github.com/lehater/napms-2/pull/210) and [#211](https://github.com/lehater/napms-2/pull/211). This establishes a target modeling baseline, not implementation acceptance or delivery scope.
+
+**Agreed continuation:** the next bounded modeling outcome is the Domain-assisted Workbench, including reconciliation of Roadmap/Goals alignment and W10, early actor-goal identification, and selective reconciliation of the relevant System Context as recorded in [PR #212](https://github.com/lehater/napms-2/pull/212) and the [SDLC method trial](../engineering/sdlc-improvement-roadmap.md). This is a focused modeling continuation, not a replacement of the accepted general design priorities above, a new capability decision or implementation planning. Resolve remaining concrete format/support, authority/audit and operating-profile decisions at the relevant consumer; see [System Requirements](../system/workbench-requirements.md).
 
 **Initial CAP-12 design decisions:** explicitly saved named normalized snapshots, retrieval and reuse, and independent semantic transformations. Managed version history and automatic intermediate saving are outside the initial scope. Comments, links to input snapshots and transformation history are optional enhancements, not prerequisites; source-evidence context and semantic limitations remain distinct from optional transformation lineage. External-format conversion belongs to CAP-06.10, outside CAP-12. Technical hypotheses and experiments are recorded separately in [research PR #205](https://github.com/lehater/napms-2/pull/205); no dependency or architecture selection is implied.
 
@@ -42,14 +44,16 @@ The next directions are guiding priorities, subject to revision when design anal
 | Этап | Проверяемый продуктовый результат | Capabilities (legacy) | Статус / подтверждения |
 |---|---|---|---|
 | **R0 · Локальное ядро** | AccessRequest → PENDING → ALLOWED/DENIED → один canonical PolicyRule → scoped JSON/CSV | C12, C14–C16, C18 | Реализовано в [PR #5](https://github.com/lehater/napms-2/pull/5), затем расширено [PR #55](https://github.com/lehater/napms-2/pull/55). Исторический локальный срез |
-| **R1 · Реальный сквозной MVP** | Созданные пользователем Resource/Endpoint, Profile/Component/Interaction/Deployment, BusinessProcess/Need → выбор участников → Request → Decision → Rule → выбранный и текущий policy export | C01–C02, C05–C10, C12–C16, C18 | Реализация объединена в main ([#44](https://github.com/lehater/napms-2/pull/44), [#51](https://github.com/lehater/napms-2/pull/51), [#55](https://github.com/lehater/napms-2/pull/55), [#65](https://github.com/lehater/napms-2/pull/65), [#67](https://github.com/lehater/napms-2/pull/67)). Владелец принял результат [в PR #55](https://github.com/lehater/napms-2/pull/55#issuecomment-6864315294); остаётся формально связать/закрыть Issues #36/#37 и проверить Project #6 |
-| **После MVP · Неблокирующие улучшения** | Адресные UX/семантические правки по подтверждённой ценности | C07 и связанные функции | [#72](https://github.com/lehater/napms-2/issues/72) / [Draft PR #73](https://github.com/lehater/napms-2/pull/73) — source/destination port ranges; [#71](https://github.com/lehater/napms-2/issues/71) — retry Request Detail. Ни одна не считается автоматическим блокером R1 |
+| **R1 · Реальный сквозной MVP** | Созданные пользователем Resource/Endpoint, Profile/Component/Interaction/Deployment, BusinessProcess/Need → выбор участников → Request → Decision → Rule → выбранный и текущий policy export | C01–C02, C05–C10, C12–C16, C18 | Реализация объединена в main ([#44](https://github.com/lehater/napms-2/pull/44), [#51](https://github.com/lehater/napms-2/pull/51), [#55](https://github.com/lehater/napms-2/pull/55), [#65](https://github.com/lehater/napms-2/pull/65), [#67](https://github.com/lehater/napms-2/pull/67)). Владелец принял результат [в PR #55](https://github.com/lehater/napms-2/pull/55#issuecomment-6864315294); Issues [#36](https://github.com/lehater/napms-2/issues/36) и [#37](https://github.com/lehater/napms-2/issues/37) закрыты как completed; текущее состояние связей Project #6 проверяется отдельно |
+| **После MVP · Неблокирующие улучшения** | Адресные UX/семантические правки по подтверждённой ценности | C07 и связанные функции | Исторические PR [#73](https://github.com/lehater/napms-2/pull/73)/[#78](https://github.com/lehater/napms-2/pull/78) интегрированы через [#79](https://github.com/lehater/napms-2/pull/79); остаточная приёмка — [#75](https://github.com/lehater/napms-2/issues/75). Историческая Issue #72 удалена (API 410); [#71](https://github.com/lehater/napms-2/issues/71) — retry Request Detail. Ни одна не считается автоматическим блокером R1 |
 | **D · Product Discovery** | Проверка ценности, пользователей, сценариев и границ для ещё не принятых возможностей | C03, C04, C11, C17, C19–C25, C35–C38 | Кандидаты без сроков, Epics и обязательств реализации. Вход — [User Journeys](../research/user-journeys.md) J03/J05/J06/J08 |
 | **O · Вне текущего плана** | Потенциальная цепочка target policy → provider configuration → сравнение → изменение → независимая проверка | C26–C34 | Не создавать обязательств до отдельного Product Discovery и решения владельца |
 
 **R1 включает ранее предлагавшийся R2 (просмотр/экспорт и завершающая приёмка)**: это один проверяемый результат, а не два искусственных релиза. Доставка и формальное закрытие Issues — разные аспекты. Завершённые PR не дают права объявлять продукт production-ready.
 
-## Один пилотный Epic для Project #6
+## Исторический пилотный Epic для Project #6
+
+План пилота сохранён для трассируемости; [Issue #74](https://github.com/lehater/napms-2/issues/74) закрыта как completed. Issues #64/#37/#36 также закрыты как completed. Действия в таблице ниже — исторические намерения, а не текущие поручения; текущие нативные связи и поля Project здесь не проверялись.
 
 **Рабочее название:** `Epic: REAL business-to-policy journey`.
 
@@ -70,9 +74,9 @@ The next directions are guiding priorities, subject to revision when design anal
 - [Project #6](https://github.com/users/lehater/projects/6) — **единый обзор**; репозиторий хранит продуктовую модель, Issues — изменяемые планы работ, PR — свидетельство доставки.
 - Capability ≠ Epic: одна capability может развиваться несколькими срезами; один Epic объединяет конкретный ограниченный результат.
 - Использовать уже существующие `Status`, Parent/Sub-issues, `Sub-issues progress`, `Linked pull requests`; **не** создавать собственную систему отслеживания.
-- Если не хватает классификации, рассмотреть **одно** поле `Workstream` (Product/SDLC) после проверки labels/native issue types; не смешивать с `Epic/Task/Bug`.
+- Политика [.ai/workflow.yaml](../../.ai/workflow.yaml) уже определяет `Workstream`; проверять живые поля и значения Project перед операциями, не смешивать с `Epic/Task/Bug`.
 - Не задавать выдуманные даты/Story Points. Без дат Roadmap лучше показывать табличным представлением, не фиктивной timeline.
-- Прежде чем масштабировать структуру, провести **один пилот** по [Issue #74](https://github.com/lehater/napms-2/issues/74) и проверить GitHub workflows, особенно автоматическое закрытие.
+- Исторический пилот [Issue #74](https://github.com/lehater/napms-2/issues/74) завершён; не повторять его автоматически. Для дальнейших операций применять актуальную workflow policy и проверять живые данные GitHub.
 
 ## Источники
 

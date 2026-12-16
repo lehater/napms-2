@@ -1,6 +1,6 @@
 # NAPMS-2 — System Requirements: Communication Set Workbench
 
-**Status:** ACCEPTED TARGET — independent ACCEPT at a9e7cd89, targeted correction verification at 3abfa7b1, and final owner acceptance. Integration remains subject to required repository checks. Not a delivery commitment, implementation inventory, architecture or amendment of accepted OpenSpec obligations.
+**Status:** ACCEPTED TARGET — independent ACCEPT at a9e7cd89, targeted correction verification at 3abfa7b1, and final owner acceptance. Integrated through [PR #211](https://github.com/lehater/napms-2/pull/211) at [f977286d](https://github.com/lehater/napms-2/commit/f977286d07df9372a9cdb8cc564608606dec07a5). Not a delivery commitment, implementation inventory, architecture or amendment of accepted OpenSpec obligations.
 
 **Source baseline:** [9d2fed64](https://github.com/lehater/napms-2/commit/9d2fed641a1e3620a0cd3a53aea266dfeb6c63a4). Functional, domain and use case foundations are integrated through [PR #207](https://github.com/lehater/napms-2/pull/207), [PR #208](https://github.com/lehater/napms-2/pull/208) and [PR #210](https://github.com/lehater/napms-2/pull/210); [PR #209](https://github.com/lehater/napms-2/pull/209) is research evidence. The [PR #210 independent ACCEPT](https://github.com/lehater/napms-2/pull/210#issuecomment-7739995371) and [targeted correction verification](https://github.com/lehater/napms-2/pull/210#issuecomment-7740685659) establish conceptual sufficiency for this bounded analysis.
 
@@ -551,15 +551,15 @@ The following decisions remain explicitly open, rather than implied by accepted 
 - Operating profile: representative datasets, overlap/output expansion, workload, capacity, time, retention/availability conditions, concurrency and recovery assumptions. SR-CW-106/107/118 and quantitative verification remain parameterized; no numeric acceptance target is established. Resolve before a corresponding delivery or empirical validation claim.
 - Product alignment and W10: reconcile the Roadmap and Goals, then elaborate the domain-assisted scope separately; no expansion of independent Workbench requirements or AS-IS assessment.
 
-The corrected catalog is suitable for independent review of bounded target requirements. It is not yet a complete delivery-ready quantitative specification. Do not infer MVP scope, implementation choices or empirical performance from this review.
+The corrected catalog was found sufficient by the bounded target requirements review (see SR-10). It is not yet a complete delivery-ready quantitative specification. Do not infer MVP scope, implementation choices or empirical performance from this review.
 
-### Verification limitations and next action
+### Historical pre-review checkpoint and verification limitations
 
-The original review read-back confirmed 120 unique IDs and populated basis/criteria. The corrected catalog adds SR-CW-121 without renumbering existing requirements. Verify the final commit, requirement identities, traceability and changed-file boundary before opening the Draft PR. Local git diff --check and OpenSpec CLI checks were not executed; applicable repository checks remain required before integration. Independent review and final owner acceptance remain pending; no merge or implementation acceptance is authorized.
+The original review read-back confirmed 120 unique IDs and populated basis/criteria. The corrected catalog adds SR-CW-121 without renumbering existing requirements. At this historical checkpoint the final commit, requirement identities, traceability and changed-file boundary were to be verified before opening the Draft PR. Local git diff --check and OpenSpec CLI checks had not been executed. Subsequent independent review, owner acceptance and integration evidence are recorded in SR-10; no implementation acceptance follows.
 
 ## SR-10 — Independent review disposition
 
-Independent [ACCEPT review](https://github.com/lehater/napms-2/pull/211#issuecomment-7747138064) at `a9e7cd89491cb494a88b27246797e587ea3de90a`: P0/P1/P3 zero, five nonblocking P2 findings. Owner approved targeted corrections. Final owner acceptance and conditional merge authorization received; required repository checks remain pending.
+Independent [ACCEPT review](https://github.com/lehater/napms-2/pull/211#issuecomment-7747138064) at `a9e7cd89491cb494a88b27246797e587ea3de90a`: P0/P1/P3 zero, five nonblocking P2 findings. Owner approved targeted corrections. Final owner acceptance and conditional merge authorization were received. Subsequent [Verify run #49686378692](https://github.com/lehater/napms-2/actions/runs/49686378692) passed on final PR HEAD `5a1d3c2999d55eff4887c5a3d0786a39093ae25a`: changes, validate (including OpenSpec), semantic-contract and ci-required succeeded; application/web skipped for docs-only. PR #211 was squash-merged as `f977286d07df9372a9cdb8cc564608606dec07a5`.
 
 | Finding | Correction |
 |---|---|
@@ -569,4 +569,4 @@ Independent [ACCEPT review](https://github.com/lehater/napms-2/pull/211#issuecom
 | IR211-04 | SR-CW-053: independent retrieval outcomes and dependent-operation distinction. |
 | IR211-05 | SR-CW-083: joint end-to-end format support witness before concrete scenario acceptance. |
 
-No new requirement identities, format selection or implementation obligations beyond the agreed refinements. Independent ACCEPT applies to the reviewed HEAD; subsequent corrections require targeted coordinator verification.
+No new requirement identities, format selection or implementation obligations beyond the agreed refinements. Independent ACCEPT applies to the reviewed HEAD; targeted coordinator verification of the corrections was recorded at `3abfa7b1` before final integration. For any further material change, apply the current engineering review rules.
