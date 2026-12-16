@@ -62,7 +62,7 @@ Owner-confirmed deferral: drafts have no modeled time-to-live, automatic expiry 
 
 At this depth, no exact matching algorithm, association data structure, conflict-resolution algorithm, draft lifecycle, sharing model, new capability or new actor role is selected. Recognition remains distinct from authorization and mathematical membership. The Workbench remains usable for independent set operations without domain recognition.
 
-## Workbench composition and future domain-assisted operations
+## Workbench composition and domain-assisted operations
 
 Owner clarification: the Workbench supports iterative, user-directed assembly of communication sets from fragments of multiple sources, not a prescribed linear workflow. Users can compare sets, reuse common or differing coverage, filter, combine, manually add or exclude coverage, and save selected intermediate or final results. The intended product also supports domain-assisted mass processing of otherwise anonymous address-based communication data.
 
