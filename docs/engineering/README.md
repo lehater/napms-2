@@ -48,6 +48,7 @@ Describe the target product at shallow depth first; deepen only where the select
 - [Product Capability Map](contracts/capability-map.md)
 - [System Context](contracts/system-context.md)
 - [Functional Model](contracts/functional-model.md)
+- [Domain Model](contracts/domain-model.md)
 
 Other artifact types are identified, not fully specified by separate engineering contracts. Use existing project artifacts in their natural locations. Keep actual state separate from normative target intent. Existing root AGENTS.md, GitHub workflow and OpenSpec remain authoritative; no new gates, skills, hooks, status machine, or Harness dependency are introduced. A new task needs only the applicable contract, inputs and bounded outcome.
 
