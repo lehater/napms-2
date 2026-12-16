@@ -26,14 +26,14 @@ The catalog identifies logical roles, not concrete integrations, IAM roles or a 
 | EA-02 Communication Profile Steward | Maintain reusable application/service communication descriptions | Profiles, roles, directed interactions, revisions, attributable recognition/enrichment contributions and review responses | Existing descriptions, associated placements, reviewable knowledge and access questions, gaps, unresolved ownership/conflicts and review status | CAP-02, CAP-07; OS-01, OS-03, OS-05 |
 | EA-03 Business or Technical Need Owner | Establish and review communication purpose and necessity, including applicable business process context | Business process and dependency context where applicable, needs, justification, criticality, relevance and attributable review responses | Related communications, reviewable knowledge and access questions, unresolved gaps/conflicts, access state, dependencies and impact findings | CAP-03, CAP-07, CAP-08; OS-03, OS-06, OS-07 |
 | EA-04 Access Requester | Initiate justified access lifecycle requests | Establish/change/withdrawal requests, supporting justification | Request state, decisions and known realization status | CAP-04, CAP-05; OS-04, OS-07 |
-| EA-05 Authorized Decision Maker | Make distinct decisions within applicable granted authority | Access decisions, authorized knowledge enrichment dispositions, technical change decisions  | Requests, reviewable enrichment proposals, contributions, unresolved conflicts/ownership, grounds, evidence, applicable policy, discrepancies and decision history | CAP-04, CAP-05, CAP-07, CAP-10; OS-02, OS-03, OS-07 |
+| EA-05 Authorized Decision Maker | Make distinct decisions within applicable granted authority | Access decisions, authorized knowledge enrichment dispositions, technical change decisions | Requests, reviewable enrichment proposals, contributions, unresolved conflicts/ownership, grounds, evidence, applicable policy, discrepancies and decision history | CAP-04, CAP-05, CAP-07, CAP-10; OS-02, OS-03, OS-07 |
 | EA-06 Network Policy Operator | Investigate policy coverage, compose and export semantic sets and assess independent evidence | Configuration or other evidence, manually described or imported communication fragments, selected sets and composition/transformation/export criteria, operation requests and results | Reusable sets and neutral or supported platform-specific exports, required policy, applicable enforcement targets/directions, discrepancies, semantic differences and reassessment results | CAP-06, CAP-09, CAP-10; OS-01, OS-02, OS-05, OS-07 |
 | EA-07 Network or Security Analyst | Investigate, create, compose, interpret and reuse connectivity information | Analysis criteria, manually described or imported communication fragments, selected sets and composition/transformation/export criteria, evidence, enrichment proposals | Reusable sets and neutral or supported platform-specific exports, comparisons, explanations, dependency and historical findings, uncertainty and reports | CAP-06–CAP-08, CAP-11; OS-05, OS-06 |
 | EA-08 Authority or Source Administrator | Maintain applicable domain authority or trusted sources | Authority assignments, source descriptions and review input | Authority and source information, quality issues and relevant audit history | CAP-04, CAP-06, CAP-11; OS-01, OS-04 |
 | ES-01 Domain Knowledge Provider | Supply connectivity-relevant external domain assertions | Resource, application, address, placement, affiliation and responsibility information | Acquisition requests where supported | CAP-01–CAP-03, CAP-06.01; OS-01 |
 | ES-02 Configuration Evidence Provider | Supply source-qualified configuration evidence | Configurations, provenance, scope, acquisition context and available time/coverage information | Acquisition requests where supported | CAP-06.01–CAP-06.04, CAP-10; OS-01, OS-07 |
 | ES-03 Traffic Evidence Provider | Supply observations of network communications | Observations, source, observation period and coverage limitations | Acquisition requests where supported | CAP-06, CAP-08; OS-01, OS-02 |
-| ES-04 Network Enforcement System | Enforce actual technical policy and provide evidence through supported evidence-provider roles | Configuration evidence through ES-02 when supported | Evidence acquisition requests through ES-02 where supported | CAP-09 and CAP-06 evidence; OS-02, OS-07 |
+| ES-04 Network Enforcement System (indirect unless also ES-02) | Enforce actual technical policy; act as an original evidence source, not automatically a direct NAPMS-2 participant | No direct exchange assumed; evidence may arrive through ES-02 | No direct exchange assumed; acquisition requests go to ES-02 where supported | CAP-09 and CAP-06 evidence; OS-02, OS-07 |
 | ES-05 External Change Executor | Execute technical changes outside NAPMS-2 under separate external authorization | Independent evidence of external changes where supplied | Semantic set/policy exports or differences where separately requested and authorized | Vision deferred-change boundary; OS-02, OS-07 |
 | ES-06 External Domain Client | Consume or contribute through the same authorized domain abilities as users | Domain operation requests, data or decisions within authority | Domain knowledge, policy, sets, analysis, status, reports and operation results within authority | Vision external-use principle; CAP-01–CAP-11 as applicable |
 | ES-07 External Test Evidence Provider | Supply results of independently performed external connectivity checks | Test results, context, scope, provenance and limitations | Requests for existing results where supported; no active test orchestration commitment | Vision connectivity analysis scope; CAP-06, CAP-08; OS-06 |
@@ -42,7 +42,7 @@ Knowledge enrichment dispositions and access decisions are distinct; review ques
 
 ## Context Diagram
 
-The diagram groups human roles for readability. Arrows label the main information exchanged, not execution order or protocol. The catalog is the detailed reference; acquisition requests to evidence providers are omitted in the overview.
+The diagram groups human roles for readability. ES-04 is an enforcement subject and may be the original source of evidence, but is not assumed to be a direct participant when evidence is obtained through ES-02. Arrows label the main information exchanged, not execution order or protocol. The catalog is the detailed reference; acquisition requests to evidence providers are omitted in the overview.
 
 ```mermaid
 flowchart TB
@@ -52,7 +52,6 @@ flowchart TB
     C["ES-02 · Configuration evidence provider"]
     T["ES-03 · Traffic evidence provider"]
     V["ES-07 · External test evidence provider"]
-    E["ES-04 · Network enforcement system"]
     X["ES-05 · External change executor"]
     D["ES-06 · External domain client"]
     H <-->|"Knowledge, decisions, requests, results"| N
@@ -60,14 +59,13 @@ flowchart TB
     C -->|"Configuration evidence"| N
     T -->|"Traffic observations"| N
     V -->|"External test results"| N
-    E -->|"Evidence via ES-02 when supported"| N
     N -->|"Semantic exports for separate external use"| X
     N <-->|"Authorized domain operations and results"| D
 ```
 
 ## Constraints and Open Questions
 
-- Preserve the distinct meanings of declared needs, requests, authorized access, required policy, configured permissions, observed communications, external test results . Technical equivalence does not imply semantic equivalence. Migration/transitional materials are source or derived sets without separate authorization status.
+- Preserve the distinct meanings of declared needs, requests, authorized access, required policy, configured permissions, observed communications, external test results. Technical equivalence does not imply semantic equivalence. Migration/transitional materials are source or derived sets without separate authorization status.
 - Responsibility, data visibility, authority to act, authority to authorize access, technical change decisions and external execution authority are distinct. Actor roles are not access grants. Exact authority allocation and separation of duties remain open.
 - Configuration and observations are evidence limited by source, scope, time and coverage. External execution claims do not confirm policy conformity; reassessment uses fresh independent evidence. Neither conformity nor observations establish end-to-end reachability.
 - Current target device interaction is read-only evidence acquisition and semantic reassessment. Concrete configuration patch preparation and direct/delegated execution are deferred, not selected target abilities. External catalogues are optional for basic use. The single non-conflicting address-space assumption in Vision applies.
