@@ -1,6 +1,6 @@
 # NAPMS-2 — Use Case Model: Communication Set Workbench
 
-**Status:** ACCEPTED TARGET — the 15 detailed use cases, actor grouping and upstream reconciliation allocation are owner-confirmed and integrated through [PR #210](https://github.com/lehater/napms-2/pull/210) after independent ACCEPT and coordinator verification of UC210-01/02. The bounded model was sufficient for System Requirements Modeling, completed and integrated in [PR #211](https://github.com/lehater/napms-2/pull/211). The Domain-assisted Workbench continuation adds the proposed actor goals UC-16–18 below; these are not yet detailed or owner-accepted use cases. Not a delivery commitment, architecture or amendment of accepted OpenSpec obligations.
+**Status:** ACCEPTED TARGET — UC-01–15, actor grouping and upstream reconciliation remain owner-confirmed and integrated through [PR #210](https://github.com/lehater/napms-2/pull/210); the bounded model supported System Requirements Modeling integrated through [PR #211](https://github.com/lehater/napms-2/pull/211). UC-16/17 are detailed target use cases proposed in this change from the owner-confirmed Domain-assisted Workbench direction; UC-18 remains a proposed actor goal at actor-goal depth. This model is not a delivery commitment, architecture or amendment of accepted OpenSpec obligations.
 
 **Source baseline:** [c6948e8d](https://github.com/lehater/napms-2/commit/c6948e8d5e31d08cfa341e4647c94457fcf17319), including accepted [PR #207](https://github.com/lehater/napms-2/pull/207) and [PR #208](https://github.com/lehater/napms-2/pull/208).
 
@@ -44,9 +44,9 @@ A person may play several roles. Existing System Context actors remain unchanged
 
 Lifecycle goal groupings and identities UC-01–15 are confirmed at this modeling depth. Operand selection and direct normalized input are reusable interaction paths, not mandatory acquisition or persistence steps. No mandatory end-to-end sequence is implied.
 
-## Candidate actor goals — Domain-assisted Workbench (PROPOSED)
+## Actor–goal catalog — Domain-assisted Workbench
 
-The following goals are identified early for the owner-confirmed integrated product direction. They extend the existing Use Case Model at actor-goal depth only; they do not amend the accepted detailed UC-01–15, allocate new functions, establish new domain entities or select an implementation. Their detailed scenarios and cross-model allocation will be refined selectively after the goal set is confirmed.
+UC-16–17 retain the actor-goal outcomes identified for the owner-confirmed integrated product direction and are elaborated in the detailed scenarios below. UC-18 remains a proposed actor goal only. The detailed models do not amend UC-01–15, create a new capability or select an implementation.
 
 | ID | Candidate goal | Principal actor / context | Desired observable outcome | Basis |
 |---|---|---|---|---|
@@ -54,13 +54,13 @@ The following goals are identified early for the owner-confirmed integrated prod
 | UC-17 | Select Communication Coverage by Domain Context | Workbench User (EA-06/EA-07) | Obtain an explicitly selected communication subset based on available domain associations, while retaining visibility of unmatched or ambiguous coverage and without silently changing mathematical membership. | PG-10, OS-05, CAP-07 with CAP-06/12 operations. |
 | UC-18 | Contribute Domain Knowledge | Relevant Resource/Deployment Steward (EA-01), Communication Profile Steward (EA-02), or Authorized Decision Maker (EA-05), according to the subject and authority | Supply or correct connectivity-relevant domain information, or submit it for the applicable authorized review/incorporation, so that later recognition and Workbench use can benefit from it. | PG-10, OS-03/05, CAP-01/02/07; applicable catalogue authority. |
 
-These are distinct outcomes: inspect what is known; select coverage using that knowledge; contribute or correct knowledge. UC-16 does not imply UC-17, and neither implies UC-18. UC-18 does not imply that an inferred or user-supplied association becomes an authoritative catalogue fact without the applicable authority. Exact actor participation, contribution paths and disposition rules remain for detailed modeling; do not introduce a universal approval workflow merely to complete this catalog.
+These are distinct outcomes: inspect and interpret what is known (UC-16); obtain an explicitly selected coverage subset using that knowledge (UC-17); contribute or correct catalogue knowledge through applicable authority (UC-18). UC-16 does not imply UC-17, and neither implies UC-18. A working-artifact association is not an authoritative catalogue fact. UC-18 does not imply that an inferred or user-supplied association becomes an authoritative catalogue fact without applicable authority. Do not introduce a universal approval workflow.
 
 Owner-confirmed working-artifact decision: associations maintained as part of a Workbench working artifact are stored within that artifact and are copied with it. They are not maintained in a separate global user-association store. This is a persistence/ownership boundary for the working artifact, not a decision that local associations are authoritative catalogue facts or that recognition results change catalogue state.
 
 Owner-confirmed deferral: drafts have no modeled time-to-live, automatic expiry or automatic cleanup at this stage. Their lifecycle and any later manual cleanup (which may consider reference counts) are deferred; no retention policy, reference-count mechanism or cleanup workflow is introduced by this slice.
 
-At this depth, no exact matching algorithm, association data structure, conflict-resolution algorithm, draft lifecycle, sharing model, new capability or new actor role is selected. Recognition remains distinct from authorization and mathematical membership. The Workbench remains usable for independent set operations without domain recognition.
+UC-16/17 define the semantic behavior of recognition, partitioning and user-selected associations without selecting a concrete matching algorithm, association schema, conflict-resolution engine, draft lifecycle, sharing model or implementation. Recognition remains distinct from authorization and mathematical membership. The Workbench remains usable for independent set operations without domain recognition.
 
 ## Workbench composition and domain-assisted operations
 
@@ -70,7 +70,7 @@ Composition of owner-confirmed use cases: UC-06 derives coverage from one or mor
 
 Integrated scenario direction: take selected normalized sets, inspect full/partial/multiple/conflicting/unresolved associations with resources, application profiles, deployments and directed interactions using CAP-07 and CAP-01/02 knowledge; select an explicitly defined domain-relevant subset; contribute or correct missing knowledge through applicable authorized channels; then continue normal Workbench operations, saving or exporting when desired. Comparison with required/configured policy (CAP-05/06 and relevant CAP-08/09 context) is optional only where a separately justified actor goal requires it. This scenario is now the accepted product-design direction (Product Roadmap), while UC-16–18 remain proposed actor goals pending detailed modeling and acceptance. It does not create a new CAP-12 responsibility.
 
-Recognition and analysis findings are distinct from membership semantics. Domain-based selection must not silently include unrecognized portions or discard ambiguity; exact selection criteria and handling of partial or conflicting associations require later analysis. Recognition alone does not authorize communications, change coverage, or create authoritative catalogue facts. No generic annotation engine, persistent enriched-set entity, mandatory region-level lineage, or cross-capability architecture is selected here. The current slice remains usable without any domain recognition.
+Recognition and analysis findings are distinct from membership semantics. Domain-based selection must not silently include unrecognized portions or discard ambiguity. Recognition alone does not authorize communications, change coverage, or create authoritative catalogue facts. UC-16 requires scoped region-level provenance for domain-assisted partitions, but not a generic annotation engine, separately managed enriched-set entity, full transformation-history catalogue or cross-capability architecture. The current slice remains usable without domain recognition.
 
 ## Workbench product priority — owner-confirmed need and direction
 
@@ -398,12 +398,12 @@ The two PR #208 follow-up checks (local ACL identity/context and mathematical vs
 ### Research goal disposition
 
 - Current scope: R01–R09, R11–R20, R27–R28 have corresponding modeled goals/guarantees. R08 descriptions and R09 curation are reconciled in the companion models; this is goal coverage, not exhaustive requirement coverage.
-- R21: minimum recovery through saved checkpoints and explicit loss boundaries is covered by UC-08–10; exact recovery of unsaved state is deferred. R23: material evidence/context and limitations covered by UC-03/04/06–11/14; full derivation history and region-level attribution are not mandated. These are deliberately bounded, not full research-goal implementations.
-- R10/R22: persistent criteria and reusable procedures remain owner-confirmed deferrals. R24–R26: prioritized subsequent integrated scope; no generic annotation or recognition function added to CAP-12. Preserve the accepted research report as historical gap-analysis evidence; this review updates its downstream disposition rather than rewriting the research.
+- R21: minimum recovery through saved checkpoints and explicit loss boundaries is covered by UC-08–10; exact recovery of unsaved state is deferred. R23: material evidence/context and limitations are covered by UC-03/04/06–11/14; UC-16 adds region-level source attribution only for domain-assisted partitioning. Full transformation history remains deferred.
+- R10/R22: persistent criteria and reusable procedures remain owner-confirmed deferrals. R24–R26: domain recognition and selection are now elaborated through UC-16/17 and F-06/F-32; this does not add a generic annotation capability to CAP-12. Preserve the accepted research report as historical gap-analysis evidence; this update changes its downstream disposition, not the research itself.
 
 ### Catalog and cross-cutting integrity
 
-The 15 goal descriptions have unique IDs, one primary actor role each, distinguishable outcomes and explicit validity/exception boundaries. Retrieval of a known or metadata-identified object (UC-03/09), corpus discovery by criteria (UC-13), characterization of selected data (UC-14), reference curation (UC-15), direct input (UC-12), semantic derivation (UC-06) and conversion (UC-11) remain separate outcomes. No additional goal is demonstrated by the current checks. UC-01/10/15 retain lifecycle scenario families at the selected depth. Their extensions do not imply mandatory sequential CRUD actions.
+The 17 detailed goals UC-01–17 have unique IDs, one primary actor role each, distinguishable outcomes and explicit validity/exception boundaries; UC-18 remains a proposed distinct goal. Retrieval of a known or metadata-identified object (UC-03/09), corpus discovery by criteria (UC-13), characterization of selected data (UC-14), reference curation (UC-15), direct input (UC-12), semantic derivation (UC-06), domain association inspection (UC-16) and domain-context selection (UC-17) remain separate outcomes. UC-01/10/15 retain lifecycle scenario families at the selected depth; their extensions do not imply mandatory sequential CRUD actions.
 
 Apply action-specific authority and applicable F-15 accountability across the entire catalog, including acquisition, search, preview, counts, profiling, operations, save, description editing, collection membership and export. A reference, result, collection or actor role confers no authority by itself; never disclose restricted content or metadata through derived findings or unavailable-reference diagnostics. Exact grants, audit event scope and retention remain requirements work. The accepted access-requests, access-decisions and policy-export obligations remain separate; no working-set operation establishes authorized access or bypasses them. Existing runtime/channel obligations are unaffected.
 
@@ -423,9 +423,64 @@ Collection references identify retained entities/objects, including local object
 
 These allocations are incorporated as accepted target refinements in the canonical Functional Model and Domain Model through PR #210. UC traceability references F-52–54 and Collection. Product Roadmap/Goals alignment for the integrated Workbench remains a separate product task.
 
+## Detailed use cases — domain-assisted recognition and selection
+
+The following elaborates the owner-confirmed integrated Workbench direction. UC-16 and UC-17 are separate actor outcomes. They reuse the accepted Communication Set semantics and existing domain knowledge; they do not add a capability, change catalogue facts, authorize traffic or require a linear end-to-end workflow.
+
+### UC-16 — Inspect Domain Associations
+
+- **Goal / primary actor:** Workbench User (EA-06/EA-07) understands which accessible domain subjects may describe selected communication coverage and can inspect or correct the associations retained with the working artifact.
+- **Preconditions:** The actor can access a valid normalized Communication Set or selected ACL rule(s), and the domain knowledge needed for the requested inspection is available within the actor's authority. The selected coverage has a determinate semantic universe. **Trigger:** the actor wants to explain otherwise anonymous communication coverage using known resources, deployments, application profiles, roles or directed interactions.
+- **Success guarantee:** The selected coverage is represented as an exact partition into pairwise-disjoint Communication Regions across the full joint communication space. Their union equals the selected input coverage. Source/destination and traffic correlations remain intact. Each region retains its relation to the originating rule(s), all applicable catalogue candidates and their complete source attribute bundles. The actor can accept, replace, add or remove candidate associations; the chosen associations remain part of the working artifact and travel with a copy of it. Recommendations remain distinguishable from user choices and authoritative catalogue facts.
+- **Minimal guarantee:** Inspection and partitioning do not mutate the input artifact's source rules or catalogue records, widen or narrow coverage, fabricate a domain fact, or imply authorization. Unsupported or indeterminate semantics are exposed as such; they are not treated as an empty set or a negative match. Unmatched and ambiguous coverage remains visible.
+- **Main success scenario:**
+  1. The actor selects one or more rules or another bounded portion of a working Communication Set; processing the entire artifact is not required.
+  2. The system obtains the domain records accessible for this operation, including applicable resource/endpoint address realizations, deployments, application profiles, roles and directed interaction/traffic descriptions.
+  3. The system identifies candidate matches against all applicable communication dimensions, including source and destination address coverage and protocol-specific traffic parameters. A match is a relation between coverage and a catalogue record, not proof that the record is the real-world participant.
+  4. The system uses the candidate match coverage as partition boundaries and decomposes the selected input jointly across the full communication space. It does not partition source addresses, destination addresses and traffic independently and then cross-multiply their projections.
+  5. The system returns pairwise-disjoint regions whose union is exactly the selected input. For each region it retains the originating rule references, all applicable candidate catalogue references and the candidate's complete available attribute bundle.
+  6. The system recommends the most specific applicable candidate bundle(s). Specificity is evaluated by coverage containment in the common semantic universe: a candidate whose applicable communication coverage is a strict subset of another candidate's coverage is more specific. Equal or incomparable candidates at the highest applicable specificity remain co-ranked; the system does not invent a winner.
+  7. The actor reviews the recommendations and may accept them, choose another candidate, select multiple candidates, remove a recommendation or leave the region unassociated. Each selected candidate contributes its complete source attribute bundle. The actor cannot combine individual fields from different source records into a synthetic bundle. Multiple selected sources remain separate associations.
+  8. The system retains the actor's selected associations in the working artifact. It does not write or promote catalogue knowledge. The actor can continue working with the resulting partitioned value or stop inspection.
+- **Extensions and alternatives:**
+  - No candidate matches a region: present it as unmatched relative to currently accessible domain knowledge; do not imply that the real-world subject is unknown.
+  - One candidate matches: recommend its complete attribute bundle; the actor may still reject or replace it.
+  - Several candidates match: show all applicable candidates and their provenance. A more specific candidate outranks a broader one under the rule above; equal or incomparable candidates remain alternatives. The actor may select one, several as separate associations, or none.
+  - A selected source bundle contains missing or optional fields: present the bundle as stored; do not fill gaps from another source. Catalogue completion or correction belongs to UC-18.
+  - The actor changes a previous association: replace or remove the working-artifact association without changing the source record or other artifacts.
+  - The actor processes several rules: the result remains attributable to each selected input; no implicit union of unrelated rules is required.
+  - A candidate only partially overlaps an input rule: partition at the exact multidimensional boundary so the matched and unmatched portions can be inspected separately.
+  - The semantic universe, protocol interpretation or a required dimension is incompatible or indeterminate: do not claim a complete exact partition or successful recognition; expose the affected limitation/failure.
+- **Constraints:** The partition is over joint Communication Set membership, not independent marginal address/traffic projections. Every region is disjoint from every other region in the full multidimensional universe, and all regions together preserve the selected coverage. No globally minimum region count or particular representation/algorithm is required. Candidate matches and recommendations are non-authoritative. The default recommendation uses specificity, not confidence scoring or a universal priority table. Whole source bundles may be selected singly or multiply, but fields from different sources are not merged. Working-artifact associations are not a global association store, catalogue mutation, authorization, confirmed identity or a change to Communication Set membership. No separate enriched-set entity, general annotation engine, full transformation history or automatic catalogue approval is introduced.
+- **Traceability:** PG-10; OS-03/05; CAP-01/02/07.01 and CAP-12.02; F-01, F-06 and F-32; UC-05/06/12; R24–R26 and W10. UC-18/F-34/F-35 govern contribution and authorized incorporation of missing or corrected catalogue knowledge.
+
+### UC-17 — Select Communication Coverage by Domain Context
+
+- **Goal / primary actor:** Workbench User obtains an explicitly selected Communication Set subset based on domain associations retained in a working artifact.
+- **Preconditions:** The actor can access a valid working Communication Set and its domain-assisted partition/associations, or can invoke UC-16 to produce them. Applicable domain context and action authority are available. **Trigger:** the actor needs the communications associated with selected resources, deployments, profiles, interactions or other available domain subjects.
+- **Success guarantee:** The system provides a valid independently reusable Communication Set whose membership is exactly the union of the regions selected by the actor. The selection criteria, selected associations and relevant unmatched/ambiguous portions remain understandable. Inputs and catalogue records are unchanged.
+- **Minimal guarantee:** No region is silently included or excluded because it is unmatched, ambiguous or merely recommended. The system does not infer a unique subject from a non-unique association, mutate the input or imply that selected coverage is authorized or actually reachable.
+- **Main success scenario:**
+  1. The actor selects a working artifact containing domain associations and identifies the domain context of interest.
+  2. The actor specifies which associated subjects or complete source bundles should determine the selection.
+  3. The system identifies the partition regions whose retained associations satisfy that selection and exposes regions with multiple, conflicting, unmatched or unresolved associations.
+  4. The actor explicitly decides how those regions participate; the system does not silently resolve ambiguity or treat a recommendation as an accepted association.
+  5. The system derives the exact union of the selected regions using the existing Communication Set operations and provides the resulting valid Communication Set as an independently reusable working value.
+  6. The actor may continue with ordinary Workbench operations, save the result through UC-08 or export it through UC-11 where applicable.
+- **Extensions and alternatives:**
+  - The actor selects one domain subject: include only regions associated with that subject under the selected association criteria.
+  - The actor selects several subjects or source bundles: include regions satisfying the explicitly stated selection relation; overlapping associations do not duplicate mathematical coverage.
+  - A region has several selected or competing associations: expose the alternatives and require explicit selection semantics where they affect membership.
+  - A region is unmatched or has no selected association: keep it visible as unselected coverage; the actor may explicitly include it through a separate coverage selection, but it is not included by implication.
+  - The actor changes the selection criteria: derive a new independent result; previous inputs and results remain available.
+  - No region satisfies the selection: return a valid empty Communication Set, distinct from unavailable or failed evaluation.
+  - Associations are missing, inaccessible or semantically incompatible: expose the limitation; do not substitute a different source or claim a complete domain-based selection.
+- **Constraints:** UC-17 is domain-context selection, not a second set algebra. Reuse UC-06/F-32 for exact derivation and preservation of the selected regions. A domain association is a working interpretation, not a catalogue fact, authorization, reachability result or proof of ownership. Unmatched and ambiguous coverage remains visible until the actor makes an explicit choice. Saving and export remain separate outcomes (UC-08/11); selection does not mutate or overwrite the source artifact.
+- **Traceability:** PG-10; OS-05; CAP-07.01 and CAP-12.02; F-06 and F-32; UC-06/08/11/16; R24–R26 and W10.
+
 ## Modeling continuation
 
-1. Individual actor goals and their detailed use cases — owner-confirmed; integrated catalog verification recorded below.
+1. UC-01–15 detailed use cases — owner-confirmed; UC-16/17 domain-assisted recognition and selection are elaborated in the current bounded modeling change; UC-18 remains proposed.
 2. Sources, acquisition and retrieval — owner-confirmed.
 3. Normalization, source object selection and direct normalized input admission (UC-04/12) — owner-confirmed.
 4. Discovery and exploration (UC-13/14), including task-relative fitness — owner-confirmed.
@@ -434,6 +489,7 @@ These allocations are incorporated as accepted target refinements in the canonic
 7. Named set lifecycle and working-value availability (UC-08–10, R20/R21/R23) — owner-confirmed; automatic recovery of unsaved values after unexpected interruption is not a mandatory guarantee.
 8. External representation (UC-11, R27/W8) — owner-confirmed.
 9. Conceptual sufficiency review of S1–S6, W1–W10 and R01–R28 recorded above; owner-confirmed functional/domain refinements incorporated; independent review ACCEPT, with UC210-01/02 resolved by targeted coordinator verification.
-10. PR #210 integrated; the bounded [System Requirements](workbench-requirements.md) were subsequently accepted and integrated through PR #211. Follow the [current Product Roadmap](../product/roadmap.md) for continuation.
+10. PR #210 integrated; the bounded [System Requirements](workbench-requirements.md) were subsequently accepted and integrated through PR #211.
+11. Domain-assisted recognition and selection (UC-16/17) — detailed target modeling proposed in this change; UC-18 contribution/disposition remains the next distinct modeling outcome. Follow the [current Product Roadmap](../product/roadmap.md) for continuation.
 
-Apply the [follow-up domain review](https://github.com/lehater/napms-2/pull/208#issuecomment-7727822696) and [review addendum](https://github.com/lehater/napms-2/pull/208#issuecomment-7728054981): validate local ACL selection/context and mathematical compatibility versus contextual comparability in S1/S2. Defer attachment/applicability, required-versus-configured policy reconciliation and expanded region-level attribution to their consumers. Preserve explicit normalization outcomes, direct-input validity, independent retention and applicable accountability. Change accepted upstream models only on demonstrated need.
+Apply the [follow-up domain review](https://github.com/lehater/napms-2/pull/208#issuecomment-7727822696) and [review addendum](https://github.com/lehater/napms-2/pull/208#issuecomment-7728054981): validate local ACL selection/context and mathematical compatibility versus contextual comparability in S1/S2. Defer attachment/applicability and required-versus-configured policy reconciliation to their consumers. UC-16/17 now define scoped region-level provenance for domain-assisted partitioning only. Preserve explicit normalization outcomes, direct-input validity, independent retention and applicable accountability. Change accepted upstream models only on demonstrated need.
