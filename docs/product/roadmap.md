@@ -12,6 +12,16 @@
 
 **Ближайшее направление (2026-12-01):** практически полезный работающий продукт; достаточный backend и HTTP API могут составлять ближайший проверяемый срез без обязательного полноценного frontend. Серверная авторизация, сохранение предметных инвариантов и реальная сквозная проверка обязательны. Это не переоценка исторической поставки и не выбор конкретного нового среза: ближайшие цели и объём поставки определяются отдельно; приоритеты дальнейшего продуктового проектирования актуализированы ниже (2026-12-16) и не требуют оценки покрытия реализации.
 
+## Proposed delivery — first Workbench pilot
+
+**Status: PROPOSED for review.** This delivery selection does not reconcile the historical status labels below; see [PR #222](https://github.com/lehater/napms-2/pull/222). Its target basis is the independent Workbench baseline and the owner-accepted comparison semantics in [PR #221](https://github.com/lehater/napms-2/pull/221). It does not change those semantics or existing OpenSpec obligations.
+
+1. **Technical checkpoint:** compare two directly supplied normalized Communication Sets, inspect exact A-only / both / B-only coverage and source membership, save the comparison, and retrieve it through the authorized API.
+2. **First pilot:** complete that same path in one REAL Workbench view, with a reproducible browser journey and an owner walkthrough using synthetic data.
+3. **Subsequent outcome, not a pilot dependency:** select one operationally useful input format and extend comparison to eligible catalogue data. Selection of the format and detailed delivery scope remain separate.
+
+See the [Workbench design](../architecture/workbench-comparison.md) and [comparison view](../ux/workbench-comparison.md). No dates, production deployment, firewall actions or complete target-model coverage are implied.
+
 ## Product design priorities — aligned 2026-12-16
 
 **Status:** ACCEPTED product-design direction. The 2026-12-14 independent-first sequencing was superseded for the next modeling outcome by the owner-confirmed integrated Workbench priority (see [Use Cases — product priority](../system/use-cases.md#workbench-product-priority--owner-confirmed-need-and-direction) and [PR #212 handoff](https://github.com/lehater/napms-2/pull/212#issuecomment-7756596906)). This is not a release, implementation or architecture commitment.
