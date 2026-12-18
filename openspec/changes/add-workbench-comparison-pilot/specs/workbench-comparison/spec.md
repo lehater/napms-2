@@ -91,6 +91,10 @@ Only the authenticated submitting operator, under existing applicable server aut
 
 Named-save outcomes and insufficient-authority rejections SHALL leave attributable evidence according to the existing accountability policy.
 
+#### Scenario: Retain evidence for named saves and authority denials
+- **WHEN** a named save succeeds or a protected operation is rejected for insufficient authority
+- **THEN** the system records the attributable outcome without granting the caller access to protected evidence
+
 ### Requirement: Fail safely when mandatory save evidence cannot be established
 
 The system SHALL prevent a protected effect if mandatory evidence is known to be unavailable. If an unexpected failure leaves a protected effect without mandatory evidence, it SHALL report a distinguishable accountability-incomplete outcome and support authorized reconciliation.
