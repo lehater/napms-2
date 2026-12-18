@@ -363,3 +363,25 @@ Each stripe family fixes one coordinate at `2i` and spans the other over `[0,2k�
 Proceed with an exact incremental box overlay, bucketed by typed protocol, behind the pure comparison boundary, using the Python standard library. The evidence does not justify adding a solver, decision diagram or integer-set library for this increment. For an explicit protocol-only selector, account for the full valid parameter domain where applicable, without fabricating ports in input/source evidence or in protocols without meaningful ports. Unsupported membership constraints fail admission rather than being dropped. Exercise admission, A/B reversal, same-side contributors, empty versus failure, and guards in the production test suite; the spike is not a substitute.
 
 Use deterministic work and intermediate/output limits checked before large allocations or returning partial results. The implementation must remeasure in the actual runtime with serialization and establish pilot defaults before handoff; report **incomplete exact evaluation** when the budget is exceeded. Escalate only if the agreed pilot fixture cannot complete within a practical envelope, or if operational evidence later justifies a different representation. No broad performance promise or library bake-off follows from this experiment.
+
+## 13. Follow-up: common atoms versus incremental overlay (2026-12-18)
+
+**Status: measured exploratory comparison for the same pilot.** Based on [PR #225 at `bf099c0`](https://github.com/lehater/napms-2/pull/225/commits/bf099c02afd48e184426c8cfce034b7c1c57dd89). The owner's alternative is not address-only: form atomic intervals jointly from A/B on every typed axis using low and high+1 boundaries. Expand only combinations inside each original fragment, then group equal tuples by protocol and axis atom IDs. Combine all contributing references for equal keys; distinct materialized keys are disjoint. Never form combinations between unrelated original fragments. Tested by-role address cuts and a common source/destination address cut bank; source and destination port cuts remained separate and typed by protocol in both variants.
+
+Each engine ran in the same isolated Python 3.12.16 environment. All three matched the independent per-point membership oracle for 256 random fixtures in both input orders (512 checks per engine); the successful benchmark outputs were checked the same way. Times are medians of three compare-only runs, except the last row, which is a single witness. These times exclude SQLite, API, input conversion, and rendering. Values in cells are **result regions / milliseconds**; Abort returns no sectors. The same 20,000-region experimental budget applied, not a product configuration.
+
+| Synthetic input | Incremental overlay | Atoms by role | Atoms with shared IP cuts |
+| --- | ---: | ---: | ---: |
+| 128 diagonal points | 128 / 14.34 | 128 / 0.57 | 128 / 0.64 |
+| 64 overlapping boxes | 534 / 43.29 | 725 / 1.82 | 2,900 / 7.18 |
+| 24 × 24 stripes | 1,728 / 54.56 | 1,728 / 3.20 | 1,728 / 3.29 |
+| 96 × 96 stripes | Abort / 2,536 | Abort / 8.67 | Abort / 8.41 |
+| Unrelated cross-role cuts, 65 fragments | 65 / 3.75 | 65 / 0.23 | 192 / 0.57 |
+| Unrelated same-axis cuts, 65 fragments | 65 / 3.60 | 192 / 0.49 | 192 / 0.58 |
+| Disjoint three-axis cuts, 17 fragments | 17 / 0.30 | Abort / 8.01 | Abort / 7.00 |
+
+For the last witness, A has one source coordinate and spans 0–31 on each of the other three axes; B has 16 fragments with distinct sources outside A and singleton coordinates `2i` on those three axes. No B fragment overlaps A. Their global cuts nevertheless split A into 32³ cells before grouping. In the cross-role witness, A spans source 0–127 at destination 500; B supplies 64 isolated sources at 1000+i and destinations 2i. Only the shared IP cut bank splits A's source axis. In the same-axis witness, A fixes source 0 and spans destination 0–127, and the same B inputs introduce destination cuts even when roles are separate. Port coordinates are fixed in the latter two witnesses.
+
+**Interpretation:** global atomization avoids the repeated pairwise intersection scans and is materially faster on these successful fixtures. It can also fragment coverage on boundaries from unrelated rules; by-role cuts remove cross-role splits, not unrelated same-axis splits. Truly dense A/B membership, as with stripes, can exceed the output budget in either method. There is no general ranking from these synthetic profiles, no measured benefit from SQLite equality joins or repeated comparisons, and no reason to introduce two production engines.
+
+**Pilot disposition:** keep incremental overlay as the small-input, one-off comparison default because it succeeds on the 17-fragment disjoint witness rather than rejecting a compact result. Retain common atoms as a verified alternative if actual pilot profiles show scan cost dominates, or when repeated comparisons/reuse justify examining a shared representation. If revisiting atomization, first bound expansion and test scoped rather than global cuts. No acceptance or dependency change follows from this experiment.
