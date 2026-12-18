@@ -4,7 +4,7 @@
 
 - Keep A and B visible with their labels and assertion context. Use the supported normalized-input mechanism; no pretend import or catalogue controls.
 - Show a result summary and one table with views for **Only A**, **Both**, and **Only B**. Label counts as regions, not rules or traffic volumes. Keep addresses, protocol and applicable ports legible; distinguish non-applicable fields from unrestricted values. In row details show attributable A/B fragments and their available context without relying on color.
-- Differentiate no result yet, computing, a valid empty group, unsupported or invalid input, and evaluation failure. An inaccessible result must not reveal hidden data. Show actionable errors; preserve entered inputs when safe.
+- Differentiate no result yet, computing, a valid empty group, unsupported or invalid input, and evaluation failure. An inaccessible result must not reveal hidden data. Show actionable errors; preserve entered inputs when safe. If switching inputs would discard an unsaved comparison, offer save, cancel or explicit discard. Clearly distinguish unsaved from saved.
 - Offer explicit **Save result**, and a way to open a saved result by its stable reference. Show the saved result and its construction-time membership, not a fresh comparison. No catalogue edit, device action or automatic saving.
 
 ## Acceptance

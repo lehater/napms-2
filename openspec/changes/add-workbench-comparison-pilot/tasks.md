@@ -3,7 +3,7 @@
 ## 1. Technical checkpoint
 
 - [ ] 1.1 Implement typed admission and exact comparison; verify the spec examples, operand reversal and a dense synthetic case.
-- [ ] 1.2 Implement authorized compare, explicit save and retrieval through the existing local runtime; test atomic retention, protected access and distinction between empty and failure.
+- [ ] 1.2 Implement authorized compare, explicit save and retrieval through the existing local runtime; test atomic retention, separate result/source visibility, attributable save and authority-rejection evidence, stale save verification, and the distinction between empty and failure.
 - [ ] 1.3 Verify the API journey and review exactness and source membership before advancing to UI integration.
 
 ## 2. First pilot

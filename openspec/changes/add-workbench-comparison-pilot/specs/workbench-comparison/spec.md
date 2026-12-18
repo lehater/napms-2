@@ -21,7 +21,7 @@ The system SHALL admit each normalized operand as a complete, interpretable comm
 
 ### Requirement: Compare exact joint coverage with source membership
 
-The system SHALL compute disjoint regions with homogeneous applicable source membership for comparable operands and distinguish A-only, both and B-only coverage. It SHALL retain interpretable source references for the result, preserve joint address and protocol-parameter constraints, and report inability to establish or complete exact comparison as non-success.
+The system SHALL compute disjoint regions with homogeneous applicable source membership for comparable operands and distinguish A-only, both and B-only coverage. It SHALL retain all applicable source-qualified fragment references for the result, preserve joint address and protocol-parameter constraints, and report inability to establish or complete exact comparison as non-success.
 
 #### Scenario: Partial overlap and exact membership
 - **GIVEN** synthetic operands with protocol TCP, source port 50000, and destination 198.51.100.10
@@ -37,17 +37,43 @@ The system SHALL compute disjoint regions with homogeneous applicable source mem
 
 ### Requirement: Save and reopen an authorized comparison
 
-The system SHALL save an exact comparison explicitly as a named result and retrieve its captured interpretation and attributable membership only under applicable server-side authority. An uncertain save SHALL be resolvable without assuming success or creating another result by retrying. Saving SHALL NOT alter either input, infer authorization, or substitute a fresh comparison on retrieval.
+The system SHALL save an exact comparison explicitly as a named result and retrieve its captured interpretation and attributable membership only under applicable server-side authority. Saving SHALL NOT alter either input, infer authorization, or substitute a fresh comparison on retrieval.
 
 #### Scenario: Reopen a direct-input result
 - **WHEN** an authorized caller explicitly saves and later reopens a comparison of directly submitted inputs
 - **THEN** the saved result has a stable identity, name and creation time and remains interpretable without separate saved input records
 - **AND** an unauthorized caller receives no protected result or source information
 
+### Requirement: Preserve inspected result on save
+
+The system SHALL save only the inspected result or fail explicitly if it cannot verify equivalence. An uncertain save SHALL be resolvable without assuming success or creating another result by retrying.
+
+#### Scenario: Do not substitute a different result on save
+- **WHEN** save-time verification cannot establish that the comparison geometry and membership are the same as the result the caller inspected
+- **THEN** the system reports that the save did not succeed and persists no substitute
+
+#### Scenario: Resolve an uncertain save
+
+- **WHEN** a caller loses the response to an explicit save and checks the same authorized request identity
+- **THEN** the system distinguishes an already saved result from an uncompleted request without creating a duplicate
+
+### Requirement: Enforce source visibility and accountability
+
+Result access SHALL NOT grant access to protected source data or identifying references. Named-save outcomes and insufficient-authority rejections SHALL leave attributable evidence according to the existing accountability policy.
+
+#### Scenario: Result access does not expose protected inputs
+- **WHEN** the caller is allowed to see the saved result but lacks authority for a protected original operand or identifying reference
+- **THEN** source inspection does not disclose that operand, protected reference or identifying diagnostic
+- **AND** named-save outcomes and insufficient-authority rejections leave attributable evidence without widening caller-visible access
+
 ### Requirement: Provide a REAL comparison journey
 
-The REAL interface SHALL allow an authorized user to compare two normalized operands, distinguish exclusive and common regions from an error, inspect source membership, and save and reopen the result using the running backend.
+The REAL interface SHALL allow an authorized user to compare two normalized operands, distinguish exclusive and common regions from an error, inspect source membership, and save and reopen the result using the running backend. Before a supported action would discard an unsaved comparison, the view SHALL offer save, cancellation or explicit discard.
 
 #### Scenario: Inspect and retain a difference
 - **WHEN** the user compares the partially overlapping operands and inspects the B-only region
 - **THEN** the interface shows the B1 membership and allows the result to be saved and reopened through the real application
+
+#### Scenario: Avoid unintended loss of an unsaved result
+- **WHEN** the user replaces input in a way that would discard a valid unsaved comparison
+- **THEN** the view offers saving, cancellation or explicit discard before losing that result
