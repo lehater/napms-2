@@ -414,3 +414,29 @@ Each engine used a 20,000-region experimental guard; work counters differ by eng
 Run `python3 docs/system/research/experiments/workbench-sectorization-spike.py` from the repository root. The [single research script](experiments/workbench-sectorization-spike.py) uses only the standard library, independently enumerates the small oracle, and exercises the measured comparisons. Assert geometry and contributor membership, not timer values. It is not imported by the application, installed as tooling or added to CI.
 
 **Deferred representation decision:** keep one normalized interval per applicable field in the first pilot. Do not enumerate individual addresses or ports. Compact rule factors or reusable groups are future options if measured input expansion prevents a representative workflow. Excessive *output* materialization is a separate problem; grouping inputs does not by itself solve it.
+
+## 15. Follow-up options: interactive comparison and retained computation at scale (2026-12-18)
+
+**Status: research candidates, not an implementation decision.** The current pilot uses an exact, bounded complete result with explicit save and reopen. Keep the approved D5 screen and its view-only filters unchanged. These options require evidence from use and an agreed operating envelope before they can become a separate delivery increment.
+
+### Separate the three workloads
+
+| Workload | Candidate behavior | Invariant |
+| --- | --- | --- |
+| Interactive preview | Traverse in stable sector-key order, stop when the page is full, and allow continuation. Avoid an exact total if it would force a complete traversal. | Bind the cursor to immutable operand revisions, algorithm version, scope and ordering; never expose an incomplete traversal as an empty result. |
+| Filtered view | Prune traversal only where the predicate cannot match. A membership filter such as only B must still account for A. | View filtering returns whole canonical sectors. Comparing within an explicitly selected scope is a distinct operation and may form different boundaries. |
+| Full export | Run an explicit background traversal, stream batches into a file and finalize it only on successful completion. CSV is a candidate for interchange; Parquet for large results intended for later analytic reads. | A complete flat export must emit all requested sectors and preserve contributor evidence. A failed or partial file is not a successful export. |
+
+A point filter on destination port 81 should show the whole existing 81–82 sector; a comparison restricted to port 81 may emit only port 81. Even a fragment that fails a downstream filter can influence an earlier axis boundary. Dropping every input fragment that fails the full predicate before partitioning is therefore not a generally valid shortcut for a view of canonical sectors.
+
+### Temporary result on disk
+
+Evaluate an append-by-complete-work-unit result rather than holding all sectors in memory. Persist immutable operand references, algorithm/schema version, scope and coverage of completed work units. One candidate is SQLite: write the sector rows, contributor references and completion checkpoint in the same transaction. A resumed run can skip verified completed units, and a preview can reuse what has already been computed. Mark uncomputed, computed-empty, computed-with-results and failed distinctly. Partition or identify work units so their sector keys remain stable across preview, resume and export; do not assume that one screen page is a work unit.
+
+Keep an operator-owned temporary result with an inactivity policy instead of deleting it when a browser tab closes. Protect active jobs from cleanup. For a complete result, explicit save can promote the same retained data to a durable artifact without recomputing or copying its rows, provided its identity, evidence and save receipt are committed consistently. If work is incomplete, either finish the declared scope or offer a separately named, explicitly scoped result; never promote partial data as the full comparison. Do not retain a separate copy for each presentation filter.
+
+SQLite is a first experiment, not a decision for millions of rows. If writes, storage or analytic scans dominate, compare indexed SQLite with bounded immutable Parquet parts plus a small metadata manifest. DuckDB's [Parquet reader](https://duckdb.org/docs/stable/data/parquet/overview#partial-reading) demonstrates filter and projection pushdown for stored data; neither Parquet nor DuckDB removes the cost of generating a large exact result.
+
+### Evidence needed before choosing
+
+Measure time to the first page, time to the first filtered page, and full export duration and size on the same sparse and overlapping inputs. Also record peak memory, sectors, contributor references, and a resume run with an interruption between work units. Compare paged and exported results to a bounded complete run for identical keys, membership and contributor evidence. Do not raise the current limits, introduce a dependency, or commit to a throughput target based on this note alone.
