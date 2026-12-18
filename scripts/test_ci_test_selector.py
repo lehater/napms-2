@@ -1,6 +1,8 @@
 """Contracts for the read-only CI impact selector, with no third-party dependencies."""
 
 import json
+import shutil
+import sys
 import subprocess
 import tempfile
 import unittest
@@ -8,7 +10,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from ci_required import evaluate
-from ci_test_selector import Change, MAP, classify_changes, docs_path, parse_diff, select, verify_doc_renames
+from ci_test_selector import Change, MAP, classify_changes, docs_path, parse_diff, select, verify_doc_renames, verify_harness_edits
 
 
 class ImpactSelectorTests(unittest.TestCase):
@@ -56,6 +58,22 @@ class ImpactSelectorTests(unittest.TestCase):
                          "openspec/changes/foo/.openspec.yaml", status="A")
         self.assertEqual(plan["mode"], "SELECTED")
         self.assertEqual(self.selected(plan), {"checks:validate", "checks:semantic"})
+
+    def test_harness_policy_uses_existing_aggregate_contract(self):
+        plan = self.plan(".ai/workflow.yaml", ".agents/skills/execute-task/SKILL.md")
+        self.assertEqual(plan["mode"], "SELECTED")
+        self.assertEqual(plan["contracts"], ["harness-policy"])
+        self.assertEqual(self.selected(plan), {"checks:validate", "checks:semantic"})
+        env = {
+            "EVENT": "pull_request", "IS_DRAFT": "false", "CHANGES": "success",
+            "DOCS_ONLY": "true", "PLAN_MODE": plan["mode"],
+            "CANDIDATE_SHA": "test-merge", "GITHUB_SHA": "test-merge",
+            "APPLICATION": "skipped", "WEB": "skipped",
+            "VALIDATE": "success", "SEMANTIC": "success",
+        }
+        self.assertEqual(evaluate(env), (True, []))
+        for override in ({"IS_DRAFT": "true"}, {"VALIDATE": "failure"}, {"SEMANTIC": "failure"}):
+            self.assertFalse(evaluate({**env, **override})[0])
 
     def test_pr_188_cumulative_docs_diff(self):
         changes = parse_diff(
@@ -227,6 +245,121 @@ class SharedClassificationTests(unittest.TestCase):
         web = self.scope("web/src/BusinessProcesses.tsx")
         self.assertEqual((web.docs_only, web.fallback, web.web, web.local_profile),
                          (False, False, True, "web"))
+
+    def test_existing_harness_policy_only_skips_product_ci(self):
+        scope = self.scope(".ai/workflow.yaml", ".agents/skills/decompose/SKILL.md", "docs/guide.md")
+        self.assertTrue(scope.docs_only)
+        self.assertFalse(scope.fallback)
+        self.assertEqual(scope.local_profile, "docs")
+        for path in (".ai/workflow.yaml", ".agents/skills/execute-task/SKILL.md"):
+            for status in ("A", "D", "T"):
+                with self.subTest(path=path, status=status):
+                    self.assertFalse(self.scope(path, status=status).docs_only)
+                    self.assertTrue(self.scope(path, status=status).fallback)
+                    self.assertEqual(self.scope(path, status=status).local_profile, "full")
+        for path in (".ai/task.schema.json", ".agents/skills/new/SKILL.md", "scripts/validate-task"):
+            self.assertTrue(self.scope(path).fallback)
+        for path in ("src/napms/http.py", "web/src/App.tsx"):
+            self.assertFalse(self.scope(".ai/workflow.yaml", path).docs_only)
+            self.assertEqual(self.scope(".ai/workflow.yaml", path).local_profile, "full")
+
+    def test_harness_regular_text_verification(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            def git(*args):
+                return subprocess.check_output(["git", *args], cwd=root).decode().strip()
+            git("init", "-q")
+            git("config", "user.name", "CI test")
+            git("config", "user.email", "ci@example.invalid")
+            path = root / ".ai/workflow.yaml"
+            path.parent.mkdir()
+            path.write_text("version: old\n", encoding="utf-8")
+            git("add", ".")
+            git("commit", "-qm", "base")
+            base = git("rev-parse", "HEAD")
+            path.write_text("version: new\n", encoding="utf-8")
+            git("add", ".")
+            git("commit", "-qm", "text")
+            change = (Change("M", (".ai/workflow.yaml",)),)
+            with patch("ci_test_selector.ROOT", root):
+                verify_harness_edits(change, base, "HEAD")
+                git("update-index", "--chmod=+x", ".ai/workflow.yaml")
+                git("commit", "-qm", "mode")
+                with self.assertRaises(ValueError):
+                    verify_harness_edits(change, base, "HEAD")
+                git("update-index", "--chmod=-x", ".ai/workflow.yaml")
+                path.write_bytes(b"not text\0")
+                git("add", ".")
+                git("commit", "-qm", "binary")
+                with self.assertRaises(ValueError):
+                    verify_harness_edits(change, base, "HEAD")
+
+    def test_harness_cli_and_local_git_diff(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            scripts = root / "scripts"
+            scripts.mkdir()
+            for name in ("ci_test_selector.py", "check-fast.py"):
+                shutil.copyfile(Path(__file__).with_name(name), scripts / name)
+            (root / ".gitignore").write_text("__pycache__/\n", encoding="utf-8")
+            (root / "ci").mkdir()
+            shutil.copyfile(MAP, root / "ci/test-impact-map.json")
+
+            def git(*args):
+                return subprocess.check_output(["git", *args], cwd=root).decode().strip()
+
+            def local_profile():
+                result = subprocess.check_output(
+                    [sys.executable, str(scripts / "check-fast.py"), "--dry-run"], cwd=root, text=True,
+                )
+                return result.split("PROFILE=", 1)[1].split()[0]
+
+            def ci_scope(base):
+                output = root / ".git/scope-output"
+                output.unlink(missing_ok=True)
+                subprocess.check_output(
+                    [sys.executable, str(scripts / "ci_test_selector.py"),
+                     "--base", base, "--head", "HEAD", "--scope-output", str(output)], cwd=root,
+                )
+                return dict(line.split("=", 1) for line in output.read_text().splitlines())
+
+            git("init", "-q")
+            git("config", "user.name", "CI test")
+            git("config", "user.email", "ci@example.invalid")
+            path = root / ".ai/workflow.yaml"
+            path.parent.mkdir()
+            path.write_text("version: old\n", encoding="utf-8")
+            git("add", ".")
+            git("commit", "-qm", "base")
+            base = git("rev-parse", "HEAD")
+            git("update-ref", "refs/remotes/origin/main", base)
+            path.write_text("version: new\n", encoding="utf-8")
+            self.assertEqual(local_profile(), "DOCS")
+            git("add", ".")
+            self.assertEqual(local_profile(), "DOCS")
+            git("commit", "-qm", "text")
+            result = ci_scope(base)
+            self.assertEqual(result["docs-only"], "true")
+            self.assertEqual(result["fallback"], "false")
+            self.assertEqual(result["plan_mode"], "SELECTED")
+            self.assertEqual(result["candidate_sha"], git("rev-parse", "HEAD"))
+
+            path.write_bytes(b"\xff")
+            self.assertEqual(local_profile(), "FULL")
+            path.write_bytes(b"not text\0")
+            self.assertEqual(local_profile(), "FULL")
+            git("add", ".")
+            path.write_text("version: restored\n", encoding="utf-8")
+            self.assertEqual(local_profile(), "FULL")  # Unsafe staged content.
+            git("restore", "--staged", "--worktree", ".ai/workflow.yaml")
+            git("update-index", "--chmod=+x", ".ai/workflow.yaml")
+            self.assertEqual(local_profile(), "FULL")
+            git("commit", "-qm", "unsafe mode")
+            result = ci_scope(base)
+            self.assertEqual(result["docs-only"], "false")
+            self.assertEqual(result["fallback"], "true")
+            self.assertEqual(result["plan_mode"], "FULL")
+            self.assertEqual(result["candidate_sha"], git("rev-parse", "HEAD"))
 
     def test_docs_only_and_openspec(self):
         docs = self.scope("README.md", "docs/architecture.md")

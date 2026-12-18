@@ -12,6 +12,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MAP = ROOT / "ci/test-impact-map.json"
 
+# Existing text-only coordination policies. Do not extend this to entire
+# directories: executable/configuration changes outside these paths stay FULL.
+HARNESS_TEXT = frozenset({
+    ".ai/workflow.yaml",
+    ".agents/skills/decompose/SKILL.md",
+    ".agents/skills/execute-task/SKILL.md",
+})
+
 # Exact relocations from PR #188. The legacy paths have no general docs rule.
 LEGACY_DOC_RENAMES = {
     (f"engineering/{name}", f"docs/engineering/{name}")
@@ -78,6 +86,8 @@ def docs_change(change):
     if len(change.paths) != 1:
         return False
     path = change.paths[0]
+    if path in HARNESS_TEXT:
+        return change.status == "M"
     if path == "AGENTS.md":
         # Verify still checks the bootstrap file; application and web do not use it.
         return change.status == "M"
@@ -105,6 +115,39 @@ def verify_doc_renames(changes, base, head):
     old_blobs, new_blobs = blobs_by_revision
     if any(old_blobs[old] != new_blobs[new] for old, new in renames):
         raise ValueError("documentation rename must keep identical content")
+
+
+def verify_harness_edits(changes, base, head, *, root=None):
+    """Check committed text, or base/index/worktree for local edits (head=None)."""
+    root = ROOT if root is None else root
+    paths = {c.paths[0] for c in changes if c.status == "M" and len(c.paths) == 1
+             and c.paths[0] in HARNESS_TEXT}
+
+    def git(*args):
+        return subprocess.check_output(["git", *args], cwd=root, stderr=subprocess.PIPE)
+
+    def verify_text(content):
+        if b"\0" in content:
+            raise ValueError("Harness exception requires text")
+        content.decode("utf-8")
+
+    for path in sorted(paths):
+        for revision in (base, head) if head is not None else (base,):
+            entry = git("ls-tree", "-z", revision, "--", path)
+            if not entry.startswith(b"100644 blob ") or not entry.endswith(b"\t" + path.encode() + b"\0"):
+                raise ValueError("Harness exception requires regular non-executable files")
+            verify_text(git("show", f"{revision}:{path}"))
+        if head is None:
+            entry = git("ls-files", "--stage", "-z", "--", path)
+            if (entry.count(b"\0") != 1 or not entry.startswith(b"100644 ")
+                    or not entry.endswith(b" 0\t" + path.encode() + b"\0")):
+                raise ValueError("Harness exception requires a regular stage-0 index entry")
+            verify_text(git("show", f":{path}"))
+            file = root / path
+            if (file.is_symlink() or any((root / parent).is_symlink() for parent in Path(path).parents)
+                    or not file.is_file() or file.stat().st_mode & 0o111):
+                raise ValueError("Harness exception requires a regular non-executable working file")
+            verify_text(file.read_bytes())
 
 
 def targeted_web_e2e(change):
@@ -166,6 +209,12 @@ def classify_changes(changes):
 
     if any(c.status not in {"M", "A", "??"} or len(c.paths) != 1 for c in changes):
         profile, reason = "full", "rename/delete/unknown change status"
+    elif paths & HARNESS_TEXT:
+        if docs_only:
+            profile = "docs-spec" if any(p.startswith("openspec/") for p in paths) else "docs"
+            reason = "documentation and Harness policy"
+        else:
+            profile, reason = "full", "mixed or unsafe Harness scope"
     elif any(
         p.startswith((".github/", "ci/", "scripts/", "web/e2e-harness/", "web/dev/"))
         or p.startswith("web/playwright")
@@ -262,7 +311,8 @@ def select(changes, mapping, sha="unknown", mapping_sha="unknown", target_exists
             for path in change.paths:
                 safe_path(path)
             if docs_change(change):
-                impacted.add("documentation-and-specification")
+                impacted.add("harness-policy" if change.paths[0] in HARNESS_TEXT
+                             else "documentation-and-specification")
                 continue
             if change.status not in ("M", "A") or len(change.paths) != 1:
                 reasons.add("Unknown, deleted or renamed input: " + change.status)
@@ -320,7 +370,7 @@ def markdown(plan):
     lines = [
         "### Test Impact Analysis: SHADOW only",
         "",
-        "Proposed plan: " + quote + plan["mode"] + quote + ". Actual CI checks are unchanged.",
+        "Proposed plan: " + quote + plan["mode"] + quote + ". The shadow plan does not control product test selection.",
         "",
         "Candidate: " + quote + esc(plan["candidate_sha"]) + quote,
         "",
@@ -333,7 +383,7 @@ def markdown(plan):
         ", ".join(quote + esc(x["id"]) + quote for x in plan["excluded_groups"]) or "none"))
     if plan["full_reasons"]:
         lines.append("FULL fallback: " + "; ".join(esc(x) for x in plan["full_reasons"]))
-    lines.extend(["", "No tests are actually skipped by this selector.", ""])
+    lines.extend(["", "The separate docs-only classification controls the existing application/web job exception.", ""])
     return "\n".join(lines)
 
 
@@ -364,6 +414,7 @@ def main():
         )
         changes = parse_diff(change_data)
         verify_doc_renames(changes, args.base, args.head)
+        verify_harness_edits(changes, args.base, args.head)
         scope = classify_changes(changes)
         plan = select(changes, mapping, sha=sha,
                       mapping_sha=hashlib.sha256(raw).hexdigest(),
