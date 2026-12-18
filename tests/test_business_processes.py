@@ -176,7 +176,7 @@ def test_v8_process_migration_defaults_active_and_replaces_update_guard(env):
         c.commit()
     db.initialize()
     with db.transaction() as c:
-        assert c.execute('PRAGMA user_version').fetchone()[0] == 10
+        assert c.execute('PRAGMA user_version').fetchone()[0] == 11
         assert c.execute('SELECT status FROM processes WHERE id=?', (IDS['process'],)).fetchone()[0] == 'ACTIVE'
         c.execute("UPDATE processes SET description='Editable' WHERE id=?", (IDS['process'],))
 
@@ -216,7 +216,7 @@ def test_historical_v1_upgrade(env):
     init_demo(db, env[1])
     init_demo(db, env[1])
     with db.transaction() as c:
-        assert c.execute('PRAGMA user_version').fetchone()[0] == 10
+        assert c.execute('PRAGMA user_version').fetchone()[0] == 11
         assert c.execute('PRAGMA foreign_key_check').fetchall() == []
         assert [tuple(row) for row in c.execute("SELECT name,sql FROM sqlite_master WHERE type='trigger' AND name NOT LIKE 'unique_component_name_%' AND name != 'valid_source_port_pair' AND name NOT LIKE 'immutable_interaction_meta_%' AND name != 'register_interaction_revision' AND name NOT IN ('immutable_process_identity','immutable_need_identity') AND name != 'immutable_needs_UPDATE' ORDER BY name")] == triggers
         assert c.execute("SELECT 1 FROM sqlite_master WHERE type='trigger' AND name='immutable_process_identity'").fetchone()

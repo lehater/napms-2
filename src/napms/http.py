@@ -13,6 +13,8 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 
 from .domain import Problem
 from .use_cases import Service
+from .workbench import CompareInput
+from .workbench_runtime import SaveInput, Workbench
 
 COLUMNS = ("ruleId", "subjectId", "sourceResourceId", "destinationResourceId", "sourceEndpointId", "destinationEndpointId",
            "sourceAddress", "destinationAddress", "ipProtocol", "destinationPortStart", "destinationPortEnd", "readiness",
@@ -535,12 +537,13 @@ def create_app(db, credentials, *, shared_read=False):
     app = FastAPI(title="NAPMS local development API", version="0.1.0")
     service = Service(db, shared_read=shared_read)
     app.state.service = service
+    workbench = Workbench(db)
     bearer = HTTPBearer(auto_error=False)
 
     @app.middleware("http")
     async def protected_cache(request, call_next):
         response = await call_next(request)
-        if request.url.path.startswith(("/access-requests", "/policy-rules", "/policy/export", "/applications", "/deployments", "/resources")) or request.url.path.endswith("/access-request-options"):
+        if request.url.path.startswith(("/access-requests", "/policy-rules", "/policy/export", "/applications", "/deployments", "/resources", "/workbench/")) or request.url.path.endswith("/access-request-options"):
             response.headers["Cache-Control"] = "no-store"
         return response
 
@@ -561,12 +564,36 @@ def create_app(db, credentials, *, shared_read=False):
 
     @app.exception_handler(RequestValidationError)
     async def validation_handler(request: Request, error: RequestValidationError):
+        if request.url.path == "/workbench/comparisons" and any(
+            error_item["type"] in {"extra_forbidden", "union_tag_invalid"} for error_item in error.errors()
+        ):
+            return JSONResponse(status_code=422, content={"error": {
+                "code": "UNSUPPORTED_SEMANTICS", "message": "Unsupported comparison field or selector",
+            }})
         # Never echo caller values (which may contain credentials) in validation responses.
         return JSONResponse(status_code=422, content={"error": {"code": "INVALID_INPUT", "message": "Malformed or unsupported input"}})
 
     def no_query(request: Request):
         if request.query_params:
             raise Problem(422, "INVALID_INPUT", "Unsupported query parameters")
+
+    @app.post("/workbench/comparisons", dependencies=[Depends(no_query)])
+    def compare_workbench(data: CompareInput, who: Actor):
+        return workbench.compare(who, data)
+
+    @app.post("/workbench/saved-comparisons", status_code=201, responses={200: {}},
+              dependencies=[Depends(no_query)])
+    def save_workbench(data: SaveInput, who: Actor):
+        status, body = workbench.save(who, data)
+        return JSONResponse(status_code=status, content=body)
+
+    @app.get("/workbench/save-attempts/{attempt_id}", dependencies=[Depends(no_query)])
+    def workbench_save_attempt(attempt_id: str, who: Actor):
+        return workbench.attempt(who, attempt_id)
+
+    @app.get("/workbench/saved-comparisons/{result_id}", dependencies=[Depends(no_query)])
+    def saved_workbench(result_id: str, who: Actor):
+        return workbench.retrieve(who, result_id)
 
     @app.post("/applications", status_code=201, response_model=Application, dependencies=[Depends(no_query)])
     def create_application(data: NameInput, who: Actor):

@@ -105,7 +105,7 @@ def test_v2_upgrade_preserves_rows_and_unique_constraint(env):
     db.initialize()
     db.initialize()
     with db.transaction() as c:
-        assert c.execute('PRAGMA user_version').fetchone()[0] == 10
+        assert c.execute('PRAGMA user_version').fetchone()[0] == 11
         assert [tuple(r) for r in c.execute('SELECT * FROM needs')] == before
         assert not c.execute('PRAGMA foreign_key_check').fetchall()
     with pytest.raises(sqlite3.IntegrityError, match='needs.process_id'):
@@ -161,7 +161,7 @@ def test_v9_need_migration_preserves_history_and_identity(env):
     db.initialize()
     db.initialize()
     with db.transaction() as c:
-        assert c.execute('PRAGMA user_version').fetchone()[0] == 10
+        assert c.execute('PRAGMA user_version').fetchone()[0] == 11
         row = c.execute('SELECT * FROM needs WHERE id=?', (IDS['need'],)).fetchone()
         assert tuple(row[key] for key in ('id','process_id','interaction_id','component_id')) == before_need
         assert row['business_basis'] is None and row['status'] == 'ACTIVE'
