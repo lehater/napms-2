@@ -12,6 +12,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MAP = ROOT / "ci/test-impact-map.json"
 
+# Existing text-only coordination policies. Do not extend this to entire
+# directories: executable/configuration changes outside these paths stay FULL.
+HARNESS_TEXT = frozenset({
+    ".ai/workflow.yaml",
+    ".agents/skills/decompose/SKILL.md",
+    ".agents/skills/execute-task/SKILL.md",
+})
+
 # Exact relocations from PR #188. The legacy paths have no general docs rule.
 LEGACY_DOC_RENAMES = {
     (f"engineering/{name}", f"docs/engineering/{name}")
@@ -78,6 +86,8 @@ def docs_change(change):
     if len(change.paths) != 1:
         return False
     path = change.paths[0]
+    if path in HARNESS_TEXT:
+        return change.status == "M"
     if path == "AGENTS.md":
         # Verify still checks the bootstrap file; application and web do not use it.
         return change.status == "M"
@@ -105,6 +115,25 @@ def verify_doc_renames(changes, base, head):
     old_blobs, new_blobs = blobs_by_revision
     if any(old_blobs[old] != new_blobs[new] for old, new in renames):
         raise ValueError("documentation rename must keep identical content")
+
+
+def verify_harness_edits(changes, base, head):
+    """The narrow Harness exception requires existing regular UTF-8 text files."""
+    paths = [c.paths[0] for c in changes if c.status == "M" and len(c.paths) == 1
+             and c.paths[0] in HARNESS_TEXT]
+    for revision in (base, head):
+        for path in paths:
+            entry = subprocess.check_output(
+                ["git", "ls-tree", "-z", revision, "--", path], cwd=ROOT, stderr=subprocess.PIPE,
+            )
+            if not entry.startswith(b"100644 blob ") or not entry.endswith(b"\t" + path.encode() + b"\0"):
+                raise ValueError("Harness exception requires regular non-executable files")
+            content = subprocess.check_output(
+                ["git", "show", f"{revision}:{path}"], cwd=ROOT, stderr=subprocess.PIPE,
+            )
+            if b"\0" in content:
+                raise ValueError("Harness exception requires text")
+            content.decode("utf-8")
 
 
 def targeted_web_e2e(change):
@@ -262,7 +291,8 @@ def select(changes, mapping, sha="unknown", mapping_sha="unknown", target_exists
             for path in change.paths:
                 safe_path(path)
             if docs_change(change):
-                impacted.add("documentation-and-specification")
+                impacted.add("harness-policy" if change.paths[0] in HARNESS_TEXT
+                             else "documentation-and-specification")
                 continue
             if change.status not in ("M", "A") or len(change.paths) != 1:
                 reasons.add("Unknown, deleted or renamed input: " + change.status)
@@ -364,6 +394,7 @@ def main():
         )
         changes = parse_diff(change_data)
         verify_doc_renames(changes, args.base, args.head)
+        verify_harness_edits(changes, args.base, args.head)
         scope = classify_changes(changes)
         plan = select(changes, mapping, sha=sha,
                       mapping_sha=hashlib.sha256(raw).hexdigest(),
