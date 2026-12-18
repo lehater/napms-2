@@ -334,3 +334,32 @@ Coordinator reconciliation against [main 69de03c4](https://github.com/lehater/na
 For any subsequent technical experiment, start with the accepted mandatory semantics, representative operating profiles and exactness/output-materialization checks. Extend the historical E1–E5 matrix to IPv6 or generalized annotations only where justified by the selected scope; prototype migration and legacy encoding compatibility experiments are not required. The original matrix remains historical research rather than a committed experiment plan.
 
 The original source research and its limitations are preserved. No new external verification or runtime experiment was performed for this reconciliation. The owner accepted the research record with the agreed clarifications and accepted the same-session critical re-review in lieu of an independent review for this PR; see the [review report](https://github.com/lehater/napms-2/pull/205#issuecomment-7756866504). No new target obligation or technical choice is accepted by this disposition.
+
+## 12. Bounded Workbench pilot experiment (2026-12-18)
+
+**Status: measured exploratory evidence; proposed pilot choice, not production capacity or acceptance.** Baseline: [PR #225 at `18fcf8e`](https://github.com/lehater/napms-2/pull/225/commits/18fcf8e002b0ceff21af867a7caf76ea950fc581), Roadmap D2. The experiment is for comparisons of two directly supplied normalized, complete operands. It does not evaluate raw ACL parsing, catalogue facts, authorization, SQLite, HTTP, JavaScript rendering, or performance on real operational inputs.
+
+### Candidate and independent check
+
+An isolated Python 3.12.16 spike with no dependencies partitions integer boxes by compatible protocol. Admit one fragment at a time. For each existing disjoint region, retain its outside pieces, put the new reference on its overlap, and subtract its covered part from the new fragment's still-uncovered portion. Emit that remainder with the new reference alone. Box subtraction clips one dimension at a time: emit the slabs outside the intersection and continue clipping the remaining middle. This bounds pieces from a single subtraction by twice the number of dimensions, **not** the total number of sectors. No global Cartesian coordinate grid or minimum-rectangle claim is needed. The inductive invariant is disjoint regions covering exactly the seen fragments, with all contributing references constant per region. Sorting and tiling can differ across insertion orders without changing that invariant.
+
+The independent checker enumerates finite points of each input box and assembles expected contributor identities at each point; separately enumerate output sectors, reject duplicate points, and compare the maps. A Python `Random(0x5EED)` corpus of 256 inputs used 1–12 boxes, two protocol tags and four dimensions with endpoints in 0–4; each case ran in original and reverse order. All 512 comparisons matched, totaling 61,277 covered points over the first orders. The empty case and the four-fragment OpenSpec example passed (4 regions, 5 points). A non-enumerated boundary check also verified 0 and 2³²−1 IPv4 endpoints and port intervals spanning 0–65535: one overlapping endpoint and two exact remainder slabs. This is not a full-domain oracle for all TCP/UDP and protocol-only admission semantics.
+
+### Synthetic materialization witnesses
+
+Times below are medians of three compare-only runs in the cloud spike process, excluding the oracle, serialization and I/O. Memory was not measured; intermediate output count is a separate size signal, not bytes.
+
+| Input | Fragments | Result regions | Intersection checks | Median |
+| --- | ---: | ---: | ---: | ---: |
+| 128 diagonal points, coordinate `2i` in each dimension | 128 | 128 | 8,128 | 14 ms |
+| 64 overlapping boxes: `[i,i+7] × [0,3] × [0,1] × [i mod 8,i mod 8+3]` | 64 | 534 | 20,078 | 39 ms |
+| 24 separated horizontal and 24 vertical stripes, fixed ports | 48 | 1,728 | 26,820 | 60 ms |
+| 96 stripes on each side, same construction | 192 | No successful result (intermediate budget) | 1,019,287 at stop | 2,859 ms |
+
+Each stripe family fixes one coordinate at `2i` and spans the other over `[0,2k−1]`, with the two families using opposite coordinates; remaining dimensions are singletons. Input rows carry distinct original IDs. The 24-stripe probe under a deliberately lower region budget also aborted (first exceedance at 201 for a limit of 200), with no returned sectors. The standard spike limits were 20,000 intermediate regions and 2,000,000 intersection checks. These are **experiment values**, not recommended product defaults; the dense abort took seconds despite only 192 inputs. Treat work, output shape and contributor volume as separate from row count.
+
+### Disposition for the first pilot
+
+Proceed with an exact incremental box overlay, bucketed by typed protocol, behind the pure comparison boundary, using the Python standard library. The evidence does not justify adding a solver, decision diagram or integer-set library for this increment. For an explicit protocol-only selector, account for the full valid parameter domain where applicable, without fabricating ports in input/source evidence or in protocols without meaningful ports. Unsupported membership constraints fail admission rather than being dropped. Exercise admission, A/B reversal, same-side contributors, empty versus failure, and guards in the production test suite; the spike is not a substitute.
+
+Use deterministic work and intermediate/output limits checked before large allocations or returning partial results. The implementation must remeasure in the actual runtime with serialization and establish pilot defaults before handoff; report **incomplete exact evaluation** when the budget is exceeded. Escalate only if the agreed pilot fixture cannot complete within a practical envelope, or if operational evidence later justifies a different representation. No broad performance promise or library bake-off follows from this experiment.
