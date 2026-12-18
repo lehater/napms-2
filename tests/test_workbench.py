@@ -201,6 +201,8 @@ def test_authenticated_save_reopen_retry_and_actor_isolation(env):
     assert client.post(SAVED, json={}).status_code == 401
     assert client.get(f"{SAVED}/unknown").status_code == 401
     assert client.get(f"{ATTEMPTS}/attempt-1").status_code == 401
+    assert client.get(f"{ATTEMPTS}/attempt-1?unexpected=1").status_code == 401
+    assert client.get(f"{ATTEMPTS}/attempt-1?unexpected=1", headers=owner).status_code == 422
     payload = witness()
     payload["a"]["assertionContext"] = "Claim supplied by the operator"
     inspected = submit(env, payload)

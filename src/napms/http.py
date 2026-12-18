@@ -577,22 +577,21 @@ def create_app(db, credentials, *, shared_read=False):
         if request.query_params:
             raise Problem(422, "INVALID_INPUT", "Unsupported query parameters")
 
-    @app.post("/workbench/comparisons", dependencies=[Depends(no_query)])
-    def compare_workbench(data: CompareInput, who: Actor):
+    @app.post("/workbench/comparisons")
+    def compare_workbench(data: CompareInput, who: Actor, _=Depends(no_query)):
         return workbench.compare(who, data)
 
-    @app.post("/workbench/saved-comparisons", status_code=201, responses={200: {}},
-              dependencies=[Depends(no_query)])
-    def save_workbench(data: SaveInput, who: Actor):
+    @app.post("/workbench/saved-comparisons", status_code=201, responses={200: {}})
+    def save_workbench(data: SaveInput, who: Actor, _=Depends(no_query)):
         status, body = workbench.save(who, data)
         return JSONResponse(status_code=status, content=body)
 
-    @app.get("/workbench/save-attempts/{attempt_id}", dependencies=[Depends(no_query)])
-    def workbench_save_attempt(attempt_id: str, who: Actor):
+    @app.get("/workbench/save-attempts/{attempt_id}")
+    def workbench_save_attempt(attempt_id: str, who: Actor, _=Depends(no_query)):
         return workbench.attempt(who, attempt_id)
 
-    @app.get("/workbench/saved-comparisons/{result_id}", dependencies=[Depends(no_query)])
-    def saved_workbench(result_id: str, who: Actor):
+    @app.get("/workbench/saved-comparisons/{result_id}")
+    def saved_workbench(result_id: str, who: Actor, _=Depends(no_query)):
         return workbench.retrieve(who, result_id)
 
     @app.post("/applications", status_code=201, response_model=Application, dependencies=[Depends(no_query)])
