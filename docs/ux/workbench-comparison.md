@@ -7,6 +7,20 @@
 - Differentiate no result yet, computing, a valid empty group, unsupported or invalid input, and evaluation failure. An inaccessible result must not reveal hidden data. Show actionable errors; preserve entered inputs when safe. If switching inputs would discard an unsaved comparison, offer save, cancel or explicit discard. Clearly distinguish unsaved from saved.
 - Offer explicit **Save result**, and a way to open a saved result by its stable reference. Show the saved result and its construction-time membership, not a fresh comparison. If the save response is lost, let the operator check or retry the same attempt from this screen. Open the existing result when confirmed saved; otherwise distinguish a confirmed failure from an unresolved outcome. No separate recovery screen. No cross-actor sharing, catalogue edit, device action or automatic saving.
 
+## Desktop composition
+
+```text
+Workbench / Compare communication sets
+A · label / input                 B · label / input
+                         Compare
+Only A (regions)      Both (regions)      Only B (regions)
+Source       Destination       Protocol / ports       Membership
+…           …                 …                      A1 / B1 · Inspect
+                                                      Save result
+```
+
+The two inputs stay identifiable when inspecting results. The group switch changes the result view, not the comparison. Put membership evidence in the selected row's detail or an adjacent panel, not in two parallel rule tables. The summary and row count are explicitly region counts. After save, show a stable local link to the saved result and use the same result layout on reload; an artifact library is out of this pilot.
+
 ## Acceptance
 
 Use the same comparison view for the early render and the integrated pilot. Test data may populate the isolated test backend, never the REAL client. Review a populated render with long labels and ranges, an empty group, invalid input and keyboard use. Also exercise a lost save response after commit and reopen by checking the original attempt. The owner should be able to find a difference, explain it using source evidence, save, and reopen without a guided click sequence. Record actual desktop review evidence in the PR and leave UI review PENDING until someone reviews the running view.
