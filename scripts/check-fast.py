@@ -14,7 +14,7 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 
-from ci_test_selector import Change, classify_changes, parse_diff, targeted_web_e2e
+from ci_test_selector import Change, classify_changes, parse_diff, targeted_web_e2e, verify_harness_edits
 
 
 @dataclass(frozen=True)
@@ -167,6 +167,7 @@ def main() -> int:
         head = git(root, "rev-parse", "HEAD").decode().strip()
         base = git(root, "merge-base", "origin/main", "HEAD").decode().strip()
         entries = changed_entries(root, base)
+        verify_harness_edits(entries, base, None, root=root)
         scope = classify_changes(entries)
         profile, reason = scope.local_profile, scope.local_reason
     except (OSError, ValueError, subprocess.CalledProcessError) as exc:
