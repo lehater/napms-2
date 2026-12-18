@@ -1,5 +1,10 @@
 # Implementation tasks
 
+## 0. Pre-implementation decision
+
+- [ ] 0.1 Complete Roadmap D2 in an isolated checkout: verify an exact interval-partition candidate against an independent finite oracle, including overlapping contributors and a dense case. Record measured materialization and non-success behavior.
+- [ ] 0.2 Record the selected representation and any justified dependency in the linked architecture. If evidence is insufficient, surface the open trade-off; do not admit the API task. Then batch-review the completed documentation and use the established Issue admission process.
+
 ## 1. Technical checkpoint
 
 - [ ] 1.1 Implement typed admission and exact comparison; verify the spec examples, operand reversal and a dense synthetic case.
