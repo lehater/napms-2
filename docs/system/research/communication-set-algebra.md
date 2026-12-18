@@ -334,3 +334,83 @@ Coordinator reconciliation against [main 69de03c4](https://github.com/lehater/na
 For any subsequent technical experiment, start with the accepted mandatory semantics, representative operating profiles and exactness/output-materialization checks. Extend the historical E1–E5 matrix to IPv6 or generalized annotations only where justified by the selected scope; prototype migration and legacy encoding compatibility experiments are not required. The original matrix remains historical research rather than a committed experiment plan.
 
 The original source research and its limitations are preserved. No new external verification or runtime experiment was performed for this reconciliation. The owner accepted the research record with the agreed clarifications and accepted the same-session critical re-review in lieu of an independent review for this PR; see the [review report](https://github.com/lehater/napms-2/pull/205#issuecomment-7756866504). No new target obligation or technical choice is accepted by this disposition.
+
+## 12. Bounded Workbench pilot experiment (2026-12-18)
+
+**Status: measured exploratory evidence; proposed pilot choice, not production capacity or acceptance.** Baseline: [PR #225 at `18fcf8e`](https://github.com/lehater/napms-2/pull/225/commits/18fcf8e002b0ceff21af867a7caf76ea950fc581), Roadmap D2. The experiment is for comparisons of two directly supplied normalized, complete operands. It does not evaluate raw ACL parsing, catalogue facts, authorization, SQLite, HTTP, JavaScript rendering, or performance on real operational inputs.
+
+### Candidate and independent check
+
+An isolated Python 3.12.16 spike with no dependencies partitions integer boxes by compatible protocol. Admit one fragment at a time. For each existing disjoint region, retain its outside pieces, put the new reference on its overlap, and subtract its covered part from the new fragment's still-uncovered portion. Emit that remainder with the new reference alone. Box subtraction clips one dimension at a time: emit the slabs outside the intersection and continue clipping the remaining middle. This bounds pieces from a single subtraction by twice the number of dimensions, **not** the total number of sectors. No global Cartesian coordinate grid or minimum-rectangle claim is needed. The inductive invariant is disjoint regions covering exactly the seen fragments, with all contributing references constant per region. Sorting and tiling can differ across insertion orders without changing that invariant.
+
+The independent checker enumerates finite points of each input box and assembles expected contributor identities at each point; separately enumerate output sectors, reject duplicate points, and compare the maps. A Python `Random(0x5EED)` corpus of 256 inputs used 1–12 boxes, two protocol tags and four dimensions with endpoints in 0–4; each case ran in original and reverse order. All 512 comparisons matched, totaling 61,277 covered points over the first orders. The empty case and the four-fragment OpenSpec example passed (4 regions, 5 points). A non-enumerated boundary check also verified 0 and 2³²−1 IPv4 endpoints and port intervals spanning 0–65535: one overlapping endpoint and two exact remainder slabs. This is not a full-domain oracle for all TCP/UDP and protocol-only admission semantics.
+
+### Synthetic materialization witnesses
+
+Times below are medians of three compare-only runs in the cloud spike process, excluding the oracle, serialization and I/O. Memory was not measured; intermediate output count is a separate size signal, not bytes.
+
+| Input | Fragments | Result regions | Intersection checks | Median |
+| --- | ---: | ---: | ---: | ---: |
+| 128 diagonal points, coordinate `2i` in each dimension | 128 | 128 | 8,128 | 14 ms |
+| 64 overlapping boxes: `[i,i+7] × [0,3] × [0,1] × [i mod 8,i mod 8+3]` | 64 | 534 | 20,078 | 39 ms |
+| 24 separated horizontal and 24 vertical stripes, fixed ports | 48 | 1,728 | 26,820 | 60 ms |
+| 96 stripes on each side, same construction | 192 | No successful result (intermediate budget) | 1,019,287 at stop | 2,859 ms |
+
+Each stripe family fixes one coordinate at `2i` and spans the other over `[0,2k−1]`, with the two families using opposite coordinates; remaining dimensions are singletons. Input rows carry distinct original IDs. The 24-stripe probe under a deliberately lower region budget also aborted (first exceedance at 201 for a limit of 200), with no returned sectors. The standard spike limits were 20,000 intermediate regions and 2,000,000 intersection checks. These are **experiment values**, not recommended product defaults; the dense abort took seconds despite only 192 inputs. Treat work, output shape and contributor volume as separate from row count.
+
+### Disposition for the first pilot
+
+Proceed with an exact incremental box overlay, bucketed by typed protocol, behind the pure comparison boundary, using the Python standard library. The evidence does not justify adding a solver, decision diagram or integer-set library for this increment. For an explicit protocol-only selector, account for the full valid parameter domain where applicable, without fabricating ports in input/source evidence or in protocols without meaningful ports. Unsupported membership constraints fail admission rather than being dropped. Exercise admission, A/B reversal, same-side contributors, empty versus failure, and guards in the production test suite; the spike is not a substitute.
+
+Use deterministic work and intermediate/output limits checked before large allocations or returning partial results. The implementation must remeasure in the actual runtime with serialization and establish pilot defaults before handoff; report **incomplete exact evaluation** when the budget is exceeded. Escalate only if the agreed pilot fixture cannot complete within a practical envelope, or if operational evidence later justifies a different representation. No broad performance promise or library bake-off follows from this experiment.
+
+## 13. Follow-up: common atoms versus incremental overlay (2026-12-18)
+
+**Status: measured exploratory comparison for the same pilot.** Based on [PR #225 at `bf099c0`](https://github.com/lehater/napms-2/pull/225/commits/bf099c02afd48e184426c8cfce034b7c1c57dd89). The owner's alternative is not address-only: form atomic intervals jointly from A/B on every typed axis using low and high+1 boundaries. Expand only combinations inside each original fragment, then group equal tuples by protocol and axis atom IDs. Combine all contributing references for equal keys; distinct materialized keys are disjoint. Never form combinations between unrelated original fragments. Tested by-role address cuts and a common source/destination address cut bank; source and destination port cuts remained separate and typed by protocol in both variants.
+
+Each engine ran in the same isolated Python 3.12.16 environment. All three matched the independent per-point membership oracle for 256 random fixtures in both input orders (512 checks per engine); the successful benchmark outputs were checked the same way. Times are medians of three compare-only runs, except the last row, which is a single witness. These times exclude SQLite, API, input conversion, and rendering. Values in cells are **result regions / milliseconds**; Abort returns no sectors. The same 20,000-region experimental budget applied, not a product configuration.
+
+| Synthetic input | Incremental overlay | Atoms by role | Atoms with shared IP cuts |
+| --- | ---: | ---: | ---: |
+| 128 diagonal points | 128 / 14.34 | 128 / 0.57 | 128 / 0.64 |
+| 64 overlapping boxes | 534 / 43.29 | 725 / 1.82 | 2,900 / 7.18 |
+| 24 × 24 stripes | 1,728 / 54.56 | 1,728 / 3.20 | 1,728 / 3.29 |
+| 96 × 96 stripes | Abort / 2,536 | Abort / 8.67 | Abort / 8.41 |
+| Unrelated cross-role cuts, 65 fragments | 65 / 3.75 | 65 / 0.23 | 192 / 0.57 |
+| Unrelated same-axis cuts, 65 fragments | 65 / 3.60 | 192 / 0.49 | 192 / 0.58 |
+| Disjoint three-axis cuts, 17 fragments | 17 / 0.30 | Abort / 8.01 | Abort / 7.00 |
+
+For the last witness, A has one source coordinate and spans 0–31 on each of the other three axes; B has 16 fragments with distinct sources outside A and singleton coordinates `2i` on those three axes. No B fragment overlaps A. Their global cuts nevertheless split A into 32³ cells before grouping. In the cross-role witness, A spans source 0–127 at destination 500; B supplies 64 isolated sources at 1000+i and destinations 2i. Only the shared IP cut bank splits A's source axis. In the same-axis witness, A fixes source 0 and spans destination 0–127, and the same B inputs introduce destination cuts even when roles are separate. Port coordinates are fixed in the latter two witnesses.
+
+**Interpretation:** global atomization avoids the repeated pairwise intersection scans and is materially faster on these successful fixtures. It can also fragment coverage on boundaries from unrelated rules; by-role cuts remove cross-role splits, not unrelated same-axis splits. Truly dense A/B membership, as with stripes, can exceed the output budget in either method. There is no general ranking from these synthetic profiles, no measured benefit from SQLite equality joins or repeated comparisons, and no reason to introduce two production engines.
+
+**Pilot disposition:** keep incremental overlay as the small-input, one-off comparison default because it succeeds on the 17-fragment disjoint witness rather than rejecting a compact result. Retain common atoms as a verified alternative if actual pilot profiles show scan cost dominates, or when repeated comparisons/reuse justify examining a shared representation. If revisiting atomization, first bound expansion and test scoped rather than global cuts. No acceptance or dependency change follows from this experiment.
+
+## 14. Decision refinement: recursively scoped atoms (2026-12-18)
+
+**Status: measured exploratory evidence; proposed choice for the pilot, superseding the candidate disposition in §§12–13.** Compare A and B together, bucketed by typed protocol. Sweep inclusive boundaries (enter at low, leave at high+1) for the next field using **only fragments active in the preceding fields' sector**. Recurse for nonempty active sets; fixed field order for the pilot is source address, destination address, source port, destination port where applicable. At a leaf, emit the sector and all source-qualified fragments still active. Membership already identifies A-only, both or B-only; no second join or global Cartesian expansion is needed. A sector key, if needed, is the typed coordinate path, not a local atom number detached from its parent. Do not mix source/destination boundaries or reuse atoms from independently prepared A/B partitions without refinement.
+
+The invariant is that each recursive prefix exactly enumerates regions with a constant active set on the fields already visited. A sibling interval is disjoint; its geometry cannot affect the cuts in another sibling. At the final field, the active rules are exactly all input fragments covering the full sector. This is related to [Atomic Predicates](https://www.cs.utexas.edu/~lam/NRL/Atomic_Predicates_Verifiers.html): common membership is the signal, but this design emits contiguous integer boxes, not the minimum number of potentially disconnected predicate classes. See also [Recursive Flow Classification](https://yuba.stanford.edu/~nickm/papers/Sigcomm99.pdf) for classical multi-field decomposition; the implementation here is a scoped sweep, not RFC.
+
+### Comparative evidence
+
+Python 3.12.16 standard-library spike, same finite membership oracle, seeded case generator and synthetic inputs as §§12–13; 256 cases in both directions passed for each variant, including scoped atoms. Added typed two-field/four-field and inclusive boundary witnesses; no parser or API tested. Times below are medians of three compare-only runs from this comparison, except the 17-fragment row, which is a single witness. Values are **regions / milliseconds**; Abort means no sectors returned. No timing includes persistence, serialization, or rendering.
+
+| Synthetic input | Incremental overlay | Global atoms by role | Recursively scoped atoms |
+| --- | ---: | ---: | ---: |
+| 128 diagonal points | 128 / 17.38 | 128 / 0.69 | 128 / 0.88 |
+| 64 overlapping boxes | 534 / 47.39 | 725 / 2.49 | 713 / 3.91 |
+| 24 × 24 stripes | 1,728 / 68.25 | 1,728 / 4.37 | 1,728 / 9.48 |
+| 96 × 96 stripes | Abort / 2,691 | Abort / 13.10 | Abort / 136.51 |
+| 65 fragments, unrelated cuts on same axis | 65 / 4.89 | 192 / 1.80 | 65 / 0.66 |
+| 17 fragments, disjoint three-axis witness | 17 / 0.35 | Abort / 8.78 | 17 / 0.21 |
+
+Each engine used a 20,000-region experimental guard; work counters differ by engine and are not directly comparable. Scoped atoms also matched the overlay's 65 regions on the unrelated cross-role witness. The 64-box sample shows the trade-off: scoped atoms emitted more sectors than overlay, although they calculated faster. No algorithm can omit distinct contributors' sectors when an exact explicit result requires those distinctions.
+
+**Disposition:** use scoped atoms for the pilot with Python's standard library. SQLite remains the persistence layer, not a mandatory partition engine. Keep one algorithm; no SQL optimizer, BDD library, automatic coalescer or adaptive dual engine in the pilot. Establish real limits on work, live/intermediate material and emitted regions; fail explicitly without partial success on exceedance. Revisit field ordering or compressed representation only if actual pilot tests warrant it. This supersedes the earlier provisional overlay choice, not the accepted Workbench semantics or the OpenSpec requirements.
+
+### Reproduce the pilot experiment
+
+Run `python3 docs/system/research/experiments/workbench-sectorization-spike.py` from the repository root. The [single research script](experiments/workbench-sectorization-spike.py) uses only the standard library, independently enumerates the small oracle, and exercises the measured comparisons. Assert geometry and contributor membership, not timer values. It is not imported by the application, installed as tooling or added to CI.
+
+**Deferred representation decision:** keep one normalized interval per applicable field in the first pilot. Do not enumerate individual addresses or ports. Compact rule factors or reusable groups are future options if measured input expansion prevents a representative workflow. Excessive *output* materialization is a separate problem; grouping inputs does not by itself solve it.
