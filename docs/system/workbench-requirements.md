@@ -446,7 +446,7 @@ SR-CW-106–120 cover the remaining qualitative quality and operating-condition 
 
 ## SR-09 — Integrated adequacy and traceability review
 
-**Status:** coordinator review completed at [400aeb9a](https://github.com/lehater/napms-2/commit/400aeb9a87a21c3dd7fe286b36f0782e16a1a0ea); all six correction proposals subsequently owner-approved and incorporated. The original findings below are retained as historical review evidence; see their disposition. Independent review remains pending. Scope: static requirements analysis only.
+**Historical coordinator review checkpoint:** completed at [400aeb9a](https://github.com/lehater/napms-2/commit/400aeb9a87a21c3dd7fe286b36f0782e16a1a0ea); all six correction proposals subsequently owner-approved and incorporated. The original findings below are retained as historical review evidence; see their disposition. Independent review was pending at that checkpoint; see SR-10 for its subsequent acceptance and integration. Scope: static requirements analysis only.
 
 ### Review method and result
 
@@ -489,7 +489,7 @@ SR-CW identifiers below are abbreviated to their numeric suffixes; shared SR-01,
 | UC-14 Explore and Profile Data | 066–072 | Composition, context, task fitness and scope refinement. |
 | UC-15 Organize Workbench Materials | 073–082 | Independent descriptions and curated references, no implied union or authority. |
 
-PG-04 and PG-10 are the principal candidate product-goal bases, supported by source intake, semantic transformation, discovery, reuse and SR-CW-119/120. OS-05 is the primary operational scenario. The independent Workbench contributes to PG-05/09 and other adjacent outcomes but does not establish their complete coverage. PG-08 is supported through scoped accountability. Product Goals and Operational Scenarios retain their existing proposed status. The roadmap priority discrepancy for the integrated domain-assisted direction is already identified; it remains separate product work, not an expansion of this requirements catalog.
+PG-04 and PG-10 are the principal candidate product-goal bases, supported by source intake, semantic transformation, discovery, reuse and SR-CW-119/120. OS-05 is the primary operational scenario. The independent Workbench contributes to PG-05/09 and other adjacent outcomes but does not establish their complete coverage. PG-08 is supported through scoped accountability. At this review checkpoint, Product Goals and Operational Scenarios retained their proposed status and the integrated domain-assisted priority discrepancy was identified as separate product work. Follow the [current Product Roadmap](../product/roadmap.md) for its disposition and continuation.
 
 ### Scenario and research disposition
 
@@ -606,7 +606,7 @@ No new requirement identities, format selection or implementation obligations be
 
 ### Disposition of earlier open findings and adequacy
 
-- **DAW-SR-01 / DAW-218-03:** addressed by scope correction following the owner's support for consolidation. The actual user task is comparing input data, inspecting sectors, choosing links and explicitly selecting desired coverage. UC-17's subset outcome is retained through UC-06; a specialized subject selection relation (identity equality vs traversal) is not required by that task. The owner supported proceeding with consolidation; the revised integrated target still requires independent review and final acceptance. UC-17 remains historically identifiable.
+- **DAW-SR-01 / DAW-218-03:** addressed by scope correction following the owner's support for consolidation. The actual user task is comparing input data, inspecting sectors, choosing links and explicitly selecting desired coverage. UC-17's subset outcome is retained through UC-06; a specialized subject selection relation (identity equality vs traversal) is not required by that task. The owner accepted the revised integrated target in PR #221 under the recorded review exception. UC-17 remains historically identifiable.
 - **DAW-SR-02:** resolved by the revised manual-choice rule, accepted in PR #221. Neither a first run nor re-sectorization automatically selects even a unique candidate. The earlier recommendation, specificity ordering, automatic replacement and split/merge propagation rules are superseded by the accepted refinement.
 - **Partial comparison scope:** complete communication coverage and partial catalogue data have distinct semantic types. Both are partitioned within their applicable coordinate scopes, with source membership retained; partial residuals are not full communications. Full sectors are homogeneous with respect to applicable scoped source facts, including correlated facts. The exact data representation for such inputs/results and the particular reference/storage mechanism are design decisions, not assumed requirements. Candidate search uses current data and must not depend on stored construction membership being current.
 
