@@ -21,6 +21,10 @@ Source       Destination       Protocol / ports       Membership
 
 The two inputs stay identifiable when inspecting results. The group switch changes the result view, not the comparison. Put membership evidence in the selected row's detail or an adjacent panel, not in two parallel rule tables. The summary and row count are explicitly region counts. After save, show a stable local link to the saved result and use the same result layout on reload; an artifact library is out of this pilot.
 
+## Early owner walkthrough (not REAL UI acceptance)
+
+Use the synthetic four-fragment TCP comparison witness in the OpenSpec examples (destination ports 80–83 and the separate common 443 row). Ask the operator to identify the destination port present only in B, identify which original B fragment explains it, and point out how they would retain the result. Do not explain how to navigate before the attempt. A static design preview can expose label, layout and provenance misunderstandings; it cannot establish that controls work, keyboard interaction is usable, or saving works. Record owner observations only after an actual walkthrough, then proceed to the real-backend browser acceptance.
+
 ## Acceptance
 
 Use the same comparison view for the early render and the integrated pilot. Test data may populate the isolated test backend, never the REAL client. Review a populated render with long labels and ranges, an empty group, invalid input and keyboard use. Also exercise a lost save response after commit and reopen by checking the original attempt. The owner should be able to find a difference, explain it using source evidence, save, and reopen without a guided click sequence. Record actual desktop review evidence in the PR and leave UI review PENDING until someone reviews the running view.
