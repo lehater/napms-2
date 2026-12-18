@@ -3,7 +3,7 @@
 ## 1. Technical checkpoint
 
 - [ ] 1.1 Implement typed admission and exact comparison; verify the spec examples, operand reversal and a dense synthetic case.
-- [ ] 1.2 Implement authorized compare, explicit save and retrieval through the existing local runtime; test atomic retention, operator-only result and save-status access, attributable save and authority-rejection evidence, stale save and assertion-context verification, rollback on mandatory evidence failure, and empty versus failure. Verify that another actor cannot open the result or recover its save attempt.
+- [ ] 1.2 Implement the documented Workbench compare, save, save-status and retrieval routes through the existing local runtime; test atomic retention, operator-only result and save-status access, attributable save and authority-rejection evidence, stale save and assertion-context verification, rollback on mandatory evidence failure, and empty versus failure. Verify transient replacement/restart, retry after commit, conflict on reusing an attempt for another intent, and that another actor cannot open the result or recover its save attempt.
 - [ ] 1.3 Verify the API journey and review exactness and source membership before advancing to UI integration.
 
 ## 2. First pilot

@@ -34,11 +34,53 @@ The authenticated operator supplies both normalized inputs directly. Bind the sa
 | Explicitly save comparison under a name | Stable result reference; reloading is not a recomputation | Reject unauthorized or invalid requests; persistence is atomic |
 | Retrieve saved comparison | Show saved geometry and construction-time membership under current authority | No disclosure of protected existence, geometry or source details |
 
-For a save request, persist only a server-verified result. Do not trust client-supplied result geometry or contributor claims; carry the validated result through a server-controlled reference or re-verify from the submitted operands. For the proposed pilot, re-evaluate the *same normalized input snapshot* on explicit save, with no background working-state store; persist only if the server can establish that it is the comparison the caller inspected, including its geometry, contributor membership, interpretation and material assertion context. A server-verified binding to the inspected result is required; the client may not assert equivalence. If re-evaluation differs or cannot be verified, do not persist a silently different result; show an explicit failure and allow a fresh comparison. Do not re-read mutable source data for this action. Establish availability before reporting success. An uncertain save must be resolvable by a caller-scoped request identity, not by guessing from a matching name. If measured runtime makes that approach impractical, make the alternative visible rather than silently changing the contract.
+### API and wire contract (proposed)
+
+Use the existing FastAPI authentication and `error: {code, message}` envelope. Keep Workbench routes distinct from policy rules. Do not echo submitted values in diagnostics. Section names and endpoints here describe the planned boundary, not endpoints already available.
+
+| Request | Successful response |
+|---|---|
+| `POST /workbench/comparisons` with `a` and `b` | `200`: a caller-bound `comparisonId`, semantic version, operand-local display context and regions with contributors |
+| `POST /workbench/saved-comparisons` with `comparisonId`, `attemptId` and `name` | `201` for the first commit; `200` with the same `resultId` on an authorized retry of that exact committed attempt |
+| `GET /workbench/save-attempts/{attemptId}` | `200`: committed with `resultId`, definitively not retained, unresolved, or accountability incomplete. No stored outcome is unresolved, not proof of failure |
+| `GET /workbench/saved-comparisons/{resultId}` | `200`: result identity, name, creation time, interpreted regions and captured contributors. No re-comparison |
+
+- An operand is a list of fragments, optionally with a local display label and caller-asserted context. A fragment has a unique operand-local ID, inclusive IPv4 source and destination intervals, and tagged traffic: `tcp` / `udp` with explicit applicable inclusive port intervals, or `protocol-only` with a supported IP protocol number and **no** port fields. Use dotted IPv4 endpoints and integer ports on the wire; the same endpoint twice is one address. Full applicable range is explicit, never inferred from missing fields; zero is a value. Empty lists are valid; unsupported or malformed fragments invalidate that operand.
+- Each result region provides typed geometry, membership derived from its contributor references, and **all** covering fragment IDs qualified by operand. The same row view works for unsaved and saved results. Captured interpretation, contributor identity and material assertion context are part of the inspected result, not replaceable at save time.
+- Use `401` for missing/invalid identity and non-disclosing `404` for unknown or inaccessible result/attempt references. For the caller's own expired or superseded unsaved comparison, report a non-success that requires rerunning compare without disclosing any other actor's state. Distinguish invalid input, unsupported semantics, incompatible operands, incomplete exact evaluation and attempt conflicts with stable codes in the existing error envelope. None returns a successful empty comparison.
+
+Minimal request example (the full acceptance fixture remains in the OpenSpec scenarios):
+
+```json
+{
+  "a": {
+    "label": "Synthetic A",
+    "fragments": [{
+      "id": "A1",
+      "source": {"start": "192.0.2.10", "end": "192.0.2.10"},
+      "destination": {"start": "198.51.100.10", "end": "198.51.100.10"},
+      "traffic": {
+        "kind": "tcp",
+        "sourcePorts": {"start": 50000, "end": 50000},
+        "destinationPorts": {"start": 80, "end": 82}
+      }
+    }]
+  },
+  "b": {"label": "Empty B", "fragments": []}
+}
+```
+
+This returns A1 coverage in Only A and empty Both / Only B groups. Malformed input does not return this shape as a successful comparison.
+
+### Bind save to the inspected comparison
+
+Use one transient server-controlled comparison per authenticated pilot operator in the local process. A successful new comparison replaces that slot; invalid or incomplete comparisons do not. Before replacing unsaved results, the view applies its existing save/cancel/discard choice. The transient ID is opaque and checked under current actor authority. Save takes the exact verified object from that slot, not client-supplied geometry, fresh inputs, or re-evaluation. If the slot has gone away (including a process restart), fail explicitly and ask the operator to compare again. This is not a durable draft store or a shared cache. Do not preserve an unbounded history of temporary values.
+
+`attemptId` is scoped to the actor. On an authorized retry, resolve an already committed attempt before looking for the transient comparison, which may no longer exist. Bind the identity to the original comparison ID and name; reuse with a different intent is a conflict, not a second result. The success record, immutable result and required evidence commit together. A lost response after commit can therefore be resolved even after the transient comparison expires.
 
 ## Keep save recovery small
 
-A save attempt has one opaque request identity. For that attempt, the browser checks or retries using the same identity; the server returns the already saved reference if it committed. If it cannot yet establish an outcome, show an unresolved status instead of guessing that nothing was saved. A deliberate new save gets a new identity even with the same name. No background job, autosave, draft store or separate recovery screen is needed.
+A save attempt has one opaque request identity. For that attempt, the browser checks or retries using the same identity; the server returns the already saved reference if it committed. If it cannot yet establish an outcome, show an unresolved status instead of guessing that nothing was saved. A deliberate new save gets a new identity even with the same name. No background job, autosave, durable draft store or separate recovery screen is needed.
 
 Keep the result and mandatory named-save evidence in one SQLite transaction. If that evidence cannot be written, roll back and do not claim success. A lost response after a commit is resolved by the original attempt identity. If the atomicity invariant is ever violated, do not report ordinary success or non-retention; report the anomaly for authorized reconciliation under SR-CW-112. No separate audit subsystem is introduced.
 
