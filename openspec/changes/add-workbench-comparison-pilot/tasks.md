@@ -2,7 +2,7 @@
 
 ## 0. Pre-implementation decision
 
-- [x] 0.1 Complete Roadmap D2: verify the exact overlay against the finite oracle, including overlapping contributors and a dense case. See the [experiment evidence](../../../docs/system/research/communication-set-algebra.md#12-bounded-workbench-pilot-experiment-2026-12-18).
+- [x] 0.1 Complete Roadmap D2: verify the overlay, global atoms and scoped atoms against the finite oracle, including overlapping contributors and a dense case. See the [experiment evidence](../../../docs/system/research/communication-set-algebra.md#14-decision-refinement-recursively-scoped-atoms-2026-12-18).
 - [x] 0.2 Record the proposed representation and no-dependency decision in the linked architecture.
 - [ ] 0.3 Converge with D1 interaction evidence, batch-review the completed package including D2, and use the established Issue admission process before API implementation.
 

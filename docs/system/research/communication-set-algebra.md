@@ -385,3 +385,26 @@ For the last witness, A has one source coordinate and spans 0–31 on each of th
 **Interpretation:** global atomization avoids the repeated pairwise intersection scans and is materially faster on these successful fixtures. It can also fragment coverage on boundaries from unrelated rules; by-role cuts remove cross-role splits, not unrelated same-axis splits. Truly dense A/B membership, as with stripes, can exceed the output budget in either method. There is no general ranking from these synthetic profiles, no measured benefit from SQLite equality joins or repeated comparisons, and no reason to introduce two production engines.
 
 **Pilot disposition:** keep incremental overlay as the small-input, one-off comparison default because it succeeds on the 17-fragment disjoint witness rather than rejecting a compact result. Retain common atoms as a verified alternative if actual pilot profiles show scan cost dominates, or when repeated comparisons/reuse justify examining a shared representation. If revisiting atomization, first bound expansion and test scoped rather than global cuts. No acceptance or dependency change follows from this experiment.
+
+## 14. Decision refinement: recursively scoped atoms (2026-12-18)
+
+**Status: measured exploratory evidence; proposed choice for the pilot, superseding the candidate disposition in §§12–13.** Compare A and B together, bucketed by typed protocol. Sweep inclusive boundaries (enter at low, leave at high+1) for the next field using **only fragments active in the preceding fields' sector**. Recurse for nonempty active sets; fixed field order for the pilot is source address, destination address, source port, destination port where applicable. At a leaf, emit the sector and all source-qualified fragments still active. Membership already identifies A-only, both or B-only; no second join or global Cartesian expansion is needed. A sector key, if needed, is the typed coordinate path, not a local atom number detached from its parent. Do not mix source/destination boundaries or reuse atoms from independently prepared A/B partitions without refinement.
+
+The invariant is that each recursive prefix exactly enumerates regions with a constant active set on the fields already visited. A sibling interval is disjoint; its geometry cannot affect the cuts in another sibling. At the final field, the active rules are exactly all input fragments covering the full sector. This is related to [Atomic Predicates](https://www.cs.utexas.edu/~lam/NRL/Atomic_Predicates_Verifiers.html): common membership is the signal, but this design emits contiguous integer boxes, not the minimum number of potentially disconnected predicate classes. See also [Recursive Flow Classification](https://yuba.stanford.edu/~nickm/papers/Sigcomm99.pdf) for classical multi-field decomposition; the implementation here is a scoped sweep, not RFC.
+
+### Comparative evidence
+
+Python 3.12.16 standard-library spike, same finite membership oracle, seeded case generator and synthetic inputs as §§12–13; 256 cases in both directions passed for each variant, including scoped atoms. Added typed two-field/four-field and inclusive boundary witnesses; no parser or API tested. Times below are medians of three compare-only runs from this comparison, except the 17-fragment row, which is a single witness. Values are **regions / milliseconds**; Abort means no sectors returned. No timing includes persistence, serialization, or rendering.
+
+| Synthetic input | Incremental overlay | Global atoms by role | Recursively scoped atoms |
+| --- | ---: | ---: | ---: |
+| 128 diagonal points | 128 / 17.38 | 128 / 0.69 | 128 / 0.88 |
+| 64 overlapping boxes | 534 / 47.39 | 725 / 2.49 | 713 / 3.91 |
+| 24 × 24 stripes | 1,728 / 68.25 | 1,728 / 4.37 | 1,728 / 9.48 |
+| 96 × 96 stripes | Abort / 2,691 | Abort / 13.10 | Abort / 136.51 |
+| 65 fragments, unrelated cuts on same axis | 65 / 4.89 | 192 / 1.80 | 65 / 0.66 |
+| 17 fragments, disjoint three-axis witness | 17 / 0.35 | Abort / 8.78 | 17 / 0.21 |
+
+Each engine used a 20,000-region experimental guard; work counters differ by engine and are not directly comparable. Scoped atoms also matched the overlay's 65 regions on the unrelated cross-role witness. The 64-box sample shows the trade-off: scoped atoms emitted more sectors than overlay, although they calculated faster. No algorithm can omit distinct contributors' sectors when an exact explicit result requires those distinctions.
+
+**Disposition:** use scoped atoms for the pilot with Python's standard library. SQLite remains the persistence layer, not a mandatory partition engine. Keep one algorithm; no SQL optimizer, BDD library, automatic coalescer or adaptive dual engine in the pilot. Establish real limits on work, live/intermediate material and emitted regions; fail explicitly without partial success on exceedance. Revisit field ordering or compressed representation only if actual pilot tests warrant it. This supersedes the earlier provisional overlay choice, not the accepted Workbench semantics or the OpenSpec requirements.
