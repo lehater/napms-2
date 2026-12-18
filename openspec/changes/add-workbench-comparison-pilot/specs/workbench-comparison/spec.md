@@ -112,6 +112,11 @@ The REAL interface SHALL allow an authorized user to compare two normalized oper
 - **WHEN** the user compares the partially overlapping operands and inspects the B-only region
 - **THEN** the interface shows the B1 membership and allows the result to be saved and reopened through the real application
 
+#### Scenario: Filter displayed sectors without changing the saved comparison
+- **WHEN** the operator combines protocol and address or port filters on a complete comparison
+- **THEN** the view shows matching sectors and all five typed fields for each sector, unchanged with its original membership
+- **AND** saving retains the complete compared result, not only the rows visible under the filters
+
 #### Scenario: Avoid unintended loss of an unsaved result
 - **WHEN** the user replaces input in a way that would discard a valid unsaved comparison
 - **THEN** the view offers saving, cancellation or explicit discard before losing that result
