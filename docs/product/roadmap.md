@@ -16,9 +16,9 @@
 
 **Status: PROPOSED for review.** This delivery selection does not reconcile the historical status labels below; see [PR #222](https://github.com/lehater/napms-2/pull/222). Its target basis is the independent Workbench baseline and the owner-accepted comparison semantics in [PR #221](https://github.com/lehater/napms-2/pull/221). It does not change those semantics or existing OpenSpec obligations.
 
-1. **Technical checkpoint:** compare two directly supplied normalized Communication Sets, inspect exact A-only / both / B-only coverage and source membership, save the comparison, and retrieve it through the authorized API.
+1. **Technical checkpoint:** compare two directly supplied normalized Communication Sets, inspect exact A-only / both / B-only coverage and source membership, save the comparison, and retrieve it as the submitting operator through the authorized API.
 2. **First pilot:** complete that same path in one REAL Workbench view, with a reproducible browser journey and an owner walkthrough using synthetic data.
-3. **Subsequent outcome, not a pilot dependency:** select one operationally useful input format and extend comparison to eligible catalogue data. Selection of the format and detailed delivery scope remain separate.
+3. **Subsequent outcome, not a pilot dependency:** select one operationally useful input format and extend comparison to eligible catalogue data. Selection of the format and detailed delivery scope remain separate. The first pilot does not include shared results, separately reusable subsets, coverage expectations or dedicated relation findings beyond A/B membership.
 
 See the [Workbench design](../architecture/workbench-comparison.md) and [comparison view](../ux/workbench-comparison.md). No dates, production deployment, firewall actions or complete target-model coverage are implied.
 

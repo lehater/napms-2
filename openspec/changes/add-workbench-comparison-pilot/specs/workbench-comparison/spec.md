@@ -35,6 +35,15 @@ The system SHALL compute disjoint regions with homogeneous applicable source mem
 - **THEN** there is no exclusive coverage solely because of the change in description
 - **AND** operands pairing the same two sources and ports in opposite ways have no common coverage even though their marginal projections agree
 
+#### Scenario: Preserve all overlapping contributors
+- **GIVEN** A supplies TCP destination ranges 80–82 (A1) and 81–83 (A2) and B supplies 82 (B1), with identical remaining coordinates
+- **WHEN** the caller compares A and B
+- **THEN** the region for port 82 references A1, A2 and B1, and the regions attributable to each operand reproduce A's 80–83 and B's 82
+
+#### Scenario: Compare a full protocol selector with constrained traffic
+- **WHEN** an unambiguous protocol-only selector is compared with a supported proper subset of the same protocol and addresses
+- **THEN** common coverage is exactly the constrained subset and only the unconstrained operand has residual coverage, without fabricated port coordinates in the protocol-only input
+
 ### Requirement: Save and reopen an authorized comparison
 
 The system SHALL save an exact comparison explicitly as a named result and retrieve its captured interpretation and attributable membership only under applicable server-side authority. Saving SHALL NOT alter either input, infer authorization, or substitute a fresh comparison on retrieval.
@@ -49,7 +58,7 @@ The system SHALL save an exact comparison explicitly as a named result and retri
 The system SHALL save only the inspected result or fail explicitly if it cannot verify equivalence. An uncertain save SHALL be resolvable without assuming success or creating another result by retrying.
 
 #### Scenario: Do not substitute a different result on save
-- **WHEN** save-time verification cannot establish that the comparison geometry and membership are the same as the result the caller inspected
+- **WHEN** save-time verification cannot establish that the comparison geometry, membership, interpretation and material assertion context are the same as the result the caller inspected
 - **THEN** the system reports that the save did not succeed and persists no substitute
 
 #### Scenario: Resolve an uncertain save
@@ -57,14 +66,39 @@ The system SHALL save only the inspected result or fail explicitly if it cannot 
 - **WHEN** a caller loses the response to an explicit save and checks the same authorized request identity
 - **THEN** the system distinguishes an already saved result from an uncompleted request without creating a duplicate
 
-### Requirement: Enforce source visibility and accountability
+#### Scenario: Same geometry with different assertion context
+- **WHEN** coverage and contributors are unchanged but the supplied material assertion context differs from the inspected comparison
+- **THEN** the server rejects the save rather than substituting the changed context
 
-Result access SHALL NOT grant access to protected source data or identifying references. Named-save outcomes and insufficient-authority rejections SHALL leave attributable evidence according to the existing accountability policy.
+### Requirement: Resolve the original save attempt
 
-#### Scenario: Result access does not expose protected inputs
-- **WHEN** the caller is allowed to see the saved result but lacks authority for a protected original operand or identifying reference
-- **THEN** source inspection does not disclose that operand, protected reference or identifying diagnostic
-- **AND** named-save outcomes and insufficient-authority rejections leave attributable evidence without widening caller-visible access
+The view SHALL let the operator check or retry an uncertain save using the same authorized attempt identity. It SHALL NOT create a duplicate or report non-retention when the outcome is unresolved.
+
+#### Scenario: Response lost after commit
+- **WHEN** a save commits but its response is lost and the operator checks or retries the same attempt
+- **THEN** the view receives the original result reference, without duplicating it
+- **AND** a later deliberate save, even with the same name, is a distinct attempt
+
+### Requirement: Restrict the single-operator pilot
+
+Only the authenticated submitting operator, under existing applicable server authorization, SHALL reopen the saved result or resolve its save attempt. The operator can inspect full comparison geometry and submitted local fragment evidence. The pilot does not provide sharing or access to external original records.
+
+#### Scenario: Another actor tries to reopen a result
+- **WHEN** another authenticated actor requests the saved result or its save status
+- **THEN** the system does not disclose that result, its source details or the save outcome
+
+### Requirement: Retain accountability for protected actions
+
+Named-save outcomes and insufficient-authority rejections SHALL leave attributable evidence according to the existing accountability policy.
+
+### Requirement: Fail safely when mandatory save evidence cannot be established
+
+The system SHALL prevent a protected effect if mandatory evidence is known to be unavailable. If an unexpected failure leaves a protected effect without mandatory evidence, it SHALL report a distinguishable accountability-incomplete outcome and support authorized reconciliation.
+
+#### Scenario: Audit failure around the save boundary
+- **WHEN** the system knows it cannot establish mandatory save evidence
+- **THEN** it commits no result
+- **AND** any detected post-effect accountability anomaly is not reported as ordinary success or confirmed non-retention
 
 ### Requirement: Provide a REAL comparison journey
 

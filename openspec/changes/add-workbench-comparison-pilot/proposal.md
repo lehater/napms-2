@@ -9,7 +9,7 @@ The accepted Workbench target has no implemented vertical slice for comparing co
 - Admit two normalized, typed operands; compare exact coverage and inspect source membership.
 - Explicitly save and reopen the same comparison, without mutating its inputs.
 - Expose the journey in one REAL Workbench view after the API checkpoint.
-- Exclude raw source adapters, catalogue matching, any policy action, managed change history and wholesale target-model coverage.
+- Exclude raw source adapters, catalogue matching, any policy action, cross-actor result sharing, separately reusable subsets, coverage expectations, dedicated relation findings beyond A/B membership and managed change history. Target-model obligations are not removed.
 
 ## Capabilities
 
