@@ -4,13 +4,13 @@
 
 - [x] 0.1 Complete Roadmap D2: verify the overlay, global atoms and scoped atoms against the finite oracle, including overlapping contributors and a dense case. See the [experiment evidence](../../../docs/system/research/communication-set-algebra.md#14-decision-refinement-recursively-scoped-atoms-2026-12-18).
 - [x] 0.2 Record the proposed representation and no-dependency decision in the linked architecture.
-- [ ] 0.3 Converge with D1 interaction evidence, batch-review the completed package including D2, and use the established Issue admission process before API implementation.
+- [x] 0.3 Converge with D1 interaction evidence, batch-review the completed package including D2, and use the established Issue admission process before API implementation.
 
 ## 1. Technical checkpoint
 
-- [ ] 1.1 Implement typed admission and exact comparison; verify the spec examples, operand reversal and a dense synthetic case.
-- [ ] 1.2 Implement the documented Workbench compare, save, save-status and retrieval routes through the existing local runtime; test atomic retention, operator-only result and save-status access, attributable save and authority-rejection evidence, stale save and assertion-context verification, rollback on mandatory evidence failure, and empty versus failure. Verify transient replacement/restart, retry before arrival, concurrent retry and retry after commit, conflict on reusing an attempt for another intent, and that another actor cannot open the result or recover its save attempt.
-- [ ] 1.3 Verify the API journey and review exactness and source membership before advancing to UI integration.
+- [x] 1.1 Implement typed admission and exact comparison; verify the spec examples, operand reversal and a dense synthetic case.
+- [x] 1.2 Implement the documented Workbench compare, save, save-status and retrieval routes through the existing local runtime; test atomic retention, operator-only result and save-status access, attributable save and authority-rejection evidence, stale save and assertion-context verification, rollback on mandatory evidence failure, and empty versus failure. Verify transient replacement/restart, retry before arrival, concurrent retry and retry after commit, conflict on reusing an attempt for another intent, and that another actor cannot open the result or recover its save attempt.
+- [x] 1.3 Verify the API journey and review exactness and source membership before advancing to UI integration.
 
 ## 2. First pilot
 

@@ -84,6 +84,14 @@ A save attempt has one opaque request identity. For that attempt, the browser ch
 
 Keep the result and mandatory named-save evidence in one SQLite transaction. If that evidence cannot be written, roll back and do not claim success. A lost response after a commit is resolved by the original attempt identity. If the atomicity invariant is ever violated, do not report ordinary success or non-retention; report the anomaly for authorized reconciliation under SR-CW-112. No separate audit subsystem is introduced.
 
+## API pilot defaults
+
+The API uses semantic version `ipv4-traffic-v1`. Each operand can carry a text `assertionContext` and an `interpretation` identifier, which defaults to the semantic version. The protocol-only `ipProtocol` field admits IP protocol numbers 1, 2, 4, 6, 17, 41, 47, 50, 51 and 89. TCP and UDP use typed port coordinates in result sectors and retain the original selectors in the captured operands. Region membership is `onlyA`, `both`, or `onlyB`, with contributors scoped by `a` or `b`.
+
+The exact evaluation admits up to 128 fragments per operand and guards at 4,096 regions, 32,768 emitted contributor references, and 250,000 active-fragment visits across the scoped sweep. The API tests exercise 4,096 sectors with four contributors each and an explicit refusal when a larger fixture crosses the region guard. These are local pilot bounds.
+
+Save-attempt lookup returns `committed` with `resultId`, `notRetained` for a recorded stale comparison, or `accountabilityIncomplete` for an actor-scoped result and evidence mismatch. A 404 for a known submitted attempt remains unresolved. A request rolled back before commit returns `SAVE_NOT_RETAINED`; an indeterminate persistence response uses `SAVE_UNRESOLVED` and the same attempt identity for recovery.
+
 ## Verification
 
 Use the [OpenSpec scenarios](../../openspec/changes/add-workbench-comparison-pilot/specs/workbench-comparison/spec.md) as the exactness examples, API tests for scoped authority, save/rejection evidence and saved retrieval, and one REAL Playwright path on test SQLite. Report unrun checks and actual desktop review status separately. The [view contract](../ux/workbench-comparison.md) owns presentation.

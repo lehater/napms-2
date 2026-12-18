@@ -48,6 +48,35 @@ CREATE TABLE actor_names(actor_id TEXT PRIMARY KEY NOT NULL REFERENCES actors(id
 """
 
 
+WORKBENCH_SCHEMA = """
+CREATE TABLE IF NOT EXISTS workbench_results(
+    id TEXT PRIMARY KEY NOT NULL,
+    actor_id TEXT NOT NULL,
+    attempt_id TEXT NOT NULL,
+    comparison_id TEXT NOT NULL,
+    name TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    payload TEXT NOT NULL,
+    UNIQUE (actor_id, attempt_id)
+);
+CREATE TABLE IF NOT EXISTS workbench_evidence(
+    id INTEGER PRIMARY KEY,
+    actor_id TEXT NOT NULL,
+    occurred_at TEXT NOT NULL,
+    authority TEXT NOT NULL,
+    action TEXT NOT NULL,
+    scope TEXT NOT NULL,
+    outcome TEXT NOT NULL,
+    comparison_id TEXT,
+    name TEXT,
+    result_id TEXT
+);
+CREATE UNIQUE INDEX IF NOT EXISTS workbench_terminal_attempt
+    ON workbench_evidence (actor_id, scope)
+    WHERE action = 'save' AND outcome IN ('committed', 'notRetained');
+"""
+
+
 class Database:
     def __init__(self, path):
         self.path = Path(path)
@@ -63,7 +92,7 @@ class Database:
         with closing(self.connect()) as c:
             c.execute("PRAGMA journal_mode=WAL")
             version = c.execute("PRAGMA user_version").fetchone()[0]
-            if version not in (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10):
+            if version not in (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11):
                 raise RuntimeError("Unsupported database schema version")
             if version == 0:
                 # executescript handles its own transaction; schema/version commit together.
@@ -224,11 +253,15 @@ class Database:
                     c.rollback()
                     raise
 
+            # v10 -> v11: add Workbench persistence without rewriting existing rows.
+            if c.execute("PRAGMA user_version").fetchone()[0] == 10:
+                c.executescript("BEGIN IMMEDIATE;\n" + WORKBENCH_SCHEMA + "\nPRAGMA user_version=11; COMMIT;")
+
     @contextmanager
     def transaction(self, write=False):
         c = self.connect()
         try:
-            if c.execute("PRAGMA user_version").fetchone()[0] != 10:
+            if c.execute("PRAGMA user_version").fetchone()[0] != 11:
                 raise RuntimeError("Initialize a supported database with init-demo first")
             c.execute("BEGIN IMMEDIATE" if write else "BEGIN")
             yield c

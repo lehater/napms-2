@@ -149,7 +149,7 @@ def test_v5_source_port_migration_is_additive_and_repeatable(tmp_path):
     db.initialize()
     db.initialize()
     with db.connect() as c:
-        assert c.execute("PRAGMA user_version").fetchone()[0] == 10
+        assert c.execute("PRAGMA user_version").fetchone()[0] == 11
         row = c.execute("SELECT * FROM interaction_revisions WHERE id='old'").fetchone()
         assert row["source_port_start"] is row["source_port_end"] is None
         assert row["port_start"] == row["port_end"] == 123
