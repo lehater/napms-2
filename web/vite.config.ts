@@ -36,6 +36,7 @@ export default defineConfig(({ command, mode, isPreview }) => {
           bypass(req) { if (req.headers.accept?.includes('text/html')) return '/index.html' },
         },
         '/policy-rules': { target: 'http://127.0.0.1:8000', bypass(req) { if (req.headers.accept?.includes('text/html')) return '/index.html' } },
+        '/workbench': { target: 'http://127.0.0.1:8000', bypass(req) { if (req.headers.accept?.includes('text/html')) return '/index.html' } },
         '/policy/export': { target: 'http://127.0.0.1:8000' },
         '/access-requests': {
           target: 'http://127.0.0.1:8000',

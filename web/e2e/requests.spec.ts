@@ -195,6 +195,118 @@ test('validation, 404, 401 and offline errors have safe correction/retry paths',
   await expect(page.getByRole('table')).toBeVisible()
 })
 
+test('Workbench compares source membership, protects edits, and recovers a committed lost save response', async ({ page, credentials }) => {
+  await page.goto('/workbench/compare')
+  try { await page.getByLabel('Bearer token', { exact: true }).fill(credentials.requester.token) }
+  catch { throw new Error('Could not enter private Workbench credential') }
+  await page.getByRole('button', { name: 'Применить token', exact: true }).click()
+  const a = page.getByLabel('Нормализованный JSON списка A')
+  const b = page.getByLabel('Нормализованный JSON списка B')
+  await expect(page.getByText('Сначала сравните два списка.', { exact: false })).toBeVisible()
+  const originalA = await a.inputValue()
+  await a.fill('{')
+  await page.getByRole('button', { name: 'Сравнить списки', exact: true }).click()
+  await expect(page.getByRole('alert')).toContainText('JSON не разобран')
+  await a.fill(originalA)
+  const unsupported = JSON.parse(originalA)
+  unsupported.unsupported = true
+  await a.fill(JSON.stringify(unsupported))
+  await page.getByRole('button', { name: 'Сравнить списки', exact: true }).click()
+  await expect(page.getByRole('alert')).toContainText('неподдерживаемые либо некорректные данные')
+  await a.fill(originalA)
+  const operandA = JSON.parse(await a.inputValue())
+  const operandB = JSON.parse(await b.inputValue())
+  operandA.label = 'Revision A — access-list snapshot for the edge gateway and external services'
+  operandB.label = 'Revision B — access-list snapshot after approved vendor updates'
+  operandA.fragments[0].source.end = '192.0.2.12'
+  operandB.fragments[0].source.end = '192.0.2.12'
+  await a.fill(JSON.stringify(operandA, null, 2))
+  await b.fill(JSON.stringify(operandB, null, 2))
+  await page.getByRole('button', { name: 'Сравнить списки', exact: true }).click()
+  const table = page.getByRole('table')
+  await expect(table.getByRole('columnheader')).toHaveText([
+    'Протокол', 'Источник', 'Порт источника', 'Назначение', 'Порт назначения', 'A', 'B', 'Исходные строки',
+  ])
+  await expect(table.getByRole('row')).toHaveCount(5)
+  await expect(table).toContainText('80')
+  await expect(table).toContainText('81–82')
+  await expect(table).toContainText('83')
+  await expect(table).toContainText('443')
+  await expect(table).toContainText('192.0.2.10–192.0.2.12')
+
+  await a.fill((await a.inputValue()) + ' ')
+  await expect(page.getByRole('group', { name: 'Изменение несохранённого сравнения' })).toBeVisible()
+  await page.getByRole('button', { name: 'Отменить изменение', exact: true }).click()
+  await expect(table.getByRole('row')).toHaveCount(5)
+
+  await page.getByLabel('Группа секторов', { exact: true }).selectOption('onlyB')
+  const onlyB = table.getByRole('row').nth(1)
+  await expect(onlyB).toContainText('83')
+  await expect(onlyB).toContainText('B:B1')
+  await expect(onlyB).toContainText('—')
+  await expect(table.getByRole('row')).toHaveCount(2)
+  await page.getByLabel('Группа секторов', { exact: true }).selectOption('all')
+  const protocolFilter = page.getByLabel('Фильтр: протокол')
+  await protocolFilter.focus()
+  await protocolFilter.press('Control+A')
+  await protocolFilter.pressSequentially('TCP')
+  await page.getByLabel('Фильтр: порт источника').fill('50000')
+  await page.getByLabel('Фильтр: адрес источника').fill('192.0.2.10-192.0.2.11')
+  await page.getByLabel('Фильтр: адрес назначения').fill('198.51.100.10')
+  await page.getByLabel('Фильтр: порт назначения').fill('83')
+  await expect(table.getByRole('row')).toHaveCount(2)
+  await expect(table.getByRole('row').nth(1)).toContainText('192.0.2.10–192.0.2.12')
+  await page.getByLabel('Фильтр: порт назначения').fill('99')
+  await expect(page.getByText('Нет секторов под эти фильтры.', { exact: false })).toBeVisible()
+  await expect(page.getByText('0 / 4 секторов', { exact: true })).toBeVisible()
+  await page.getByLabel('Фильтр: порт назначения').fill('70000')
+  await expect(page.getByRole('alert')).toContainText('Некорректный фильтр')
+  await expect(page.getByText('Нет секторов под эти фильтры.', { exact: false })).toHaveCount(0)
+  await page.getByRole('button', { name: 'Сбросить фильтры', exact: true }).click()
+
+  let responseDropped = false
+  await page.route('**/workbench/saved-comparisons', async route => {
+    if (route.request().method() === 'POST' && !responseDropped) {
+      responseDropped = true
+      await route.fetch()
+      await route.abort()
+    } else await route.continue()
+  })
+  await page.getByLabel('Имя результата', { exact: true }).fill('Pilot comparison')
+  await page.getByRole('button', { name: 'Сохранить результат', exact: true }).click()
+  await expect(page.getByText('Попытка:', { exact: false })).toBeVisible()
+  await page.getByRole('button', { name: 'Проверить эту попытку', exact: true }).click()
+  await expect(page.getByText('Сохранённый результат найден по исходной попытке.', { exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Pilot comparison', exact: true })).toBeVisible()
+  await expect(page).toHaveURL(/\/workbench\/compare\?resultId=[^&]+/)
+  await expect(table.getByRole('row')).toHaveCount(5)
+  await expect(table).toContainText('B:B1')
+  await page.setViewportSize({ width: 1920, height: 1080 })
+  await expect(page.getByRole('button', { name: 'Открыть результат', exact: true })).toBeEnabled()
+  await page.getByLabel('Группа секторов', { exact: true }).selectOption('onlyB')
+  await expect(page.getByText('1 / 4 секторов', { exact: true })).toBeVisible()
+  await page.locator('#wb-a, #wb-b').evaluateAll(elements => elements.forEach(element => { element.scrollTop = 0 }))
+  await page.locator('.ux-main').evaluate(element => element.scrollTo(0, 0))
+  await page.screenshot({ path: test.info().outputPath('workbench-saved-desktop-1920.png'), fullPage: true })
+
+  await page.reload()
+  try { await page.getByLabel('Bearer token', { exact: true }).fill(credentials.requester.token) }
+  catch { throw new Error('Could not re-enter private Workbench credential after reload') }
+  await page.getByRole('button', { name: 'Применить token', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Pilot comparison', exact: true })).toBeVisible()
+  await expect(table.getByRole('row')).toHaveCount(5)
+  await expect(table).toContainText('A:A1')
+  await expect(table).toContainText('B:B1')
+
+  const empty = { label: 'Пустой список', interpretation: 'ipv4-traffic-v1', fragments: [] }
+  await a.fill(JSON.stringify(empty))
+  await b.fill(JSON.stringify({ ...empty, label: 'Второй пустой список' }))
+  await page.getByRole('button', { name: 'Сравнить списки', exact: true }).click()
+  await expect(page.getByText('Валидный пустой результат: у обоих списков нет покрытия.', { exact: true })).toBeVisible()
+  await expect(page.getByText('0 / 0 секторов', { exact: true })).toBeVisible()
+  await expect(page.getByRole('table')).toHaveCount(0)
+})
+
 test('supported Vite configuration rejects non-loopback CLI bind', () => {
   for (const host of ['0.0.0.0', '192.0.2.1', '::', 'localhost']) {
     const result = spawnSync(process.execPath, [join(root, 'web/node_modules/vite/bin/vite.js'), '--host', host], {

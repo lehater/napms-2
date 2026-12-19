@@ -14,6 +14,6 @@
 
 ## 2. First pilot
 
-- [ ] 2.1 Render the comparison view using reusable REAL components and test-backend data; review the populated desktop view, empty/error states, long labels, full coordinate visibility, combined result-only filters and keyboard use.
-- [ ] 2.2 Complete the save/reopen journey and add REAL Playwright checks with isolated test SQLite, including a lost save response after commit and reopening the same result via the original attempt.
+- [x] 2.1 Render the comparison view using reusable REAL components and test-backend data; review the populated desktop view, empty/error states, long labels, full coordinate visibility, combined result-only filters and keyboard use.
+- [x] 2.2 Complete the save/reopen journey and add REAL Playwright checks with isolated test SQLite, including a lost save response after commit and reopening the same result via the original attempt.
 - [ ] 2.3 Record technical evidence and the actual UI review on the PR, then obtain owner acceptance through the established process.

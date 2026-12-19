@@ -9,6 +9,7 @@ import { FormDrafts } from './FormDrafts'
 import BusinessProcesses from './BusinessProcesses'
 import { ApplicationCatalog, DeploymentCatalog, ResourceCatalog } from './Catalogs'
 import NotFound from './NotFound'
+import Workbench from './Workbench'
 import './index.css'
 import { Shell } from './Shell'
 function Layout() {
@@ -22,6 +23,7 @@ function Layout() {
   <Route path="/policy-rules" element={<PolicyRules />} />
   <Route path="/policy-rules/:ruleId" element={<PolicyRule />} />
   <Route path="/access-requests/*" element={<App />} />
+  <Route path="/workbench/compare" element={<Workbench />} />
   <Route path="*" element={<NotFound />} />
  </Routes></div></Shell></FormDrafts>
 }

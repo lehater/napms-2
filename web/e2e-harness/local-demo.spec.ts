@@ -57,9 +57,9 @@ test('one-command actor switching preserves independent grants and actual persis
   await page.goto('/')
   await expect(page.getByRole('alert')).toContainText('401 · Требуется авторизация')
   const realNav = page.getByRole('navigation', { name: 'Основная навигация' })
-  await expect(realNav.locator('h2')).toHaveText(['Бизнес-контекст', 'Каталоги', 'Управление доступом'])
+  await expect(realNav.locator('h2')).toHaveText(['Бизнес-контекст', 'Рабочее пространство', 'Каталоги', 'Управление доступом'])
   await expect(realNav.locator('h2').getByRole('link')).toHaveCount(0)
-  await expect(realNav.getByRole('link')).toHaveText(['Бизнес-процессы', 'Ресурсы', 'Профили приложений', 'Развёрнутые компоненты', 'Заявки на доступ', 'Правила политики'])
+  await expect(realNav.getByRole('link')).toHaveText(['Бизнес-процессы', 'Сравнить наборы', 'Ресурсы', 'Профили приложений', 'Развёрнутые компоненты', 'Заявки на доступ', 'Правила политики'])
   await expect(realNav.locator('li a').first()).toHaveCSS('margin-left', '14px')
   await page.getByLabel('Demo actor', { exact: true }).selectOption('requester')
   // Shared REAL collection contract: empty tables retain their headings and context.
@@ -325,7 +325,7 @@ test('one-command actor switching preserves independent grants and actual persis
       else await expect(page.getByRole('link', {name:'Выбрать процесс и потребность'})).toBeVisible()
       await expect(page.locator('.ux-shell')).toHaveCount(1)
       if (size.width < 768) await page.getByRole('button', { name: 'Открыть меню', exact: true }).click()
-      await expect(page.getByRole('navigation', {name:'Основная навигация'}).getByRole('link')).toHaveCount(6)
+      await expect(page.getByRole('navigation', {name:'Основная навигация'}).getByRole('link')).toHaveCount(7)
       await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(size.width)
     }
   }
@@ -682,8 +682,8 @@ test('REAL navigation is bounded, resizable and without synthetic routes',async 
     await page.goto('/')
     await page.getByLabel('Demo actor',{exact:true}).selectOption('requester')
     const nav=page.getByRole('navigation',{name:'Основная навигация',exact:true})
-    await expect(nav.getByRole('link')).toHaveText(['Бизнес-процессы','Ресурсы','Профили приложений','Развёрнутые компоненты','Заявки на доступ','Правила политики'])
-    await expect(nav.locator('.ux-nav-label')).toHaveText(['Бизнес-контекст','Каталоги','Управление доступом'])
+    await expect(nav.getByRole('link')).toHaveText(['Бизнес-процессы','Сравнить наборы','Ресурсы','Профили приложений','Развёрнутые компоненты','Заявки на доступ','Правила политики'])
+    await expect(nav.locator('.ux-nav-label')).toHaveText(['Бизнес-контекст','Рабочее пространство','Каталоги','Управление доступом'])
     await expect(nav.getByRole('link',{name:'Бизнес-процессы',exact:true})).toHaveAttribute('aria-current','page')
     await expect(page.locator('aside')).not.toContainText(/MOCK|REAL|Simulation|Потребности в коммуникациях/)
     await expect(page.locator('a[href^="/prototype"]')).toHaveCount(0)

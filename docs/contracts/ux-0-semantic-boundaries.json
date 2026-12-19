@@ -16,6 +16,11 @@
         "path": "/business-processes"
       },
       {
+        "group": "Рабочее пространство",
+        "title": "Сравнить наборы",
+        "path": "/workbench/compare"
+      },
+      {
         "group": "Каталоги",
         "title": "Ресурсы",
         "path": "/resources"
