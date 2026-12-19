@@ -52,6 +52,33 @@ export type AccessRequest = {
   admission: { sourceResourceId: string; grantId: string; checkedAt: string }
   decision: Decision | null
 }
+export type WorkbenchOperand = {
+  label?: string
+  assertionContext?: string
+  interpretation?: string
+  fragments: WorkbenchFragment[]
+}
+export type WorkbenchFragment = {
+  id: string
+  source: { start: string; end: string }
+  destination: { start: string; end: string }
+  traffic: { kind: 'tcp' | 'udp'; sourcePorts: { start: number; end: number }; destinationPorts: { start: number; end: number } } | { kind: 'protocol-only'; ipProtocol: number }
+}
+export type WorkbenchRegion = {
+  source: { start: string; end: string }
+  destination: { start: string; end: string }
+  traffic: WorkbenchFragment['traffic']
+  membership: 'onlyA' | 'both' | 'onlyB'
+  contributors: { operand: 'a' | 'b'; fragmentId: string }[]
+}
+export type WorkbenchComparison = {
+  comparisonId: string
+  semanticVersion: string
+  a: WorkbenchOperand
+  b: WorkbenchOperand
+  regions: WorkbenchRegion[]
+}
+export type SavedWorkbench = WorkbenchComparison & { resultId: string; name: string; createdAt: string }
 export type Collection = { items: AccessRequest[]; limit: number; offset: number; hasMore: boolean }
 export class ApiError extends Error {
   constructor(public status: number, public code: string, public localDemo = false) { super(code) }
@@ -124,6 +151,10 @@ export function api(token: string, unauthenticated: () => void, demoActor?: stri
     request: (id: string) => call<AccessRequest>(`/access-requests/${encodeURIComponent(id)}`),
     create: (data: AccessInput) => call<AccessRequest>('/access-requests', 'POST', data),
     decide: (id: string, outcome: Outcome) => call<Decision>(`/access-requests/${encodeURIComponent(id)}/decision`, 'POST', { outcome }),
+    compareWorkbench: (data: { a: WorkbenchOperand; b: WorkbenchOperand }) => call<WorkbenchComparison>('/workbench/comparisons', 'POST', data),
+    saveWorkbench: (data: { comparisonId: string; attemptId: string; name: string }) => call<{ resultId: string }>('/workbench/saved-comparisons', 'POST', data),
+    workbenchAttempt: (id: string) => call<{ status: 'committed' | 'notRetained' | 'unresolved' | 'accountabilityIncomplete'; resultId?: string }>(`/workbench/save-attempts/${encodeURIComponent(id)}`),
+    savedWorkbench: (id: string) => call<SavedWorkbench>(`/workbench/saved-comparisons/${encodeURIComponent(id)}`),
   }
 }
 export type Client = ReturnType<typeof api>

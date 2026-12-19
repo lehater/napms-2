@@ -8,8 +8,9 @@ if (contract.schemaVersion !== 3 || contract.runtime?.sourceOfTruth !== 'FastAPI
   issues.push('Missing runtime FastAPI/SQLite source-of-truth contract')
 if (!same(navigation, contract.realNavigation?.entries))
   issues.push('Working navigation differs from accepted API-backed collections')
-if (navigation.length !== 6 || navigation.filter(x => x.group === 'Каталоги').map(x => x.path).join(',') !== '/resources,/applications,/deployments')
-  issues.push('Expected six REAL navigation entries with Resources first')
+if (navigation.length !== 7 || navigation.filter(x => x.group === 'Каталоги').map(x => x.path).join(',') !== '/resources,/applications,/deployments'
+    || !navigation.some(x => x.group === 'Рабочее пространство' && x.path === '/workbench/compare'))
+  issues.push('Expected the seven accepted REAL navigation entries, including the Workbench workspace')
 
 function scan(directory) {
   for (const entry of readdirSync(directory, { withFileTypes: true })) {
